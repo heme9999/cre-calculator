@@ -253,19 +253,19 @@ export function Exchange1031Calculator({ locale }: Props) {
           {isZh ? (
             <>
               <strong>税务与法规说明：</strong>
-              本计算器用于教育演示与财务测算。2026 年联邦长期资本利得税门槛参照 IRS 收入程序规则 Rev. Proc. 2025-32；§1250 折旧追回原则（取已提折旧与总收益之较小者）遵循 Thomson Reuters 税务标准与 IRC §1250。州税率（示例 5%）因所在州而异（0% 至 13.3%）。本工具不构成法律或税务建议，交易前请务必咨询合格中介人 (QI) 及执业注册会计师 (CPA)。
+              本计算器用于教育演示与财务测算。2026 年联邦长期资本利得税门槛参照 IRS 收入程序规则 Rev. Proc. 2025-32；§1250 折旧追回原则（取已提折旧与总收益之较小者）遵循 IRC §1250 与 IRS Topic No. 409。州税率（示例 5%）因所在州而异（0% 至 13.3%）。本工具不构成法律或税务建议，交易前请务必咨询合格中介人 (QI) 及执业注册会计师 (CPA)。
             </>
           ) : isEs ? (
             <>
-              <strong>Aviso Legal y Fiscal:</strong> Los tramos federales 2026 corresponden a IRS Rev. Proc. 2025-32. La recaptura de depreciación §1250 (menor entre ganancia o depreciación acumulada) sigue los estándares de Thomson Reuters e IRC §1250. La tasa impositiva estatal (5% de ejemplo) varía según el estado (0% a 13.3%). Consulte a su Intermediario Calificado (QI) y a su CPA.
+              <strong>Aviso Legal y Fiscal:</strong> Los tramos federales 2026 corresponden a IRS Rev. Proc. 2025-32. La recaptura de depreciación §1250 (menor entre ganancia o depreciación acumulada) sigue IRC §1250 e IRS Topic No. 409. La tasa impositiva estatal (5% de ejemplo) varía según el estado (0% a 13.3%). Consulte a su Intermediario Calificado (QI) y a su CPA.
             </>
           ) : isPt ? (
             <>
-              <strong>Aviso Fiscal Obrigatório:</strong> As faixas federais de 2026 baseiam-se na Rev. Proc. 2025-32 do IRS. A recaptura de depreciação §1250 (menor entre ganho ou depreciação acumulada) segue as normas contábeis da Thomson Reuters e IRC §1250. A alíquota estadual (5% ilustrativa) varia entre 0% e 13,3%. Consulte seu Intermediário Qualificado (QI) e seu contador (CPA).
+              <strong>Aviso Fiscal Obrigatório:</strong> As faixas federais de 2026 baseiam-se na Rev. Proc. 2025-32 do IRS. A recaptura de depreciação §1250 (menor entre ganho ou depreciação acumulada) segue IRC §1250 e IRS Topic No. 409. A alíquota estadual (5% ilustrativa) varia entre 0% e 13,3%. Consulte seu Intermediário Qualificado (QI) e seu contador (CPA).
             </>
           ) : (
             <>
-              <strong>Mandatory Tax Disclosure:</strong> 2026 federal capital gains brackets reflect IRS Rev. Proc. 2025-32. Unrecaptured §1250 depreciation recapture (lesser of total realized gain or cumulative depreciation) is modeled under IRC §1250 and Thomson Reuters Tax standards. State tax rates (example 5% illustrative) range from 0% to 13.3% depending on jurisdiction. Always consult a Qualified Intermediary (QI) and licensed CPA before executing an exchange.
+              <strong>Mandatory Tax Disclosure:</strong> 2026 federal capital gains brackets reflect IRS Rev. Proc. 2025-32. Unrecaptured §1250 depreciation recapture (lesser of total realized gain or cumulative depreciation) is modeled under IRC §1250 and IRS Topic No. 409. State tax rates (example 5% illustrative) range from 0% to 13.3% depending on jurisdiction. Always consult a Qualified Intermediary (QI) and licensed CPA before executing an exchange.
             </>
           )}
         </p>

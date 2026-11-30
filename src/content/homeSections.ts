@@ -41,7 +41,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       ],
       disclaimer:
         'This site is an independent calculation tool, not a brokerage, lender, or financial advisory firm. Nothing on this website constitutes tax, legal, or investment advice.',
-      reviewDate: 'Last Reviewed: November 2026 · Verified by Peter',
+      reviewDate: '',
       aboutLinkText: 'About Developer',
       methodologyLinkText: 'Methodology',
       editorialLinkText: 'Editorial Policy',
@@ -92,7 +92,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       ],
       disclaimer:
         '本站仅提供专业财务测算工具，非经纪机构、放贷机构或投资顾问公司。本站任何内容均不构成税务、法律或投资建议。',
-      reviewDate: '最后审核日期：2026 年 11 月 · 经 Peter 审核',
+      reviewDate: '',
       aboutLinkText: '关于作者',
       methodologyLinkText: '计算方法论',
       editorialLinkText: '编辑标准',
@@ -143,7 +143,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       ],
       disclaimer:
         'Este sitio es una herramienta independiente de cálculo, no una correduría, prestamista ni firma de asesoría de inversiones. Ningún contenido constituye asesoramiento fiscal, legal o financiero.',
-      reviewDate: 'Última revisión: Noviembre de 2026 · Verificado por Peter',
+      reviewDate: '',
       aboutLinkText: 'Acerca del Autor',
       methodologyLinkText: 'Metodología',
       editorialLinkText: 'Normas Editoriales',
@@ -194,7 +194,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       ],
       disclaimer:
         'Este site é uma ferramenta independente de cálculo, não uma corretora, instituição financeira ou consultoria de investimentos. Nenhum conteúdo constitui assessoria jurídica, contábil ou fiscal.',
-      reviewDate: 'Última revisão: Novembro de 2026 · Verificado por Peter',
+      reviewDate: '',
       aboutLinkText: 'Sobre o Autor',
       methodologyLinkText: 'Metodologia',
       editorialLinkText: 'Padrões Editoriais',

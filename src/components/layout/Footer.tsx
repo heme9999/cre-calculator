@@ -129,13 +129,6 @@ export function Footer({ locale }: FooterProps) {
                   {t.footer.underwriteLink}
                 </Link>
               </li>
-              {isZh && (
-                <li>
-                  <Link href="/zh/guides/dscr-loan-guide-chinese-investors/" className="hover:text-emerald-400 transition-colors">
-                    DSCR华人贷款指南
-                  </Link>
-                </li>
-              )}
             </ul>
           </div>
 

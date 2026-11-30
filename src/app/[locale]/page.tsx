@@ -64,10 +64,6 @@ export default async function HomePage({ params }: PageProps) {
                 <TrendingUp className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>{t.home.heroTag}</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-200">
-                <Calendar className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>{homeData.developer.reviewDate}</span>
-              </div>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">

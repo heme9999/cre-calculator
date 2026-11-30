@@ -106,6 +106,33 @@ export default async function Exchange1031Page({ params }: PageProps) {
           <div className="bg-slate-50 border-l-4 border-emerald-500 p-4 rounded-r-xl text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
             {content.exampleContent}
           </div>
+          <div className="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+            <p className="font-bold text-slate-800">
+              {isZh ? '官方税法与 IRS 出处链接：' : isEs ? 'Fuentes Fiscales Oficiales del IRS:' : isPt ? 'Fontes Fiscais Oficiais do IRS:' : 'Official IRS & Statutory Sources:'}
+            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 list-disc list-inside">
+              <li>
+                <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
+                  IRS Rev. Proc. 2025-32 (2026 Tax Brackets)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.irs.gov/taxtopics/tc409" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
+                  IRS Topic No. 409 (Capital Gains &amp; §1250 25% Rate)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.irs.gov/individuals/net-investment-income-tax" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
+                  IRS Net Investment Income Tax (3.8% NIIT / IRC §1411)
+                </a>
+              </li>
+              <li>
+                <a href="https://www.irs.gov/forms-pubs/about-form-8824" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
+                  IRS Form 8824 (Like-Kind Exchanges)
+                </a>
+              </li>
+            </ul>
+          </div>
         </section>
 
         {/* FAQs */}

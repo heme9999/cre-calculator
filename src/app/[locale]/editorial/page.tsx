@@ -31,12 +31,14 @@ const EDITORIAL_COPY: Record<
     dscrDesc: string;
     cocLabel: string;
     cocDesc: string;
+    berLabel: string;
+    berDesc: string;
     sourcesTitle: string;
     sourcesIntro: string;
-    cbreDesc: string;
-    jllDesc: string;
     fedDesc: string;
-    fannieDesc: string;
+    freddieDesc: string;
+    occDesc: string;
+    irsDesc: string;
     sourcesNote: string;
     ctaLabel: string;
   }
@@ -62,15 +64,18 @@ const EDITORIAL_COPY: Record<
     cocLabel: 'Cash-on-Cash Return',
     cocDesc:
       'Calculates the ratio of annual pre-tax cash flow received relative to the total initial equity invested (down payment plus closing costs and initial reserves).',
-    sourcesTitle: 'Public Research Portals & Reference Links',
+    berLabel: 'Break-Even Ratio (BER) vs. Break-Even Occupancy (BEO)',
+    berDesc:
+      'BER divides total fixed cash outlays (OpEx + Annual Debt Service) by Effective Gross Income (EGI). BEO divides the same total outlay by Gross Potential Income (GPI) to approximate the physical occupancy floor.',
+    sourcesTitle: 'Verified Primary Sources & Reference Documents',
     sourcesIntro:
-      'While all default values and scenario tables on this site are illustrative educational assumptions, investors researching current market conditions can consult the following public industry research portals and official rate releases:',
-    cbreDesc: 'Publicly published metro market survey portal and capitalization rate research',
-    jllDesc: 'Multifamily, industrial, office, and retail sector research publications',
-    fedDesc: 'Official U.S. Treasury yield and benchmark interest rate releases',
-    fannieDesc: 'Multifamily underwriting guidelines and DSCR coverage documentation',
+      'While all default inputs and worked examples on this site are hypothetical educational assumptions, our formulas, statutory rules, and institutional benchmarks link to the following primary documents:',
+    fedDesc: 'Official daily U.S. Treasury constant maturity yields and benchmark interest rates',
+    freddieDesc: 'Conventional multifamily Optigo fixed-rate term sheet (1.25x min DCR, 75%–80% LTV, amortizing IO test)',
+    occDesc: 'Supervisory U.S. banking handbook for CRE income verification, reserves, and stress testing',
+    irsDesc: 'Official IRS real property like-kind exchange rules, 45/180-day deadlines, and Form 8824 guidance',
     sourcesNote:
-      'Market conditions change continuously. Default numbers and benchmark tables on this site are for educational modeling only; verify the latest published data directly from primary sources before making transaction decisions.',
+      'Market conditions and tax regulations change over time. Default numbers and worked examples on this site are hypothetical modeling assumptions; verify current figures and legal/tax rules directly with primary sources and qualified advisors.',
     ctaLabel: 'Launch Deal Analyzer Tool',
   },
   zh: {
@@ -94,15 +99,18 @@ const EDITORIAL_COPY: Record<
     cocLabel: 'Cash-on-Cash Return (现金回报率)',
     cocDesc:
       '衡量投资者实际投入的现金总额（首付款加过户费用与初始储备金）在首年产生的税前现金流回报比例。',
-    sourcesTitle: '公开研究门户与官方参考链接',
+    berLabel: '收支平衡比率 (BER) 与盈亏平衡入住率 (BEO)',
+    berDesc:
+      'BER 以运营支出加年还本付息总额除以有效毛收入（EGI）；BEO 以同一成本总额除以潜在总租金（GPI），用于估算不产生现金流赤字所需的最低物理出租率。',
+    sourcesTitle: '已核验的一手官方文档与参考出处',
     sourcesIntro:
-      '本站计算器默认值与示例区间均为教学测算假设；若需查询最新公开市场报告或官方基准利率，可访问以下机构研究门户与官方数据发布页：',
-    cbreDesc: '公开都市圈市场调查门户与资本化率研究报告入口',
-    jllDesc: '多户住宅、工业、办公与零售行业研究出版物',
-    fedDesc: '美联储官方国债收益率与基准利率统计发布',
-    fannieDesc: '多户住宅承销指南与 DSCR 偿债覆盖标准文档',
+      '本站计算器默认值与示例均为教学假设；文中涉及的基准利率、机构审贷规则与税法条款均对应以下可直接访问的一手官方与公开文档：',
+    fedDesc: '美联储 H.15 官方每日美国国债收益率与基准利率统计发布',
+    freddieDesc: 'Freddie Mac Optigo 常规多户固定利率条款表（最低 1.25x DCR、75%–80% LTV 与摊销口径测试）',
+    occDesc: '美国货币监理署（OCC）商业地产信贷监理手册：NOI 核实、储备金与压力测试规范',
+    irsDesc: '美国国税局（IRS）不动产 1031 同类置换规则、45/180 天法定期限与 Form 8824 指南',
     sourcesNote:
-      '市场数据随时间持续波动。本站提供的示例数值仅用于教学建模；在做出真实交易决策前，请直接查阅上述原始机构最新发布报告。',
+      '市场利率与税法条款随时间变化。本站示例数值仅用于教学建模；实际交易决策前请直接查阅一手官方发布并咨询持牌专业人士。',
     ctaLabel: '体验 Deal Analyzer 综合尽调工具',
   },
   es: {
@@ -126,15 +134,18 @@ const EDITORIAL_COPY: Record<
     cocLabel: 'Retorno Efectivo sobre Efectivo (Cash-on-Cash)',
     cocDesc:
       'Calcula la proporción del flujo de caja anual antes de impuestos en relación con el capital total en efectivo invertido inicialmente (enganche más costos de cierre y reservas).',
-    sourcesTitle: 'Portales Públicos de Investigación y Enlaces de Referencia',
+    berLabel: 'Ratio de Equilibrio (BER) vs. Ocupación de Equilibrio (BEO)',
+    berDesc:
+      'El BER divide el desembolso fijo total (OpEx + servicio anual de deuda) entre el Ingreso Bruto Efectivo (EGI). El BEO divide el mismo costo entre el Ingreso Potencial Bruto (GPI) para estimar la ocupación mínima.',
+    sourcesTitle: 'Fuentes Primarias Verificadas y Documentos Oficiales',
     sourcesIntro:
-      'Si bien todos los valores predeterminados y tablas de escenarios de este sitio son supuestos ilustrativos con fines educativos, los inversionistas que deseen consultar informes públicos del sector o tasas oficiales pueden visitar los siguientes portales:',
-    cbreDesc: 'Portal público de encuestas de tasas de capitalización e investigación de mercado',
-    jllDesc: 'Publicaciones de investigación sobre sectores multifamiliar, industrial, oficinas y retail',
-    fedDesc: 'Publicación oficial de tasas de interés y rendimientos de bonos del Tesoro de EE.UU.',
-    fannieDesc: 'Guías de evaluación multifamiliar y estándares de cobertura DSCR',
+      'Aunque los valores predeterminados y ejemplos de este sitio son supuestos educativos hipotéticos, nuestras fórmulas, normas fiscales y referencias institucionales enlazan a los siguientes documentos oficiales:',
+    fedDesc: 'Publicación oficial diaria de tasas de interés y rendimientos del Tesoro de EE.UU.',
+    freddieDesc: 'Hoja de términos Optigo de Freddie Mac para multifamiliar (DCR mínimo 1.25x, LTV 75%–80%)',
+    occDesc: 'Manual de la OCC sobre evaluación de crédito comercial, reservas de capital y pruebas de estrés',
+    irsDesc: 'Guía oficial del IRS sobre intercambios 1031 de bienes raíces, plazos de 45/180 días y Formulario 8824',
     sourcesNote:
-      'Las condiciones del mercado cambian continuamente. Las cifras de ejemplo de este sitio son exclusivamente para modelado educativo; verifique siempre las publicaciones más recientes en las fuentes originales antes de tomar decisiones de inversión.',
+      'Las condiciones del mercado y las normas fiscales cambian con el tiempo. Las cifras de ejemplo son supuestos hipotéticos para modelado educativo; verifique siempre los datos vigentes en las fuentes oficiales.',
     ctaLabel: 'Abrir Herramienta Deal Analyzer',
   },
   pt: {
@@ -158,15 +169,18 @@ const EDITORIAL_COPY: Record<
     cocLabel: 'Retorno sobre o Caixa Investido (Cash-on-Cash)',
     cocDesc:
       'Calcula a proporção do fluxo de caixa anual antes de impostos em relação ao capital total em dinheiro investido inicialmente (entrada mais custos de fechamento e reservas).',
-    sourcesTitle: 'Portais Públicos de Pesquisa e Links de Referência',
+    berLabel: 'Índice de Equilíbrio (BER) vs. Ocupação de Equilíbrio (BEO)',
+    berDesc:
+      'O BER divide os desembolsos fixos totais (OpEx + serviço anual da dívida) pela Receita Bruta Efetiva (EGI). O BEO divide o mesmo custo pela Receita Potencial Bruta (GPI) para estimar a ocupação mínima.',
+    sourcesTitle: 'Fontes Primárias Verificadas e Documentos Oficiais',
     sourcesIntro:
-      'Embora todos os valores padrão e tabelas de cenários deste site sejam premissas ilustrativas para fins educacionais, investidores que buscam pesquisas públicas de mercado ou taxas oficiais podem consultar os seguintes portais:',
-    cbreDesc: 'Portal público de pesquisas de mercado e estudos sobre taxas de capitalização',
-    jllDesc: 'Publicações de pesquisa sobre os setores multifamiliar, industrial, escritórios e varejo',
-    fedDesc: 'Divulgação oficial de taxas de juros e rendimentos dos títulos do Tesouro dos EUA',
-    fannieDesc: 'Diretrizes de análise multifamiliar e documentação de cobertura DSCR',
+      'Embora todos os valores padrão e exemplos deste site sejam premissas hipotéticas educativas, nossas fórmulas, normas tributárias e referências institucionais apontam para os seguintes documentos oficiais:',
+    fedDesc: 'Divulgação oficial diária de taxas de juros e rendimentos dos títulos do Tesouro dos EUA',
+    freddieDesc: 'Ficha técnica Optigo da Freddie Mac para multifamiliar (DCR mínimo 1,25x, LTV 75%–80%)',
+    occDesc: 'Manual do OCC sobre concessão de crédito comercial, reservas de capital e testes de estresse',
+    irsDesc: 'Orientação oficial do IRS sobre permutas 1031 de imóveis, prazos de 45/180 dias e Formulário 8824',
     sourcesNote:
-      'As condições de mercado mudam continuamente. Os números de exemplo neste site destinam-se apenas à modelagem educacional; verifique sempre os dados mais recentes diretamente nas fontes primárias antes de tomar decisões de investimento.',
+      'As condições de mercado e normas tributárias mudam continuamente. Os números de exemplo são premissas hipotéticas para modelagem educativa; confirme sempre os dados atualizados nas fontes oficiais.',
     ctaLabel: 'Abrir Ferramenta Deal Analyzer',
   },
 };
@@ -258,6 +272,17 @@ export default async function EditorialPage({ params }: PageProps) {
                 {copy.cocDesc}
               </p>
             </div>
+
+            {/* Break-Even Ratio & Break-Even Occupancy */}
+            <div className="pt-4 space-y-1.5">
+              <span className="font-bold text-slate-900">
+                {copy.berLabel}
+              </span>
+              <p className="text-slate-600 font-mono bg-slate-100 p-2.5 rounded-lg text-xs">BER = (Operating Expenses + Annual Debt Service) / EGI · BEO = (OpEx + ADS) / GPI</p>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                {copy.berDesc}
+              </p>
+            </div>
           </div>
         </section>
 
@@ -272,32 +297,6 @@ export default async function EditorialPage({ params }: PageProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <a
-                href="https://www.cbre.com/insights/reports/us-cap-rate-survey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-500/50 rounded-xl transition-all group block space-y-1"
-              >
-                <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-700">
-                  <span>CBRE US Cap Rate Survey</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
-                </div>
-                <p className="text-[11px] text-slate-500">{copy.cbreDesc}</p>
-              </a>
-
-              <a
-                href="https://www.us.jll.com/en/trends-and-insights/research"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-500/50 rounded-xl transition-all group block space-y-1"
-              >
-                <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-700">
-                  <span>JLL Commercial Property Research</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
-                </div>
-                <p className="text-[11px] text-slate-500">{copy.jllDesc}</p>
-              </a>
-
-              <a
                 href="https://www.federalreserve.gov/releases/h15/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -311,16 +310,42 @@ export default async function EditorialPage({ params }: PageProps) {
               </a>
 
               <a
-                href="https://multifamily.fanniemae.com/underwriting-property-types"
+                href="https://mf.freddiemac.com/docs/product/fixed_rate.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-500/50 rounded-xl transition-all group block space-y-1"
               >
                 <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-700">
-                  <span>Fannie Mae Multifamily Underwriting</span>
+                  <span>Freddie Mac Optigo® Fixed-Rate Term Sheet</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
                 </div>
-                <p className="text-[11px] text-slate-500">{copy.fannieDesc}</p>
+                <p className="text-[11px] text-slate-500">{copy.freddieDesc}</p>
+              </a>
+
+              <a
+                href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-500/50 rounded-xl transition-all group block space-y-1"
+              >
+                <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-700">
+                  <span>OCC Comptroller&apos;s Handbook: CRE Lending</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
+                </div>
+                <p className="text-[11px] text-slate-500">{copy.occDesc}</p>
+              </a>
+
+              <a
+                href="https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-500/50 rounded-xl transition-all group block space-y-1"
+              >
+                <div className="flex items-center justify-between font-bold text-slate-900 group-hover:text-emerald-700">
+                  <span>IRS Like-Kind Exchanges (IRC §1031)</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600" />
+                </div>
+                <p className="text-[11px] text-slate-500">{copy.irsDesc}</p>
               </a>
             </div>
 

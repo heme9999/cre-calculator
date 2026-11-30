@@ -4,7 +4,24 @@ import { SITE_URL } from '@/lib/constants';
 export const dynamic = 'force-static';
 
 function getLastModified(url: string): Date {
-  // Freshly updated in latest overhaul (Nov 10, 2026)
+  // Substantially updated on Nov 29, 2026 (About, Editorial, and 9 Guides)
+  if (
+    url.includes('/about/') ||
+    url.includes('/editorial/') ||
+    url.includes('/guides/cap-rate-benchmarks-by-city/') ||
+    url.includes('/guides/how-to-estimate-noi/') ||
+    url.includes('/guides/1031-exchange-process/') ||
+    url.includes('/guides/how-to-underwrite-a-deal/') ||
+    url.includes('/guides/dscr-complete-guide/') ||
+    url.includes('/guides/loan-amortization-and-balloon-loans/') ||
+    url.includes('/guides/cash-on-cash-vs-irr/') ||
+    url.includes('/guides/buy-vs-lease-decision-framework/') ||
+    url.includes('/guides/commercial-real-estate-underwriting-checklist/')
+  ) {
+    return new Date('2026-11-29T14:00:00.000Z');
+  }
+
+  // Freshly updated in Nov 10, 2026 overhaul
   if (
     url.endsWith('/') && (url.endsWith('/en/') || url.endsWith('/zh/') || url.endsWith('/es/') || url.endsWith('/pt/')) ||
     url.includes('/calculators/1031-exchange/') ||
@@ -12,13 +29,6 @@ function getLastModified(url: string): Date {
     url.includes('/calculators/cap-rate/') ||
     url.includes('/calculators/break-even-ratio/') ||
     url.includes('/calculators/apartment-building-mortgage/') ||
-    url.includes('/guides/dscr-complete-guide/') ||
-    url.includes('/guides/loan-amortization-and-balloon-loans/') ||
-    url.includes('/guides/cash-on-cash-vs-irr/') ||
-    url.includes('/guides/buy-vs-lease-decision-framework/') ||
-    url.includes('/guides/commercial-real-estate-underwriting-checklist/') ||
-    url.includes('/guides/cap-rate-benchmarks-by-city/') && !url.includes('-cap-rates/') ||
-    url.includes('/about/') ||
     url.includes('/contact/') ||
     url.includes('/privacy/') ||
     url.includes('/glossary/irr/') ||
@@ -40,25 +50,18 @@ function getLastModified(url: string): Date {
     return new Date('2026-11-09T12:00:00.000Z');
   }
 
-  // Niche property cap rate calculators & editorial guidelines (Nov 8, 2026)
+  // Niche property cap rate calculators (Nov 8, 2026)
   if (
     url.includes('/calculators/multifamily-cap-rate/') ||
     url.includes('/calculators/industrial-cap-rate/') ||
     url.includes('/calculators/self-storage-cap-rate/') ||
-    url.includes('/calculators/nnn-lease-cap-rate/') ||
-    url.includes('/editorial/') ||
-    url.includes('/guides/how-to-underwrite-a-deal/')
+    url.includes('/calculators/nnn-lease-cap-rate/')
   ) {
     return new Date('2026-11-08T10:00:00.000Z');
   }
 
-  // City cap rate benchmark guides & reference guides (Nov 7, 2026)
-  if (
-    url.includes('-cap-rates/') ||
-    url.includes('/guides/how-to-estimate-noi/') ||
-    url.includes('/guides/1031-exchange-process/') ||
-    url.endsWith('/guides/')
-  ) {
+  // Guides Hub (Nov 7, 2026)
+  if (url.endsWith('/guides/')) {
     return new Date('2026-11-07T14:00:00.000Z');
   }
 
@@ -68,7 +71,7 @@ function getLastModified(url: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
-  // 172 High-Value Indexable URLs (43 Symmetrical Routes × 4 Locales: en, zh, es, pt)
+  // 156 High-Value Indexable URLs (39 Symmetrical Routes × 4 Locales: en, zh, es, pt)
   const approvedUrls = [
     // English Pages (43)
     `${SITE_URL}/en/`,
@@ -105,10 +108,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/glossary/beo/`,
     `${SITE_URL}/en/glossary/irr/`,
     `${SITE_URL}/en/glossary/grm/`,
-    `${SITE_URL}/en/guides/cap-rate-benchmarks-by-city/austin-tx-cap-rates/`,
-    `${SITE_URL}/en/guides/cap-rate-benchmarks-by-city/miami-fl-cap-rates/`,
-    `${SITE_URL}/en/guides/cap-rate-benchmarks-by-city/dallas-tx-cap-rates/`,
-    `${SITE_URL}/en/guides/cap-rate-benchmarks-by-city/phoenix-az-cap-rates/`,
     `${SITE_URL}/en/about/`,
     `${SITE_URL}/en/privacy/`,
     `${SITE_URL}/en/contact/`,
@@ -150,10 +149,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/glossary/beo/`,
     `${SITE_URL}/zh/glossary/irr/`,
     `${SITE_URL}/zh/glossary/grm/`,
-    `${SITE_URL}/zh/guides/cap-rate-benchmarks-by-city/austin-tx-cap-rates/`,
-    `${SITE_URL}/zh/guides/cap-rate-benchmarks-by-city/miami-fl-cap-rates/`,
-    `${SITE_URL}/zh/guides/cap-rate-benchmarks-by-city/dallas-tx-cap-rates/`,
-    `${SITE_URL}/zh/guides/cap-rate-benchmarks-by-city/phoenix-az-cap-rates/`,
     `${SITE_URL}/zh/about/`,
     `${SITE_URL}/zh/privacy/`,
     `${SITE_URL}/zh/contact/`,
@@ -195,10 +190,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/glossary/beo/`,
     `${SITE_URL}/es/glossary/irr/`,
     `${SITE_URL}/es/glossary/grm/`,
-    `${SITE_URL}/es/guides/cap-rate-benchmarks-by-city/austin-tx-cap-rates/`,
-    `${SITE_URL}/es/guides/cap-rate-benchmarks-by-city/miami-fl-cap-rates/`,
-    `${SITE_URL}/es/guides/cap-rate-benchmarks-by-city/dallas-tx-cap-rates/`,
-    `${SITE_URL}/es/guides/cap-rate-benchmarks-by-city/phoenix-az-cap-rates/`,
     `${SITE_URL}/es/about/`,
     `${SITE_URL}/es/privacy/`,
     `${SITE_URL}/es/contact/`,
@@ -240,10 +231,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/glossary/beo/`,
     `${SITE_URL}/pt/glossary/irr/`,
     `${SITE_URL}/pt/glossary/grm/`,
-    `${SITE_URL}/pt/guides/cap-rate-benchmarks-by-city/austin-tx-cap-rates/`,
-    `${SITE_URL}/pt/guides/cap-rate-benchmarks-by-city/miami-fl-cap-rates/`,
-    `${SITE_URL}/pt/guides/cap-rate-benchmarks-by-city/dallas-tx-cap-rates/`,
-    `${SITE_URL}/pt/guides/cap-rate-benchmarks-by-city/phoenix-az-cap-rates/`,
     `${SITE_URL}/pt/about/`,
     `${SITE_URL}/pt/privacy/`,
     `${SITE_URL}/pt/contact/`,

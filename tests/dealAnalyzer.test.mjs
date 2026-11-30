@@ -250,7 +250,7 @@ try {
       assert.ok(dealAnalyzerPage.includes('$186,226'), 'deal-analyzer page should include stress debt service $186,226');
       assert.ok(!dealAnalyzerPage.includes('$186,225'), 'deal-analyzer page should NOT include outdated $186,225');
 
-      assert.ok(cashOnCashPage.includes('$186,226'), 'cash-on-cash page should include stress debt service $186,226');
+      assert.ok(cashOnCashPage.includes('$212,829'), 'cash-on-cash page should include stress debt service $212,829');
       assert.ok(!cashOnCashPage.includes('$186,225'), 'cash-on-cash page should NOT include outdated $186,225');
 
       assert.ok(dealAnalyzerPage.includes('82.13%'), 'deal-analyzer page should include base BER 82.13%');
@@ -301,9 +301,9 @@ try {
       assert.ok(!enContent.includes('~8.60%'));
       assert.ok(!zhContent.includes('约8.60%'));
 
-      // Accurately cites 2026-02-18 Newmark survey and clarifies educational benchmarks
-      assert.ok(enContent.includes("date: '2026-02-18'"));
-      assert.ok(zhContent.includes("date: '2026-02-18'"));
+      // Accurately cites 2026-10-07 Boulder Group Q3 2026 report and clarifies educational benchmarks
+      assert.ok(enContent.includes("date: '2026-10-07'"));
+      assert.ok(zhContent.includes("date: '2026-10-07'"));
       assert.ok(enContent.includes('educational directional benchmarks'));
       assert.ok(zhContent.includes('方向性参考基准'));
 

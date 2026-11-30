@@ -1,11 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArticleGuideContent } from '@/content/types';
-import { JsonLd, getArticleJsonLd } from '@/components/seo/JsonLd';
+import { JsonLd, getArticleJsonLd, getFaqPageJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen, AlertTriangle, Database } from 'lucide-react';
 import { SITE_URL } from '@/lib/constants';
 import { UnderwritingWorkflowDiagram } from './visuals/UnderwritingWorkflowDiagram';
-import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { MarkdownContent, parseInline } from '@/components/common/MarkdownContent';
 
 interface Props {
   content: ArticleGuideContent;
@@ -28,9 +28,18 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
     locale
   );
 
+  const plainFaqs = (content.faqs || []).map((f) => ({
+    question: f.question,
+    answer: f.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1'),
+  }));
+  const jsonLdScripts: Record<string, unknown>[] = [jsonLdData];
+  if (plainFaqs.length > 0) {
+    jsonLdScripts.push(getFaqPageJsonLd(plainFaqs));
+  }
+
   return (
     <article className="space-y-10 py-4 max-w-4xl mx-auto">
-      <JsonLd data={jsonLdData} />
+      <JsonLd data={jsonLdScripts} />
 
       {/* Header & Breadcrumb */}
       <header className="space-y-3 border-b border-slate-200 pb-6">
@@ -43,12 +52,12 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
         </nav>
 
         <div className="flex flex-wrap items-center gap-2 pt-1 pb-1">
-          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            {isZh ? '最后审核：2026年11月 · 独立核验' : isEs ? 'Última revisión: Noviembre 2026 · Verificado' : isPt ? 'Última revisão: Novembro 2026 · Verificado' : 'Last Reviewed: November 2026 · Verified'}
-          </span>
-          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+          <Link
+            href={`/${locale}/about/`}
+            className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors"
+          >
             {isZh ? '作者：Peter (独立开发者)' : isEs ? 'Autor: Peter (Desarrollador)' : isPt ? 'Autor: Peter (Desenvolvedor)' : 'By Peter (Independent Developer)'}
-          </span>
+          </Link>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
@@ -203,7 +212,7 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
             {content.faqs.map((faq, idx) => (
               <div key={idx} className={idx > 0 ? 'pt-6' : ''}>
                 <h3 className="text-base font-bold text-slate-900 mb-2">{faq.question}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+                <MarkdownContent content={faq.answer} className="text-xs sm:text-sm text-slate-600 leading-relaxed" />
               </div>
             ))}
           </div>
@@ -217,10 +226,10 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
             <Database className="w-4 h-4 text-slate-600" />
             {content.dataSourcesTitle || (isZh ? '数据来源与参考文献' : isEs ? 'Fuentes de Datos y Referencias' : isPt ? 'Fontes de Dados e Referências' : 'Data Sources & References')}
           </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 list-disc list-inside">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 list-disc list-inside">
             {content.dataSources.map((source, idx) => (
-              <li key={idx} className="leading-relaxed font-mono text-[11px] text-slate-600">
-                {source}
+              <li key={idx} className="leading-relaxed text-xs text-slate-600">
+                {parseInline(source)}
               </li>
             ))}
           </ul>

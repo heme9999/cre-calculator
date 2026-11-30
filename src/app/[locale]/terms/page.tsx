@@ -18,7 +18,7 @@ const TERMS_COPY = {
     metaDescription: 'Terms of Use, financial disclaimers, client-side execution principles, and intellectual property terms for CRE Calculators.',
     badge: 'Terms of Service',
     h1: 'Terms of Use & Financial Disclaimers',
-    effectiveDate: 'Last Updated & Reviewed: November 2026',
+    effectiveDate: 'Effective Date: November 2026',
     disclaimerTitle: 'Important Financial, Legal, and Investment Notice',
     disclaimerDesc: 'All tools, financial formulas, worked examples, and market guidelines provided on crecalculators.com are for educational and estimation purposes only. They do not constitute legal, tax (CPA), mortgage brokering, or registered investment advice. Always consult a qualified professional before executing commercial real estate transactions.',
     sections: [
@@ -53,7 +53,7 @@ const TERMS_COPY = {
     metaDescription: 'CRE Calculators 网站服务条款、浏览器本地测算原则、知识产权及财务免责声明。',
     badge: '服务条款',
     h1: '服务条款与财务免责声明',
-    effectiveDate: '最后更新与审查：2026年11月',
+    effectiveDate: '生效日期：2026年11月',
     disclaimerTitle: '重要财务、法律与投资免责声明',
     disclaimerDesc: 'crecalculators.com 提供的所有商业地产计算器、公式推导、数据模型及指南文章仅供财务估算与教学参考，不构成任何形式的法律、税务（如 1031 Exchange 资格判断）或注册投资顾问建议。在做任何真实交易决策前，请务必咨询您的 CPA、执业律师及专业商业地产经纪。',
     sections: [
@@ -88,7 +88,7 @@ const TERMS_COPY = {
     metaDescription: 'Términos de uso, descargos de responsabilidad financiera y normas de propiedad intelectual de CRE Calculators.',
     badge: 'Términos de Servicio',
     h1: 'Términos de Uso y Descargo de Responsabilidad',
-    effectiveDate: 'Última revisión: Noviembre 2026',
+    effectiveDate: 'Fecha de entrada en vigor: Noviembre 2026',
     disclaimerTitle: 'Aviso Financiero y Legal Importante',
     disclaimerDesc: 'Todas las calculadoras, modelos financieros, supuestos ilustrativos y guías de crecalculators.com tienen fines exclusivamente educativos y de estimación preliminar. No constituyen asesoramiento legal, fiscal o de inversión formal.',
     sections: [
@@ -123,7 +123,7 @@ const TERMS_COPY = {
     metaDescription: 'Termos de uso, avisos de isenção financeira e diretrizes de utilização das ferramentas do CRE Calculators.',
     badge: 'Termos de Serviço',
     h1: 'Termos de Uso e Isenção de Responsabilidade',
-    effectiveDate: 'Última revisão: Novembro 2026',
+    effectiveDate: 'Data de vigência: Novembro 2026',
     disclaimerTitle: 'Aviso Financeiro e Jurídico Importante',
     disclaimerDesc: 'Todas as ferramentas, fórmulas e simulações do crecalculators.com possuem caráter puramente educativo e de estimativa preliminar. Não constituem aconselhamento tributário, jurídico ou financeiro.',
     sections: [

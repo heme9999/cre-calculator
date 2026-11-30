@@ -106,10 +106,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Austin',
       state: 'TX',
       marketTier: 'Tier-2 Tech Metro (Illustrative Underwriting Case)',
-      metaTitle: 'Austin, TX Cap Rate Underwriting Scenarios | CRE Modeling Guide',
+      metaTitle: 'Austin, TX Cap Rate Hypothetical Examples | CRE Modeling Guide',
       metaDescription:
         'Explore illustrative commercial real estate cap rate scenarios for Austin, Texas across multifamily, industrial, retail, and office underwriting models.',
-      h1: 'Austin, TX Commercial Real Estate Cap Rate Underwriting Scenarios',
+      h1: 'Austin, TX Commercial Real Estate Cap Rate Hypothetical Examples',
       subtitle:
         'Illustrative capitalization rate ranges, regional underwriting drivers, and step-by-step financial modeling examples for the Greater Austin metropolitan area.',
       overview:
@@ -120,7 +120,7 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
         { title: 'Suburban Corridor Expansion', desc: 'Population growth in Williamson and Hays counties drives neighborhood retail and shallow-bay logistics demand.' },
       ],
       benchmarks: [
-        { type: 'Multifamily (Apartments)', classARange: '5.25% - 5.75% (Illust.)', classBRange: '6.00% - 6.65% (Illust.)', trend: 'Supply-Sensitive', notes: 'Model lease-up concessions and post-sale TCAD tax reassessments.' },
+        { type: 'Multifamily (Apartments)', classARange: '5.25% - 5.75% (Illust.)', classBRange: '6.00% - 6.65% (Illust.)', trend: 'Supply-Sensitive', notes: 'Model lease-up concessions and post-sale county property tax reassessments.' },
         { type: 'Industrial / Logistics', classARange: '5.50% - 6.10% (Illust.)', classBRange: '6.25% - 6.85% (Illust.)', trend: 'NNN Lease Focus', notes: 'Compare clear heights and dock ratios along I-35 and SH-130.' },
         { type: 'Retail (Neighborhood & NNN)', classARange: '5.65% - 6.25% (Illust.)', classBRange: '6.50% - 7.20% (Illust.)', trend: 'Suburban Demand', notes: 'Underwrite tenant rent-to-sales sustainability and CAM caps.' },
         { type: 'Suburban Office', classARange: '7.50% - 8.50% (Illust.)', classBRange: '8.75% - 10.00%+ (Illust.)', trend: 'High TI Reserves', notes: 'Include conservative re-leasing downtime and tenant improvement reserves.' },
@@ -168,10 +168,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Miami',
       state: 'FL',
       marketTier: 'Coastal Gateway Metro (Illustrative Underwriting Case)',
-      metaTitle: 'Miami, FL Cap Rate Underwriting Scenarios | South Florida CRE Guide',
+      metaTitle: 'Miami, FL Cap Rate Hypothetical Examples | South Florida CRE Guide',
       metaDescription:
         'Explore illustrative commercial real estate cap rate scenarios for Miami and South Florida across multifamily, retail, industrial, and office underwriting models.',
-      h1: 'Miami, FL Commercial Real Estate Cap Rate Underwriting Scenarios',
+      h1: 'Miami, FL Commercial Real Estate Cap Rate Hypothetical Examples',
       subtitle:
         'Illustrative capitalization rate ranges, coastal insurance and tax reassessment checks, and underwriting examples for Miami-Dade and Broward counties.',
       overview:
@@ -230,10 +230,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Dallas - Fort Worth',
       state: 'TX',
       marketTier: 'Inland Logistics & Corporate Hub (Illustrative Case)',
-      metaTitle: 'Dallas-Fort Worth Cap Rate Underwriting Scenarios | DFW CRE Guide',
+      metaTitle: 'Dallas-Fort Worth Cap Rate Hypothetical Examples | DFW CRE Guide',
       metaDescription:
         'Explore illustrative commercial real estate cap rate scenarios and worked underwriting examples for Dallas-Fort Worth (DFW) industrial, multifamily, and retail.',
-      h1: 'Dallas-Fort Worth (DFW) Commercial Real Estate Cap Rate Scenarios',
+      h1: 'Dallas-Fort Worth (DFW) Commercial Real Estate Cap Rate Hypothetical Examples',
       subtitle:
         'Illustrative capitalization rate ranges, county tax reassessment checks, and step-by-step underwriting examples for the DFW Metroplex.',
       overview:
@@ -292,10 +292,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Phoenix',
       state: 'AZ',
       marketTier: 'Southwest Manufacturing & Growth Metro (Illustrative Case)',
-      metaTitle: 'Phoenix, AZ Cap Rate Underwriting Scenarios | Valley CRE Modeling Guide',
+      metaTitle: 'Phoenix, AZ Cap Rate Hypothetical Examples | Valley CRE Modeling Guide',
       metaDescription:
         'Explore illustrative commercial real estate cap rate scenarios for Phoenix, Arizona across industrial, multifamily, self-storage, and retail underwriting models.',
-      h1: 'Phoenix, AZ Commercial Real Estate Cap Rate Underwriting Scenarios',
+      h1: 'Phoenix, AZ Commercial Real Estate Cap Rate Hypothetical Examples',
       subtitle:
         'Illustrative capitalization rate ranges, Maricopa County underwriting factors, and worked financial modeling examples for Greater Phoenix.',
       overview:
@@ -355,10 +355,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: '奥斯汀 (Austin)',
       state: 'TX',
       marketTier: 'Tier-2 科技创新都市圈 (教学承销案例)',
-      metaTitle: '德州奥斯汀 (Austin) Cap Rate 承销指南 | 商业地产建模算例',
+      metaTitle: '德州奥斯汀 (Austin) Cap Rate 假设示例 | 商业地产建模指南',
       metaDescription:
         '查看德州奥斯汀（Austin）多户住宅、工业物流、零售及办公物业的教学示例 Cap Rate 承销区间、房产税重估逻辑与摊销贷款现金流算例。',
-      h1: '德州奥斯汀 (Austin, TX) 商业地产 Cap Rate 承销案例与建模指南',
+      h1: '德州奥斯汀 (Austin, TX) 商业地产 Cap Rate 假设示例与建模指南',
       subtitle:
         '针对大奥斯汀都市圈多户住宅、工业仓储、商业零售及办公资产的教学承销假设区间、区域基本面变量与完整财务测算算例。',
       overview:
@@ -369,7 +369,7 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
         { title: '卫星城走廊人口扩展', desc: '威廉姆森县（Williamson）与海斯县（Hays）的人口增长带动社区商业与轻工业仓储需求。' },
       ],
       benchmarks: [
-        { type: 'Multifamily 多户住宅公寓', classARange: '5.25% - 5.75% (示例)', classBRange: '6.00% - 6.65% (示例)', trend: '受新增供给影响', notes: '需在模型中计入免租期折让及过户后 TCAD 房产税重估。' },
+        { type: 'Multifamily 多户住宅公寓', classARange: '5.25% - 5.75% (示例)', classBRange: '6.00% - 6.65% (示例)', trend: '受新增供给影响', notes: '需在模型中计入免租期折让及过户后县级房产税重估。' },
         { type: 'Industrial 工业与仓储物流', classARange: '5.50% - 6.10% (示例)', classBRange: '6.25% - 6.85% (示例)', trend: 'NNN 租约为主', notes: '重点核查 I-35 与 SH-130 沿线仓库净层高与卸货门配置。' },
         { type: 'Retail 社区零售与 NNN 商业', classARange: '5.65% - 6.25% (示例)', classBRange: '6.50% - 7.20% (示例)', trend: '社区刚需支撑', notes: '评估租户租售比健康度及 CAM 费用分摊上限条款。' },
         { type: 'Suburban Office 郊区办公楼', classARange: '7.50% - 8.50% (示例)', classBRange: '8.75% - 10.00%+ (示例)', trend: '高装修改造储备', notes: '需预留充足的转租空置期与租户装修补贴 (TI) 储备金。' },
@@ -391,14 +391,14 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
         analysis: `承销结论：尽管名义利率（${AUS_RATE.toFixed(2)}%）低于无杠杆 Cap Rate（${AUS_CAP_RATE.toFixed(2)}%），但由于 ${AUS_AMORT} 年等额本息包含本金偿还，年度贷款常数为 ${AUS_DEBT_CONSTANT.toFixed(2)}%（高于 6.20%）。按含 2.0% 过户费的总投入现金（$${AUS_TOTAL_CASH.toLocaleString()}）计算，首年现金回报率（Cash-on-Cash Return）为 ${AUS_COC.toFixed(2)}%，偿债覆盖率（DSCR）为 ${AUS_DSCR.toFixed(2)}x。`,
       },
       localRisks: [
-        '特拉维斯县（TCAD）与威廉姆森县（WCAD）过户后的房产税重估可能显著推高年度运营费用。',
+        '特拉维斯县与威廉姆森县过户后的房产税重估可能显著推高年度运营费用。',
         '新建公寓集中交付的子市场需采用审慎的空置率与免租期（Concessions）消化假设。',
       ],
       faqs: [
         {
           question: '本页所列的奥斯汀 Cap Rate 区间是实时市场行情吗？',
           answer:
-            '不是。本页所有 Cap Rate 区间与算例均为用于财务建模教学的示例假设，不代表实时交易报价。实际项目请核查最新可比交易与县评估区（TCAD）记录。',
+            '不是。本页所有 Cap Rate 区间与算例均为用于财务建模教学的示例假设，不代表实时交易报价。实际项目请核查最新可比交易与县级税务评估记录。',
         },
         {
           question: '德州房产税如何影响奥斯汀商业地产的 Cap Rate 测算？',
@@ -417,10 +417,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: '迈阿密 (Miami)',
       state: 'FL',
       marketTier: '海岸门户都市圈 (教学承销案例)',
-      metaTitle: '佛州迈阿密 (Miami) Cap Rate 承销指南 | 南佛州商业地产建模算例',
+      metaTitle: '佛州迈阿密 (Miami) Cap Rate 假设示例 | 南佛州商业地产建模指南',
       metaDescription:
         '查看佛罗里达州迈阿密（Miami）与南佛州多户住宅、工业、零售及办公物业的教学示例 Cap Rate 承销区间及飓风保险、房产税重估建模要点。',
-      h1: '佛州迈阿密 (Miami, FL) 商业地产 Cap Rate 承销案例与建模指南',
+      h1: '佛州迈阿密 (Miami, FL) 商业地产 Cap Rate 假设示例与建模指南',
       subtitle:
         '针对迈阿密-戴德县与布劳沃德县商业物业的教学承销假设区间、沿海风灾保险与税基重置测算框架。',
       overview:
@@ -479,10 +479,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: '达拉斯 - 沃斯堡 (DFW)',
       state: 'TX',
       marketTier: '内陆物流与企业总部枢纽 (教学承销案例)',
-      metaTitle: '达拉斯-沃斯堡 (DFW) Cap Rate 承销指南 | 商业地产建模算例',
+      metaTitle: '达拉斯-沃斯堡 (DFW) Cap Rate 假设示例 | 商业地产建模指南',
       metaDescription:
         '查看德州达拉斯-沃斯堡（DFW）工业物流、多户住宅、零售及办公物业的教学示例 Cap Rate 承销区间与摊销贷款现金流算例。',
-      h1: '达拉斯-沃斯堡 (DFW) 商业地产 Cap Rate 承销案例与建模指南',
+      h1: '达拉斯-沃斯堡 (DFW) 商业地产 Cap Rate 假设示例与建模指南',
       subtitle:
         '针对达拉斯-沃斯堡都会区工业物流、多户住宅、零售商业及办公资产的教学承销假设区间、多县税基重估及完整财务测算算例。',
       overview:
@@ -541,10 +541,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: '凤凰城 (Phoenix)',
       state: 'AZ',
       marketTier: '美西南先进制造与物流枢纽 (教学承销案例)',
-      metaTitle: '亚利桑那州凤凰城 (Phoenix) Cap Rate 承销指南 | 商业地产建模算例',
+      metaTitle: '亚利桑那州凤凰城 (Phoenix) Cap Rate 假设示例 | 商业地产建模指南',
       metaDescription:
         '查看亚利桑那州凤凰城（Phoenix）工业物流、多户住宅、自助仓储及零售物业的教学示例 Cap Rate 承销区间与马里科帕县尽调要点。',
-      h1: '亚利桑那州凤凰城 (Phoenix, AZ) 商业地产 Cap Rate 承销案例与指南',
+      h1: '亚利桑那州凤凰城 (Phoenix, AZ) 商业地产 Cap Rate 假设示例与建模指南',
       subtitle:
         '针对大凤凰城都会区（Valley of the Sun）工业仓储、多户住宅、自助仓储及零售商业的教学承销假设区间与财务建模算例。',
       overview:
@@ -604,10 +604,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Austin',
       state: 'TX',
       marketTier: 'Metrópoli Tecnológica Tier-2 (Caso Ilustrativo)',
-      metaTitle: 'Escenarios de Cap Rate en Austin, TX | Guía de Evaluación CRE',
+      metaTitle: 'Ejemplos Hipotéticos de Cap Rate en Austin, TX | Guía CRE',
       metaDescription:
         'Explore escenarios ilustrativos de Cap Rate para bienes raíces comerciales en Austin, Texas: modelos multifamiliares, industriales, comerciales y de oficinas.',
-      h1: 'Escenarios de Evaluación de Cap Rate Comercial en Austin, TX',
+      h1: 'Ejemplos Hipotéticos de Cap Rate Comercial en Austin, TX',
       subtitle:
         'Rangos ilustrativos de tasas de capitalización, factores económicos regionales y ejemplos paso a paso de modelado financiero para el área metropolitana de Austin.',
       overview:
@@ -618,7 +618,7 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
         { title: 'Expansión de Corredores Suburbanos', desc: 'El crecimiento poblacional en los condados de Williamson y Hays sostiene la demanda de comercio vecinal y bodegas logísticas.' },
       ],
       benchmarks: [
-        { type: 'Multifamiliar (Apartamentos)', classARange: '5.25% - 5.75% (Ilust.)', classBRange: '6.00% - 6.65% (Ilust.)', trend: 'Sensible a Oferta', notes: 'Modele concesiones de renta y reavalúos fiscales de TCAD tras la compra.' },
+        { type: 'Multifamiliar (Apartamentos)', classARange: '5.25% - 5.75% (Ilust.)', classBRange: '6.00% - 6.65% (Ilust.)', trend: 'Sensible a Oferta', notes: 'Modele concesiones de renta y reavalúos fiscales del condado tras la compra.' },
         { type: 'Industrial y Logística', classARange: '5.50% - 6.10% (Ilust.)', classBRange: '6.25% - 6.85% (Ilust.)', trend: 'Enfoque en NNN', notes: 'Evalúe altura libre y puertas de carga en los corredores I-35 y SH-130.' },
         { type: 'Retail (Vecinal y NNN)', classARange: '5.65% - 6.25% (Ilust.)', classBRange: '6.50% - 7.20% (Ilust.)', trend: 'Demanda Suburbana', notes: 'Verifique la relación renta-ventas del inquilino y límites de CAM.' },
         { type: 'Oficinas Suburbanas', classARange: '7.50% - 8.50% (Ilust.)', classBRange: '8.75% - 10.00%+ (Ilust.)', trend: 'Altas Reservas TI', notes: 'Incluya reservas conservadoras para vacancia y mejoras para inquilinos (TI).' },
@@ -666,10 +666,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Miami',
       state: 'FL',
       marketTier: 'Metrópoli Costera Internacional (Caso Ilustrativo)',
-      metaTitle: 'Escenarios de Cap Rate en Miami, FL | Guía CRE del Sur de Florida',
+      metaTitle: 'Ejemplos Hipotéticos de Cap Rate en Miami, FL | Guía CRE',
       metaDescription:
         'Explore escenarios ilustrativos de Cap Rate para bienes raíces comerciales en Miami y el Sur de Florida: multifamiliar, retail, industrial y oficinas.',
-      h1: 'Escenarios de Evaluación de Cap Rate Comercial en Miami, FL',
+      h1: 'Ejemplos Hipotéticos de Cap Rate Comercial en Miami, FL',
       subtitle:
         'Rangos ilustrativos de tasas de capitalización, análisis de seguros costeros y reavalúos fiscales, y ejemplos prácticos para los condados de Miami-Dade y Broward.',
       overview:
@@ -728,10 +728,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Dallas - Fort Worth',
       state: 'TX',
       marketTier: 'Centro Logístico y Corporativo Interior (Caso Ilustrativo)',
-      metaTitle: 'Escenarios de Cap Rate en Dallas-Fort Worth | Guía CRE de DFW',
+      metaTitle: 'Ejemplos Hipotéticos de Cap Rate en Dallas-Fort Worth | Guía CRE',
       metaDescription:
         'Explore escenarios ilustrativos de Cap Rate y ejemplos prácticos de evaluación financiera para activos industriales, multifamiliares y comerciales en Dallas-Fort Worth (DFW).',
-      h1: 'Escenarios de Evaluación de Cap Rate Comercial en Dallas-Fort Worth (DFW)',
+      h1: 'Ejemplos Hipotéticos de Cap Rate Comercial en Dallas-Fort Worth (DFW)',
       subtitle:
         'Rangos ilustrativos de tasas de capitalización, verificaciones de reavalúos fiscales por condado y ejemplos paso a paso para el Metroplex de DFW.',
       overview:
@@ -790,10 +790,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Phoenix',
       state: 'AZ',
       marketTier: 'Metrópoli de Manufactura y Logística del Suroeste (Caso Ilustrativo)',
-      metaTitle: 'Escenarios de Cap Rate en Phoenix, AZ | Guía de Modelado CRE',
+      metaTitle: 'Ejemplos Hipotéticos de Cap Rate en Phoenix, AZ | Guía CRE',
       metaDescription:
         'Explore escenarios ilustrativos de Cap Rate para bienes raíces comerciales en Phoenix, Arizona: modelos industriales, multifamiliares, self-storage y retail.',
-      h1: 'Escenarios de Evaluación de Cap Rate Comercial en Phoenix, AZ',
+      h1: 'Ejemplos Hipotéticos de Cap Rate Comercial en Phoenix, AZ',
       subtitle:
         'Rangos ilustrativos de tasas de capitalización, factores de evaluación en el Condado de Maricopa y ejemplos de modelado financiero para el Gran Phoenix.',
       overview:
@@ -853,10 +853,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Austin',
       state: 'TX',
       marketTier: 'Metrópole Tecnológica Tier-2 (Caso Ilustrativo)',
-      metaTitle: 'Cenários de Cap Rate em Austin, TX | Guia de Análise CRE',
+      metaTitle: 'Exemplos Hipotéticos de Cap Rate em Austin, TX | Guia CRE',
       metaDescription:
         'Explore cenários ilustrativos de Cap Rate para imóveis comerciais em Austin, Texas: modelos multifamiliares, industriais, de varejo e escritórios.',
-      h1: 'Cenários de Análise de Cap Rate Comercial em Austin, TX',
+      h1: 'Exemplos Hipotéticos de Cap Rate Comercial em Austin, TX',
       subtitle:
         'Faixas ilustrativas de taxas de capitalização, vetores econômicos regionais e exemplos passo a passo de modelagem financeira para a região metropolitana de Austin.',
       overview:
@@ -867,7 +867,7 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
         { title: 'Expansão de Corredores Suburbanos', desc: 'O crescimento populacional nos condados de Williamson e Hays sustenta a demanda por varejo de vizinhança e galpões logísticos.' },
       ],
       benchmarks: [
-        { type: 'Multifamiliar (Apartamentos)', classARange: '5.25% - 5.75% (Ilust.)', classBRange: '6.00% - 6.65% (Ilust.)', trend: 'Sensível à Oferta', notes: 'Modele concessões de aluguel e reavaliações fiscais do TCAD após a compra.' },
+        { type: 'Multifamiliar (Apartamentos)', classARange: '5.25% - 5.75% (Ilust.)', classBRange: '6.00% - 6.65% (Ilust.)', trend: 'Sensível à Oferta', notes: 'Modele concessões de aluguel e reavaliações fiscais do condado após a compra.' },
         { type: 'Industrial e Logística', classARange: '5.50% - 6.10% (Ilust.)', classBRange: '6.25% - 6.85% (Ilust.)', trend: 'Foco em NNN', notes: 'Avalie pé-direito livre e docas nos corredores I-35 e SH-130.' },
         { type: 'Varejo (Vizinhança e NNN)', classARange: '5.65% - 6.25% (Ilust.)', classBRange: '6.50% - 7.20% (Ilust.)', trend: 'Demanda Suburbana', notes: 'Verifique a relação aluguel-vendas do inquilino e tetos de CAM.' },
         { type: 'Escritórios Suburbanos', classARange: '7.50% - 8.50% (Ilust.)', classBRange: '8.75% - 10.00%+ (Ilust.)', trend: 'Altas Reservas TI', notes: 'Inclua reservas conservadoras para vacância e melhorias para inquilinos (TI).' },
@@ -915,10 +915,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Miami',
       state: 'FL',
       marketTier: 'Metrópole Costeira Internacional (Caso Ilustrativo)',
-      metaTitle: 'Cenários de Cap Rate em Miami, FL | Guia CRE do Sul da Flórida',
+      metaTitle: 'Exemplos Hipotéticos de Cap Rate em Miami, FL | Guia CRE',
       metaDescription:
         'Explore cenários ilustrativos de Cap Rate para imóveis comerciais em Miami e no Sul da Flórida: multifamiliar, varejo, industrial e escritórios.',
-      h1: 'Cenários de Análise de Cap Rate Comercial em Miami, FL',
+      h1: 'Exemplos Hipotéticos de Cap Rate Comercial em Miami, FL',
       subtitle:
         'Faixas ilustrativas de taxas de capitalização, verificação de seguros costeiros e reavaliação fiscal, e exemplos práticos para os condados de Miami-Dade e Broward.',
       overview:
@@ -977,10 +977,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Dallas - Fort Worth',
       state: 'TX',
       marketTier: 'Polo Logístico e Corporativo Continental (Caso Ilustrativo)',
-      metaTitle: 'Cenários de Cap Rate em Dallas-Fort Worth | Guia CRE de DFW',
+      metaTitle: 'Exemplos Hipotéticos de Cap Rate em Dallas-Fort Worth | Guia CRE',
       metaDescription:
         'Explore cenários ilustrativos de Cap Rate e exemplos práticos de análise financeira para ativos industriais, multifamiliares e de varejo em Dallas-Fort Worth (DFW).',
-      h1: 'Cenários de Análise de Cap Rate Comercial em Dallas-Fort Worth (DFW)',
+      h1: 'Exemplos Hipotéticos de Cap Rate Comercial em Dallas-Fort Worth (DFW)',
       subtitle:
         'Faixas ilustrativas de taxas de capitalização, verificações de reavaliação fiscal por condado e exemplos passo a passo para o Metroplex de DFW.',
       overview:
@@ -1039,10 +1039,10 @@ export const cityCapRatesContent: Record<string, Record<CitySlug, CityCapRateDat
       cityName: 'Phoenix',
       state: 'AZ',
       marketTier: 'Metrópole de Manufatura e Logística do Sudoeste (Caso Ilustrativo)',
-      metaTitle: 'Cenários de Cap Rate em Phoenix, AZ | Guia de Modelagem CRE',
+      metaTitle: 'Exemplos Hipotéticos de Cap Rate em Phoenix, AZ | Guia CRE',
       metaDescription:
         'Explore cenários ilustrativos de Cap Rate para imóveis comerciais em Phoenix, Arizona: modelos industriais, multifamiliares, self-storage e varejo.',
-      h1: 'Cenários de Análise de Cap Rate Comercial em Phoenix, AZ',
+      h1: 'Exemplos Hipotéticos de Cap Rate Comercial em Phoenix, AZ',
       subtitle:
         'Faixas ilustrativas de taxas de capitalização, fatores de análise no Condado de Maricopa e exemplos de modelagem financeira para a Grande Phoenix.',
       overview:

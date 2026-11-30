@@ -327,7 +327,7 @@ export const ptContent: LocaleContent = {
       { label: 'Constante do Empréstimo', desc: 'Percentual anualizado de amortização e juros por dólar financiado' },
     ],
     exampleTitle: 'Estudo de Caso: Condomínio Multifamiliar de 36 Unidades ($4,5M, NOI $346,788)',
-    exampleContent: 'Avaliando um condomínio residencial de 36 unidades ($4,500,000 de preço de compra, aluguel de $1,300/mês por unidade, GPI de $561,600, 5% de vacância ($28,080), OpEx de $186,732, gerando Cap Rate de 7,71% e NOI de $346,788):\n\n• Financiamento Bancário Comercial (75% LTV, 1.25x DSCR, 6,50% de juros, amortização em 25 anos):\n  - Limite por LTV (75%): $3,375,000\n  - Limite por DSCR (1.25x): $346,788 ÷ 1.25 = $277,430 / ano\n  - Financiamento Máximo por DSCR: $3,423,800\n  - Financiamento Aprovado: $3,375,000 (Limitado pelo LTV)\n  - Parcela Mensal: $22,789 ($273,471 anuais)\n  - DSCR Efetivo: 1,27x (Margem sólida acima do patamar de 1.25x)\n  - Fluxo de Caixa Líquido antes dos impostos: $73,317 / ano\n  - Retorno sobre Entrada (CoC): 6,52% sobre $1,125,000\n\n• Financiamento de Agência Fannie Mae / Freddie Mac (80% LTV, 1.25x DSCR, 6,25% de juros, amortização em 30 anos):\n  - Limite por LTV (80%): $3,600,000\n  - Limite por DSCR: $3,754,635\n  - Financiamento Aprovado: $3,600,000 (Limitado pelo LTV)\n  - Parcela Mensal: $22,164 ($265,963 anuais)\n  - Fluxo de Caixa: $80,825 / ano (8,98% Cash-on-Cash sobre $900,000 de entrada)\n\n*Nota: Estudo comparativo de crédito comercial baseado em parâmetros de imóveis multifamiliares.*',
+    exampleContent: 'Avaliando um condomínio residencial de 36 unidades ($4,500,000 de preço de compra, aluguel de $1,300/mês por unidade, GPI de $561,600, 5% de vacância ($28,080), OpEx de $186,732, gerando Cap Rate de 7,71% e NOI de $346,788):\n\n• Financiamento Bancário Comercial (75% LTV, 1.25x DSCR, 6,50% de juros, amortização em 25 anos):\n  - Limite por LTV (75%): $3,375,000\n  - Limite por DSCR (1.25x): $346,788 ÷ 1.25 = $277,430 / ano\n  - Financiamento Máximo por DSCR: $3,424,016\n  - Financiamento Aprovado: $3,375,000 (Limitado pelo LTV)\n  - Parcela Mensal: $22,788 ($273,459 anuais)\n  - DSCR Efetivo: 1,27x (Margem sólida acima do patamar de 1.25x)\n  - Fluxo de Caixa Líquido antes dos impostos: $73,329 / ano\n  - Retorno sobre Entrada (CoC): 6,52% sobre $1,125,000\n\n• Financiamento de Agência Fannie Mae / Freddie Mac (80% LTV, 1.25x DSCR, 6,25% de juros, amortização em 30 anos):\n  - Limite por LTV (80%): $3,600,000\n  - Limite por DSCR: $3,754,841\n  - Financiamento Aprovado: $3,600,000 (Limitado pelo LTV)\n  - Parcela Mensal: $22,166 ($265,990 anuais)\n  - Fluxo de Caixa: $80,798 / ano (8,98% Cash-on-Cash sobre $900,000 de entrada)\n\n*Nota: Estudo comparativo de crédito comercial baseado em parâmetros de imóveis multifamiliares.*',
     faqTitle: 'Perguntas Frequentes sobre Financiamento Multifamiliar',
     faqs: [
       {
@@ -454,13 +454,13 @@ export const ptContent: LocaleContent = {
       { label: 'Preço de Venda', desc: 'Preço contratual bruto de venda do imóvel alienado ($875,000 no exemplo)' },
       { label: 'Custo Base Ajustado', desc: 'Preço de compra original ($565,000) menos depreciação acumulada deduzida ($132,000) = $433,000' },
       { label: 'Despesas de Fechamento', desc: 'Comissões de corretagem e custos de escritura ($52,500)' },
-      { label: 'Recaptura §1250', desc: 'Tributação de depreciação §1250 à alíquota fixa federal de 25% (menor entre ganho ou depreciação, norma Thomson Reuters)' },
+      { label: 'Recaptura §1250', desc: 'Tributação de depreciação §1250 à alíquota fixa federal de 25% (menor entre ganho ou depreciação, IRC §1250)' },
       { label: 'Alíquota Federal LTCG', desc: 'Alíquota federal sobre ganhos de capital de longo prazo: 15% padrão (20% para faixas de alta renda, IRS Rev. Proc. 2025-32)' },
       { label: 'NIIT (3,8%)', desc: 'Tributo sobre Receita Líquida de Investimentos conforme IRC §1411' },
       { label: 'Alíquota Estadual', desc: 'Alíquota tributária estadual sobre ganho de capital (5,0% de exemplo ilustrativo)' },
     ],
     exampleTitle: 'Exemplo Prático Completo de Detalhamento Tributário 1031 (Venda de $875,000)',
-    exampleContent: 'Avaliando a alienação de um imóvel comercial por $875,000 com $52,500 em despesas de fechamento, base de aquisição original de $565,000 e $132,000 em depreciação acumulada deduzida (para investidor com status fiscal Single ou Married Filing Jointly, onde o ganho de $389,500 supera os limites legais de NIIT de $200,000 / $250,000):\n\n1. Custo Base Ajustado: $565,000 custo original − $132,000 depreciação acumulada = $433,000.\n2. Receita Líquida da Venda: $875,000 preço de venda − $52,500 despesas = $822,500 líquidos para escrow.\n3. Ganho de Capital Realizado: $822,500 receita líquida − $433,000 base ajustada = $389,500 de lucro tributável.\n\nDetalhamento dos Quatro Tributos sem a Troca 1031:\n• Imposto de Recaptura §1250 (25% sobre $132,000): $33,000\n• Imposto Federal de Ganho de Capital (15% sobre o ganho restante de $257,500): $38,625\n• Imposto NIIT (3,8% sob IRC §1411): Incide como 3,8% sobre min(Ganho, MAGI − Limite Legal). Assumindo MAGI de $650,000 (superando o limite Single $200k ou MFJ $250k além do ganho), todos os $389,500 tributam NIIT: $14,801. Rendas mais próximas ao limite recolhem proporcionalmente menos.\n• Imposto Estadual sobre Ganho de Capital (5,0% de exemplo ilustrativo sobre $389,500): $19,475\n• Total de Imposto Devido: $33,000 + $38,625 + $14,801 + $19,475 = $105,901 (alíquota efetiva combinada de 27,19% sobre o ganho apurado).\n\nResultado da Troca 1031: Ao realizar a permuta sob a Seção 1031 por meio de um Intermediário Qualificado (QI), você difere integralmente os $105,901 em tributos. Para alcançar o diferimento de 100%, deve adquirir um imóvel de substituição com valor ≥ $875,000 e reinvestir todo o capital líquido de $822,500.\n\nTratamento de Boot Tributável: Caso o investidor retenha $50,000 em dinheiro (ou reduza o saldo devedor de hipoteca sem compensação em dinheiro), esse montante é tributado como "boot". O boot recolhe impostos prioritariamente sob o cronograma acima, enquanto o saldo de ganho de $339,500 permanece totalmente diferido.\n\n*Fontes: IRS Rev. Proc. 2025-32; IRC §1250; Padrões Fiscais Thomson Reuters Checkpoint.*',
+    exampleContent: 'Avaliando a alienação de um imóvel comercial por $875,000 com $52,500 em despesas de fechamento, base de aquisição original de $565,000 e $132,000 em depreciação acumulada deduzida (para investidor com status fiscal Single ou Married Filing Jointly, onde o ganho de $389,500 supera os limites legais de NIIT de $200,000 / $250,000):\n\n1. Custo Base Ajustado: $565,000 custo original − $132,000 depreciação acumulada = $433,000.\n2. Receita Líquida da Venda: $875,000 preço de venda − $52,500 despesas = $822,500 líquidos para escrow.\n3. Ganho de Capital Realizado: $822,500 receita líquida − $433,000 base ajustada = $389,500 de lucro tributável.\n\nDetalhamento dos Quatro Tributos sem a Troca 1031:\n• Imposto de Recaptura §1250 (25% sobre $132,000): $33,000\n• Imposto Federal de Ganho de Capital (15% sobre o ganho restante de $257,500): $38,625\n• Imposto NIIT (3,8% sob IRC §1411): Incide como 3,8% sobre min(Ganho, MAGI − Limite Legal). Assumindo MAGI de $650,000 (superando o limite Single $200k ou MFJ $250k além do ganho), todos os $389,500 tributam NIIT: $14,801. Rendas mais próximas ao limite recolhem proporcionalmente menos.\n• Imposto Estadual sobre Ganho de Capital (5,0% de exemplo ilustrativo sobre $389,500): $19,475\n• Total de Imposto Devido: $33,000 + $38,625 + $14,801 + $19,475 = $105,901 (alíquota efetiva combinada de 27,19% sobre o ganho apurado).\n\nResultado da Troca 1031: Ao realizar a permuta sob a Seção 1031 por meio de um Intermediário Qualificado (QI), você difere integralmente os $105,901 em tributos. Para alcançar o diferimento de 100%, deve adquirir um imóvel de substituição com valor ≥ $875,000 e reinvestir todo o capital líquido de $822,500.\n\nTratamento de Boot Tributável: Caso o investidor retenha $50,000 em dinheiro (ou reduza o saldo devedor de hipoteca sem compensação em dinheiro), esse montante é tributado como "boot". O boot recolhe impostos prioritariamente sob o cronograma acima, enquanto o saldo de ganho de $339,500 permanece totalmente diferido.\n\n*Fontes: IRS Rev. Proc. 2025-32; IRC §1250; IRS Topic No. 409.*',
     faqTitle: 'Perguntas Frequentes sobre a Troca 1031',
     faqs: [
       {
@@ -493,7 +493,7 @@ export const ptContent: LocaleContent = {
     h1: 'Calculadora de Alugar vs Comprar Comercial',
     subtitle: 'Avalie custos do ciclo de vida completo, desembolsos operacionais e valorização patrimonial entre locar ou adquirir.',
     whatIsTitle: 'O que é a Análise de Alugar vs Comprar?',
-    whatIsContent: 'A análise de Alugar vs Comprar é o modelo financeiro indispensável para empresas e investidores avaliarem a viabilidade entre locar ou adquirir imóveis corporativos, galpões industriais ou salas comerciais.\n\nA locação exige menor aporte de capital inicial e oferece flexibilidade operacional, mas 100% dos aluguéis pagos constituem despesas sem acúmulo de patrimônio. A compra exige entrada e parcelas mensais de amortização bancária, atuando como mecanismo de poupança forçada enquanto gera patrimônio com a valorização do imóvel no longo prazo.',
+    whatIsContent: 'A análise de Alugar vs Comprar é o modelo financeiro indispensável para empresas e investidores avaliarem a viabilidade entre locar ou adquirir imóveis corporativos, galpões industriais ou salas comerciais.\n\nA locação exige menor aporte de capital inicial e oferece flexibilidade operacional, mas 100% dos aluguéis pagos constituem despesas sem acúmulo de patrimônio. A compra exige entrada e parcelas mensais de amortização bancária, atuando como mecanismo de poupança forçada enquanto gera patrimônio com a valorização do imóvel no longo prazo.\n\nLimite de premissas: esta calculadora interativa compara o serviço da dívida hipotecária contra o aluguel base em base neutra de despesas operacionais (equivalente a NNN). Se estiver comparando uma locação bruta (em que o proprietário paga impostos, seguro e manutenção) com a compra, utilize também nosso Guia Comprar vs. Alugar para incluir as despesas operacionais do proprietário.',
     formulaTitle: 'Fórmulas Financeiras',
     formulaCode: 'Desembolso Total na Locação = Somatório de [ Aluguel Anual × (1 + Reajuste)^Ano ]\nCusto Líquido da Compra = Entrada + Financiamento Acumulado Pago − Saldo Líquido na Venda\nSaldo Líquido na Venda = Valor de Venda Projetado × (1 − Custos de Venda) − Saldo Devedor Residual',
     formulaVariables: [
@@ -568,7 +568,7 @@ export const ptContent: LocaleContent = {
     metaDescription: 'Guia educacional de faixas ilustrativas de taxas de capitalização em mercados primários, secundários e terciários dos EUA por tipo de imóvel comercial.',
     h1: 'Padrões de Cap Rate nos EUA por Região Metropolitana e Tipo de Imóvel',
     subtitle: 'Faixas ilustrativas de taxas de capitalização nas principais classes de ativos e níveis de mercados metropolitanos para modelagem e análise.',
-    disclaimer: 'As taxas de capitalização oscilam continuamente em função do mercado de capitais e dos ciclos de juros. Estas faixas são parâmetros pedagógicos desenvolvidos para exercícios de modelagem e fundamentados em convenções de valuation imobiliário comercial e observações qualitativas do relatório Newmark 2026 Valuation & Advisory North American Market Survey — não constituem dados estatísticos literais ou cotações de negócios reais. Sempre consulte corretores locais atuantes e transações comparáveis recentes antes de tomar decisões de investimento.',
+    disclaimer: 'As taxas de capitalização oscilam continuamente em função do mercado de capitais e dos ciclos de juros. Exceto onde citado explicitamente o relatório The Boulder Group Q3 2026 Net Lease Research Report (7 de outubro de 2026), as faixas deste guia são parâmetros direcionais educacionais hipotéticos para prática de modelagem — não cotações de mercado em tempo real. Sempre consulte corretores locais atuantes e transações comparáveis fechadas antes de tomar decisões de investimento.',
     propertyTypeTitle: 'Padrões de Cap Rate nos EUA por Classe de Imóvel (Referência Educacional)',
     propertyTypeTableHeader: {
       type: 'Tipo de Imóvel / Subclasse do Ativo',
@@ -587,10 +587,10 @@ export const ptContent: LocaleContent = {
       { propertyType: 'Escritórios – Classe C (Secundários / Oportunidade)', range: '9.50% – 11.25% (Ilustrativo)', notes: 'Descontos expressivos em praças secundárias dentro da faixa corporativa de 5.75%–11.25%' },
       { propertyType: 'Varejo / Shopping Centers Ancorados por Supermercados', range: '5.75% – 6.50% (Ilustrativo)', notes: 'Fluxo constante de consumo essencial garante estabilidade e compressão de taxas' },
       { propertyType: 'Varejo – Galerias e Strip Centers sem Ancoragem', range: '7.00% – 9.00% (Ilustrativo)', notes: 'Dentro da baliza varejista de 5.50%–9.25% a depender do mix de lojistas' },
-      { propertyType: 'Contratos Net (NNN) – Inquilino com Grau de Investimento', range: '6.00% – 6.75% (Ilustrativo)', notes: 'Crédito corporativo sólido (CVS, 7-Eleven); CBRE documenta sub-faixa 6.00%–6.75%, média composta nacional de 6.92% (Varejo 6.69%, Galpões 7.28%, Escritórios 7.60% segundo Boulder Group T3 2026)' },
+      { propertyType: 'Contratos Net (NNN) – Inquilino com Grau de Investimento', range: '6.00% – 6.75% (Ilustrativo)', notes: 'Subfaixa ilustrativa de crédito corporativo (6.00%–6.75%); o relatório The Boulder Group Q3 2026 Net Lease Research Report (7 out 2026) registra média composta nacional STNL de 6.92% (Varejo 6.69%, Galpões 7.28%, Escritórios 8.00%)' },
       { propertyType: 'Contratos Net (NNN) – Sem Grau de Investimento / Franquias', range: '7.00% – 8.00% (Ilustrativo)', notes: 'Garantias franqueadas com prêmio de risco dentro da faixa de 7.00%–8.00% (faixa superior do setor NNN nacional de 6.00%–8.00%)' },
       { propertyType: 'Hotelaria – Luxo / Serviço Completo', range: '6.50% – 7.50% (Ilustrativo)', notes: 'Avaliações firmes impulsionadas pela recuperação do turismo premium e lazer' },
-      { propertyType: 'Hotelaria – Suburbana / Serviço Selecionado', range: '7.50% – 9.50% (Ilustrativo)', notes: 'Perfil equilibrado para redes hoteleiras regionais (alinhado com pesquisa CBRE)' },
+      { propertyType: 'Hotelaria – Suburbana / Serviço Selecionado', range: '7.50% – 9.50% (Ilustrativo)', notes: 'Faixa ilustrativa de retorno para modelagem hoteleira regional de serviço selecionado' },
       { propertyType: 'Hotelaria – Econômica / Serviço Limitado', range: '9.50% – 11.50% (Ilustrativo)', notes: 'Maior retorno para compensar intensidade operacional dentro da baliza de 6.50%–11.50%' },
       { propertyType: 'Self-Storage – Classe A (Mercados Primários)', range: '5.00% – 6.00% (Ilustrativo)', notes: 'Instalações verticais climatizadas com taxas próximas às do setor multifamiliar' },
       { propertyType: 'Self-Storage – Classe B (Mercados Secundários)', range: '6.00% – 7.50% (Ilustrativo)', notes: 'Fluxo de caixa estável com oportunidades de aprimoramento na gestão' },
@@ -612,9 +612,9 @@ export const ptContent: LocaleContent = {
         pricing: '75–150 pb mais comprimido (menor Cap Rate) do que mercados terciários; maior liquidez institucional, elevadas barreiras de entrada',
       },
       {
-        tier: 'Nivel 2 – Principais Mercados Secundários',
+        tier: 'Nível 2 – Principais Mercados Secundários',
         metros: 'Austin, Dallas–Fort Worth, Houston, Atlanta, Denver, Phoenix, Nashville, Charlotte, Minneapolis, Filadélfia, Portland (OR)',
-        pricing: 'Alineado ou ligeiramente superior à média nacional; forte liquidez, com mercados do Sunbelt atraindo capital institucional contínuo',
+        pricing: 'Alinhado ou ligeiramente superior à média nacional; forte liquidez, com mercados do Sunbelt atraindo capital institucional contínuo',
       },
       {
         tier: 'Nível 3 – Mercados Secundários Emergentes e em Expansão',
@@ -631,23 +631,31 @@ export const ptContent: LocaleContent = {
     faqs: [
       {
         question: 'Por que não é fornecido um número exato de Cap Rate para uma cidade específica?',
-        answer: 'Dados exatos de Cap Rate em nível de bairro ou rua são informações proprietárias de bases de dados pagas (como CoStar e RCA) ou constam no histórico confidencial de corretores locais. Pesquisas abertas de mercado relatam tendências em âmbito metropolitano. Este guia oferece uma faixa referencial sólida para que um corretor local auxilie a calibrar o valor com base em transações fechadas recentes.',
+        answer: 'Os Cap Rates específicos por cidade ou submercado dependem de vendas comparáveis recentes fechadas, crédito do inquilino, prazo contratual e estado físico do imóvel. Guias educacionais estáticos fornecem faixas direcionais hipotéticas por classe de ativo e nível de mercado; em uma operação real, confirme comparáveis fechados com corretores locais e registros tributários do condado.',
       },
       {
-        question: 'Com que frequência estes parâmetros se alteram?',
-        answer: 'Os Cap Rates oscilam com as taxas de juros dos títulos públicos, spreads de crédito bancário e liquidez de mercado. Os principais levantamentos do setor comercial são divulgados semestralmente. Este guia é revisado periodicamente para suporte educacional. Ao avaliar operações concretas, solicite sempre Pareceres de Valor (BOV) e dados de fechamento dos últimos 3 a 6 meses.',
+        question: 'Quais foram os Cap Rates publicados de locação líquida (NNN) no T3 2026?',
+        answer: 'Segundo [The Boulder Group Q3 2026 Net Lease Research Report](https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/) (publicado em 7 de outubro de 2026), os Cap Rates de contratos net monousuário (STNL) tiveram média nacional de **6.92%** (+10 pb no trimestre), com Varejo em **6.69%**, Industrial em **7.28%** e Escritórios em **8.00%**.',
+      },
+      {
+        question: 'Como a taxa do Tesouro dos EUA de 10 anos influencia os Cap Rates comerciais?',
+        answer: 'Os Cap Rates são normalmente avaliados como um prêmio de risco sobre a [taxa do Tesouro dos EUA de 10 anos no Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/). Quando os rendimentos do Tesouro e o custo da dívida sobem, compradores costumam exigir Cap Rates iniciais maiores para evitar alavancagem negativa.',
+      },
+      {
+        question: 'Com que frequência os Cap Rates de mercado se alteram?',
+        answer: 'Os Cap Rates oscilam continuamente conforme juros, spreads de crédito e oferta e demanda locais. Trate as faixas setoriais deste guia como referências direcionais educacionais para modelagem e obtenha comparáveis fechados dos últimos 3 a 6 meses antes de apresentar proposta.',
       },
       {
         question: 'Por que edifícios de escritórios possuem Cap Rates mais altos do que outros tipos de imóveis?',
-        answer: 'O segmento corporativo sofreu forte impacto com os modelos de trabalho híbrido e remoto, elevando a desocupação em várias praças e gerando uma lacuna considerável entre edifícios de alto padrão (que preservam valor) e imóveis obsoletos.',
+        answer: 'A consolidação do trabalho remoto e híbrido desde 2020 criou forte bifurcação entre edifícios Classe A de primeira linha com contratos corporativos longos e imóveis suburbanos antigos com alta vacância e elevados custos de adequação (TI/CapEx).',
       },
     ],
-    dataSourcesTitle: 'Fontes de Dados e Referências',
+    dataSourcesTitle: 'Fontes Primárias Verificadas e Referências',
     methodologyTitle: 'Metodologia e Escopo das Informações',
-    methodologyContent: 'As faixas de taxas de capitalização apresentadas acima constituem parâmetros conceituais com finalidade educacional para exercícios de modelagem e avaliação de risco. São embasadas em dados setoriais consolidados a partir do relatório Newmark 2026 Valuation & Advisory North American Market Survey combinados com premissas de avaliação de imóveis comerciais. Em operações reais, os investidores devem executar due diligence local independente.',
+    methodologyContent: 'As faixas setoriais apresentadas acima são parâmetros direcionais educacionais para prática de análise, exceto pelas médias do T3 2026 para contratos net monousuário citadas diretamente do The Boulder Group. Em operações reais, verifique as taxas atuais do Tesouro, reavaliações tributárias locais e vendas comparáveis fechadas.',
     dataSources: [
-      { org: 'Newmark', reportName: '2026 Valuation & Advisory North American Market Survey', date: '2026-02-18', url: 'https://www.nmrk.com/insights/market-report/2026-valuation-advisory-north-american-market-survey', accessed: '2026-09-29' },
-      'Contexto geral de referência: Tendências históricas e metodologias consolidadas observadas em publicações de CBRE, Nareit, Marcus & Millichap e Green Street. Informações estritamente ilustrativas.',
+      { org: 'The Boulder Group', reportName: 'Q3 2026 Net Lease Research Report (STNL 6.92% Geral; Varejo 6.69%, Industrial 7.28%, Escritórios 8.00%)', date: '2026-10-07', url: 'https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/', accessed: '2026-11-29' },
+      { org: 'Federal Reserve Board', reportName: 'H.15 Selected Interest Rates (Tesouro dos EUA de 10 anos)', date: '2026-11-27', url: 'https://www.federalreserve.gov/releases/h15/', accessed: '2026-11-29' },
     ],
     relatedTitle: 'Calculadoras e Ferramentas Financeiras Relacionadas',
     relatedCalculators: [
@@ -668,11 +676,11 @@ export const ptContent: LocaleContent = {
       },
       {
         title: 'Método 1: Reconstrução a partir de dados de mercado (sem dados contábeis disponíveis)',
-        content: 'Quando não há números fornecidos pelo vendedor para trabalhar, elabore um demonstrativo pro-forma ancorado no mercado:\n\n1. Estime a receita bruta potencial: Pesquise valores de aluguéis comparáveis em contratos recentes de imóveis semelhantes no mesmo submercado (dados com corretores locais ou plataformas de locação). Multiplique pelo número de unidades ou metragem quadrada locável.\n2. Adote uma premissa mercadológica de vacância e inadimplência: Utilize a taxa média de vacância divulgada para o submercado em relatórios do setor, evitando assumir 0% ou valores irrealisticamente reduzidos.\n3. Aplique uma proporção padrão de despesas operacionais: As despesas operacionais sobre a receita bruta efetiva variam por classe de imóvel — ativos residenciais multifamiliares costumam demandar 35% a 45% do EGI, ao passo que galpões logísticos ou imóveis de varejo em contratos líquidos (NNN) podem situar-se em 10% a 20%, já que o inquilino assume a maioria dos encargos. Utilize o percentual condizente com a modalidade contratual e o perfil do ativo.\n4. Subtraia para obter o NOI: EGI menos as despesas operacionais estimadas.\n\nEste método não é cirúrgico, mas fornece um intervalo consistente e fundamentado para a análise — baseado em estimativas próprias e imparciais.',
+        content: 'Quando não há números fornecidos pelo vendedor para trabalhar, elabore um demonstrativo pro-forma ancorado no mercado:\n\n1. Estime a receita bruta potencial: Pesquise valores de aluguéis comparáveis em contratos recentes de imóveis semelhantes no mesmo submercado (dados com corretores locais ou plataformas de locação). Multiplique pelo número de unidades ou metragem quadrada locável.\n2. Adote uma premissa mercadológica de vacância e inadimplência: As diretrizes de supervisão bancária do [OCC Comptroller\'s Handbook: Commercial Real Estate Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) exigem premissas realistas de vacância em vez de assumir 0%.\n3. Aplique uma proporção padrão de despesas operacionais: As despesas operacionais sobre a receita bruta efetiva variam por classe de imóvel — ativos residenciais multifamiliares costumam demandar 35% a 45% do EGI, ao passo que galpões logísticos ou imóveis de varejo em contratos líquidos (NNN) podem situar-se em 10% a 20%, já que o inquilino assume a maioria dos encargos. Utilize o percentual condizente com a modalidade contratual e o perfil do ativo.\n4. Subtraia para obter o NOI: EGI menos as despesas operacionais estimadas.\n\nEste método não é cirúrgico, mas fornece um intervalo consistente e fundamentado para a análise — baseado em estimativas próprias e imparciais.',
       },
       {
         title: 'Método 2: Reconstrução a partir do T-12 ou da relação de locatários (Rent Roll)',
-        content: 'Quando receber documentos contábeis, audite o NOI linha por linha:\n\n- Compare o Rent Roll com as entradas financeiras reais do T-12: As receitas efetivamente arrecadadas coincidem com os aluguéis contratados no espelho de locação? Divergências costumam revelar concessões, inadimplência oculta ou unidades desocupadas por períodos superiores aos informados.\n- Ajuste os honorários de administração predial: Caso o vendedor execute a autogestão do imóvel, insira uma remuneração de mercado para administração (geralmente entre 3% e 8% da receita bruta arrecadada, conforme o tipo de imóvel) — pois você precisará pagar por esse serviço ao assumir a gestão.\n- Examine ajustes e adições: É legítimo isolar custos extraordinários não recorrentes (um grande reparo pontual ou indenização jurídica isolada). Contudo, classificar saídas rotineiras como "excepcionais" é um sinal de alerta.\n- Avalie os dispêndios de conservação: Valores extraordinariamente baixos em reparos para a idade e padrão do ativo indicam manutenção diferida que onerará o seu fluxo de caixa logo após o fechamento.',
+        content: 'Quando receber documentos contábeis, audite o NOI linha por linha:\n\n- Compare o Rent Roll com as entradas financeiras reais do T-12: As receitas efetivamente arrecadadas coincidem com os aluguéis contratados no espelho de locação? Divergências costumam revelar concessões, inadimplência oculta ou unidades desocupadas por períodos superiores aos informados.\n- Ajuste os honorários de administração predial: Caso o vendedor execute a autogestão do imóvel, insira uma remuneração de mercado para administração (geralmente entre 3% e 8% da receita bruta arrecadada, conforme o tipo de imóvel) — pois você precisará pagar por esse serviço ao assumir a gestão.\n- Examine ajustes e adições: É legítimo isolar custos extraordinários não recorrentes (um grande reparo pontual ou indenização jurídica isolada). Contudo, classificar saídas rotineiras como "excepcionais" é um sinal de alerta.\n- Avalie os dispêndios de conservação: Term sheets institucionais multifamiliares como [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) costumam exigir reservas de reposição junto a depósitos de impostos e seguros; verifique também manutenções diferidas que onerem o caixa após o fechamento.',
       },
       {
         title: 'Exemplo Prático Ilustrativo: Reconstrução de Imóvel com 24 Unidades',
@@ -693,6 +701,20 @@ export const ptContent: LocaleContent = {
         question: 'Deve-se utilizar aluguéis contratuais vigentes ou aluguéis de mercado para projetar as receitas?',
         answer: 'Adote os aluguéis contratuais vigentes para a análise do cenário base, visto que representam o fluxo de caixa efetivamente contratado. Valores de mercado são relevantes para cenários de valor agregado ou expansão futura, mas não devem lastrear a proposta de aquisição de entrada.',
       },
+      {
+        question: 'Despesas de capital (CapEx) e serviço da dívida entram no cálculo do NOI?',
+        answer: 'Não. O NOI equivale à Receita Bruta Efetiva menos as despesas operacionais rotineiras (impostos prediais, seguros, administração, utilidades e reparos ordinários). Principal e juros da hipoteca, imposto de renda, depreciação e grandes obras de capital ficam fora do NOI, embora credores costumem deduzir reservas de reposição ao dimensionar o empréstimo (veja [Freddie Mac Optigo® Fixed-Rate Term Sheet](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)).',
+      },
+      {
+        question: 'Como modelar impostos prediais ao reconstruir o NOI?',
+        answer: 'Não replique o histórico de impostos do vendedor sem validação. Em muitas jurisdições, a venda dispara reavaliação fiscal para o novo preço de aquisição. Consulte a alíquota vigente e as regras de reavaliação do condado antes de fechar o orçamento.',
+      },
+    ],
+    dataSourcesTitle: 'Referências Primárias de Análise',
+    dataSources: [
+      "OCC Comptroller's Handbook, [Commercial Real Estate Lending (Versão 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — verificação de rent roll, demonstrativos operacionais, vacância e reservas de reposição.",
+      "Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Abr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — depósitos de impostos/seguros, reservas de reposição e DCR mínimo amortizável de 1,25x.",
+      "Os números do exemplo prático (edifício de 24 unidades a $2,800,000, NOI de $227,200) são premissas hipotéticas de modelagem.",
     ],
     relatedTitle: 'Calculadoras e Ferramentas Relacionadas',
     relatedCalculators: [
@@ -709,7 +731,7 @@ export const ptContent: LocaleContent = {
     sections: [
       {
         title: 'O processo em 6 etapas',
-        content: '1. Contrate um Intermediário Qualificado (QI) antes de escriturar a venda do imóvel. Esta é a etapa mais sensível quanto a prazos: a estrutura da troca precisa estar formalizada antes de transferir a posse da propriedade alienada. Caso a venda seja concluída sem o QI, a tributação sobre o ganho de capital é irrevogável.\n2. Venda o imóvel alienado. O Intermediário Qualificado recebe diretamente os recursos da venda no fechamento. O vendedor não pode ter posse direta ou indireta (constructive receipt) do dinheiro sob qualquer hipótese.\n3. Indique formalmente por escrito o imóvel substituto em até 45 dias corridos. A contagem tem início na data de fechamento da venda. A identificação assinada deve ser entregue diretamente ao QI.\n4. Conclua a escritura do imóvel substituto em até 180 dias corridos. Este prazo transcorre em paralelo ao período de 45 dias a partir da mesma data de início. Se o prazo de entrega da sua declaração fiscal ocorrer antes do 180º dia (sem pedido de extensão deferido), prevalece a data mais próxima.\n5. O QI liquida o pagamento para concluir a compra do imóvel substituto. A operação deve ser efetuada sob a mesma titularidade da pessoa física ou jurídica que alienou o imóvel anterior (regra do mesmo contribuinte).\n6. Declare a operação na sua declaração fiscal do IRS (Form 8824) acompanhada das escrituras de fechamento de ambas as transações.',
+        content: '1. Contrate um Intermediário Qualificado (QI) antes de escriturar a venda do imóvel. Pelas orientações do [IRS Like-Kind Exchanges](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips) e [26 U.S.C. § 1031](https://www.law.cornell.edu/uscode/text/26/1031), a operação deve ser estruturada antes da escritura. Esta é a etapa mais sensível quanto a prazos: a estrutura da troca precisa estar formalizada antes de transferir a posse da propriedade alienada. Caso a venda seja concluída sem o QI, a tributação sobre o ganho de capital é irrevogável.\n2. Venda o imóvel alienado. O Intermediário Qualificado recebe diretamente os recursos da venda no fechamento. O vendedor não pode ter posse direta ou indireta (constructive receipt) do dinheiro sob qualquer hipótese.\n3. Indique formalmente por escrito o imóvel substituto em até 45 dias corridos. A contagem tem início na data de fechamento da venda. A identificação assinada deve ser entregue diretamente ao QI.\n4. Conclua a escritura do imóvel substituto em até 180 dias corridos. Este prazo transcorre em paralelo ao período de 45 dias a partir da mesma data de início. Se o prazo de entrega da sua declaração fiscal ocorrer antes do 180º dia (sem pedido de extensão deferido), prevalece a data mais próxima.\n5. O QI liquida o pagamento para concluir a compra do imóvel substituto. A operação deve ser efetuada sob a mesma titularidade da pessoa física ou jurídica que alienou o imóvel anterior (regra do mesmo contribuinte).\n6. Declare a operação na sua declaração fiscal do IRS por meio do [Formulário IRS 8824](https://www.irs.gov/forms-pubs/about-form-8824) acompanhada das escrituras de fechamento de ambas as transações.',
       },
       {
         title: 'Regras de identificação no intervalo de 45 dias',
@@ -736,8 +758,23 @@ export const ptContent: LocaleContent = {
       },
       {
         question: 'É permitido comprar um imóvel substituto de valor menor?',
-        answer: 'Sim, mas para diferir 100% dos impostos, o novo ativo deve possuir valor igual ou superior à receita líquida de venda do anterior, com reinvestimento integral do caixa e reposição do montante de dívida. A diferença em dinheiro ou redução de valor (boot) é passível de tributação imediata.',
+        answer: 'Sim, mas para diferir 100% dos impostos, o novo ativo deve possuir valor igual ou superior à receita líquida de venda do anterior, com reinvestimento integral do caixa e reposição do montante de dívida. Receber dinheiro ou reduzir dívida gera tributação parcial (boot) conforme [IRS Like-Kind Exchanges](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips).',
       },
+      {
+        question: 'Equipamentos, veículos ou bens móveis se qualificam para a Troca 1031?',
+        answer: 'Não. Conforme [26 U.S.C. § 1031](https://www.law.cornell.edu/uscode/text/26/1031), o diferimento fiscal da Seção 1031 aplica-se estritamente a imóveis mantidos para uso empresarial ou investimento; bens móveis e intangíveis não se qualificam.',
+      },
+      {
+        question: 'Quem está impedido de atuar como Intermediário Qualificado (QI)?',
+        answer: 'Seu agente, advogado, contador (CPA), corretor ou funcionário que tenha atuado para você nos dois anos anteriores — além de familiares próximos ou entidades controladas — está impedido de atuar como QI conforme as instruções do [Formulário IRS 8824](https://www.irs.gov/forms-pubs/about-form-8824).',
+      },
+    ],
+    dataSourcesTitle: 'Fontes Oficiais do IRS e Estatutárias',
+    dataSources: [
+      'Internal Revenue Service, [Like-Kind Exchanges — Real Estate Tax Tips](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips) — prazos de 45/180 dias, regra do QI e boot tributável.',
+      'Cornell LII, [26 U.S.C. § 1031](https://www.law.cornell.edu/uscode/text/26/1031) — requisito legal de bens imóveis e prazos estatutários.',
+      'Internal Revenue Service, [About Form 8824 (Like-Kind Exchanges)](https://www.irs.gov/forms-pubs/about-form-8824) — declaração de ganho realizado/reconhecido e base transferida.',
+      'Internal Revenue Service, [Topic No. 409: Capital Gains and Losses](https://www.irs.gov/taxtopics/tc409) — alíquotas federais de ganho de capital e recaptura §1250 a 25%.',
     ],
     relatedTitle: 'Calculadoras e Ferramentas Relacionadas',
     relatedCalculators: [
@@ -762,7 +799,7 @@ export const ptContent: LocaleContent = {
       },
       {
         title: 'Passo 3: Calcular os indicadores operacionais e de retorno',
-        content: 'Com um NOI sólido em mãos, calcule as métricas indispensáveis para a tomada de decisão:\n\n- Cap Rate: O rendimento de entrada é competitivo para a classe do ativo e a região?\n- Retorno Cash-on-Cash: Qual é o retorno efetivo sobre o capital próprio aportado, considerando premissas realistas de financiamento?\n- DSCR: A margem de cobertura da dívida atende ao patamar bancário mínimo (usualmente 1,20–1,25) no montante de empréstimo pretendido?\n- Break-Even Ratio: Qual a margem de segurança disponível antes que um aumento de vacância ou custos empurre o fluxo de caixa para o negativo?\n\nSe os índices se mostrarem apertados, identifique com clareza em qual variável se concentra o risco (preço de compra, custo financeiro ou eficiência de gestão).',
+        content: 'Com um NOI sólido em mãos, calcule as métricas indispensáveis para a tomada de decisão:\n\n- Cap Rate: O rendimento de entrada é competitivo para a classe do ativo e a região?\n- Retorno Cash-on-Cash: Qual é o retorno efetivo sobre o capital próprio aportado, considerando premissas realistas de financiamento?\n- DSCR: A margem de cobertura da dívida atende ao patamar bancário mínimo (por exemplo, 1,25x em [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) no montante de empréstimo pretendido?\n- Break-Even Ratio: Qual a margem de segurança disponível antes que um aumento de vacância ou custos empurre o fluxo de caixa para o negativo?\n\nSe os índices se mostrarem apertados, identifique com clareza em qual variável se concentra o risco (preço de compra, custo financeiro ou eficiência de gestão).',
       },
       {
         title: 'Passo 4: Executar testes de estresse',
@@ -774,7 +811,7 @@ export const ptContent: LocaleContent = {
       },
       {
         title: 'Passo 6: Due diligence física, ambiental e jurídica',
-        content: 'A consistência dos modelos matemáticos deve ser validada por averiguações no imóvel:\n\n- Vistoria técnica da edificação: Avaliação profissional de telhados, maquinário de ar-condicionado (HVAC), integridade estrutural e sistemas prediais, provisionando substituições para itens próximos ao término da vida útil.\n- Análise de certidões e matrículas: Checagem minuciosa de ônus, gravames, servidões ou pendências jurídicas que possam embaraçar a aquisição ou revenda futura.\n- Laudo ambiental (Fase I ESA): Mandatório em imóveis industriais ou com histórico de manuseio de combustíveis, lavanderias industriais ou fábricas.\n- Conformidade de zoneamento e licenças: Confirmação de que as atividades operadas estão amparadas pelo plano diretor municipal e que intervenções projetadas são permitidas.\n- Auditoria minuciosa dos contratos de locação: Leitura integral de todos os contratos firmados, apurando cláusulas de rescisão imotivada, opções de renovação abaixo do mercado ou compromissos de coparticipação de despesas.',
+        content: 'A consistência dos modelos matemáticos deve ser validada por averiguações no imóvel:\n\n- Vistoria técnica da edificação: Alinhado à diligência supervisora do [OCC Comptroller\'s Handbook: Commercial Real Estate Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), contrate avaliação profissional de telhados, climatização (HVAC), integridade estrutural e sistemas prediais, provisionando substituições para itens próximos ao término da vida útil.\n- Análise de certidões e matrículas: Checagem minuciosa de ônus, gravames, servidões ou pendências jurídicas que possam embaraçar a aquisição ou revenda futura.\n- Laudo ambiental (Fase I ESA): Mandatório em imóveis industriais ou com histórico de manuseio de combustíveis, lavanderias industriais ou fábricas.\n- Conformidade de zoneamento e licenças: Confirmação de que as atividades operadas estão amparadas pelo plano diretor municipal e que intervenções projetadas são permitidas.\n- Auditoria minuciosa dos contratos de locação: Leitura integral de todos os contratos firmados, apurando cláusulas de rescisão imotivada, opções de renovação abaixo do mercado ou compromissos de coparticipação de despesas.',
       },
       {
         title: 'Passo 7: Estruturação das condições de crédito',
@@ -799,6 +836,20 @@ export const ptContent: LocaleContent = {
         question: 'A avaliação deve ser feita com base no NOI atual ou em projeções de valor agregado?',
         answer: 'A oferta base deve ser estruturada sobre o NOI real e verificado. Ganhos potenciais de valorização ou incremento de aluguéis devem figurar como retorno adicional para o comprador, e não como contraprestação paga antecipadamente ao vendedor.',
       },
+      {
+        question: 'Quais testes de estresse devem ser executados antes de enviar uma proposta?',
+        answer: 'Teste tanto maior vacância (por exemplo, +5 pontos percentuais) quanto juros mais elevados (+100 bps) para confirmar se o DSCR permanece acima de 1,00x e dos pisos bancários (como 1,25x em [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)).',
+      },
+      {
+        question: 'Quais laudos de terceiros são padrão na due diligence comercial?',
+        answer: 'A diligência padrão descrita no [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) inclui avaliação independente (appraisal), Property Condition Assessment (PCA), laudo ambiental Fase I ESA, análise de matrícula/levantamento topográfico e auditoria de contratos de locação.',
+      },
+    ],
+    dataSourcesTitle: 'Referências Primárias de Análise',
+    dataSources: [
+      "OCC Comptroller's Handbook, [Commercial Real Estate Lending (Versão 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — análise supervisora, testes de estresse e due diligence física/ambiental.",
+      "Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Abr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — DCR mínimo amortizável de 1,25x e LTV máximo de 75%–80%.",
+      "O estudo de caso da Etapa 5 (edifício de 24 unidades a $2,800,000) utiliza premissas hipotéticas de modelagem.",
     ],
     relatedTitle: 'Calculadoras e Ferramentas Relacionadas',
     relatedCalculators: [

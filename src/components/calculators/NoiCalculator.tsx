@@ -78,9 +78,16 @@ export function NoiCalculator({ locale }: Props) {
   }, [grossIncome, vacancyRate, propertyTax, insurance, maintenance, managementFee, utilities]);
 
   // Calculations
-  const vacancyLoss = (grossIncome * vacancyRate) / 100;
-  const egi = grossIncome - vacancyLoss;
-  const totalExpenses = propertyTax + insurance + maintenance + managementFee + utilities;
+  const safeGrossIncome = Math.max(0, grossIncome);
+  const safeVacancyRate = Math.max(0, Math.min(100, vacancyRate));
+  const vacancyLoss = (safeGrossIncome * safeVacancyRate) / 100;
+  const egi = Math.max(0, safeGrossIncome - vacancyLoss);
+  const totalExpenses =
+    Math.max(0, propertyTax) +
+    Math.max(0, insurance) +
+    Math.max(0, maintenance) +
+    Math.max(0, managementFee) +
+    Math.max(0, utilities);
   const noi = egi - totalExpenses;
   const monthlyNoi = noi / 12;
   const expenseRatio = egi > 0 ? (totalExpenses / egi) * 100 : 0;

@@ -279,6 +279,70 @@ export default async function GlossaryTermPage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* Related Calculators & Underwriting Guides */}
+      <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-4">
+        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <Calculator className="w-5 h-5 text-emerald-600" />
+          {locale === 'zh'
+            ? '相关计算器与承销实务指南'
+            : locale === 'es'
+            ? 'Calculadoras y Guías de Análisis Relacionadas'
+            : locale === 'pt'
+            ? 'Calculadoras e Guias de Análise Relacionados'
+            : 'Related Calculators & Underwriting Guides'}
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {(
+            {
+              noi: [
+                { href: `/${locale}/calculators/noi/`, label: { en: 'NOI Calculator', zh: 'NOI 净营业收入计算器', es: 'Calculadora de NOI', pt: 'Calculadora de NOI' } },
+                { href: `/${locale}/guides/how-to-estimate-noi/`, label: { en: 'How to Estimate NOI Guide', zh: '如何估算 NOI 指南', es: 'Guía Cómo Estimar el NOI', pt: 'Guia Como Estimar o NOI' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
+              'cap-rate': [
+                { href: `/${locale}/calculators/cap-rate/`, label: { en: 'Cap Rate Calculator', zh: 'Cap Rate 资本化率计算器', es: 'Calculadora de Cap Rate', pt: 'Calculadora de Cap Rate' } },
+                { href: `/${locale}/guides/cap-rate-benchmarks-by-city/`, label: { en: 'US Cap Rate Benchmarks Guide', zh: '美国商业地产 Cap Rate 基准指南', es: 'Guía de Puntos de Referencia de Cap Rate', pt: 'Guia de Padrões de Cap Rate' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
+              dscr: [
+                { href: `/${locale}/calculators/dscr/`, label: { en: 'DSCR Calculator', zh: 'DSCR 偿债覆盖率计算器', es: 'Calculadora de DSCR', pt: 'Calculadora de DSCR' } },
+                { href: `/${locale}/guides/dscr-complete-guide/`, label: { en: 'DSCR Complete Guide', zh: 'DSCR 偿债覆盖率完整指南', es: 'Guía Completa de DSCR', pt: 'Guia Completo de DSCR' } },
+                { href: `/${locale}/calculators/apartment-building-mortgage/`, label: { en: 'Apartment Mortgage Calculator', zh: '公寓大楼商业贷款计算器', es: 'Calculadora Hipotecaria Multifamiliar', pt: 'Calculadora de Financiamento Multifamiliar' } },
+              ],
+              ber: [
+                { href: `/${locale}/calculators/break-even-ratio/`, label: { en: 'Break-Even Ratio Calculator', zh: 'BER 盈亏平衡率计算器', es: 'Calculadora de Break-Even Ratio', pt: 'Calculadora de Break-Even Ratio' } },
+                { href: `/${locale}/guides/cre-underwriting-checklist/`, label: { en: 'CRE Underwriting Checklist', zh: '商业地产承销核查清单', es: 'Lista de Verificación de Suscripción CRE', pt: 'Checklist de Subscrição CRE' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
+              beo: [
+                { href: `/${locale}/calculators/break-even-ratio/`, label: { en: 'Break-Even Ratio & Occupancy Calculator', zh: 'BER 与盈亏平衡出租率计算器', es: 'Calculadora de BER y Ocupación', pt: 'Calculadora de BER e Ocupação' } },
+                { href: `/${locale}/guides/how-to-underwrite-a-commercial-real-estate-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
+              irr: [
+                { href: `/${locale}/calculators/cash-on-cash/`, label: { en: 'Cash-on-Cash Return Calculator', zh: '现金回报率 (CoC) 计算器', es: 'Calculadora de Retorno sobre Efectivo', pt: 'Calculadora de Retorno sobre Caixa' } },
+                { href: `/${locale}/guides/cash-on-cash-vs-irr/`, label: { en: 'Cash-on-Cash vs. IRR Guide', zh: 'CoC 与 IRR 对比指南', es: 'Guía CoC vs. IRR', pt: 'Guia CoC vs. IRR' } },
+                { href: `/${locale}/calculators/lease-vs-buy/`, label: { en: 'Lease vs. Buy Calculator', zh: '租买对比计算器', es: 'Calculadora Comparativa de Arrendamiento vs. Compra', pt: 'Calculadora de Locação vs. Compra' } },
+              ],
+              grm: [
+                { href: `/${locale}/calculators/cap-rate/`, label: { en: 'Cap Rate Calculator', zh: 'Cap Rate 资本化率计算器', es: 'Calculadora de Cap Rate', pt: 'Calculadora de Cap Rate' } },
+                { href: `/${locale}/calculators/noi/`, label: { en: 'NOI Calculator', zh: 'NOI 净营业收入计算器', es: 'Calculadora de NOI', pt: 'Calculadora de NOI' } },
+                { href: `/${locale}/guides/how-to-underwrite-a-commercial-real-estate-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
+              ],
+            } as Record<GlossarySlug, { href: string; label: Record<string, string> }[]>
+          )[termSlug]?.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="flex items-center justify-between rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
+            >
+              <span>{link.label[locale] || link.label.en}</span>
+              <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Explore Other Terms */}
       <section className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-4">
         <h2 className="text-lg font-bold text-white">

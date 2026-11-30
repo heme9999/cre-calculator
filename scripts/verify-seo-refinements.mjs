@@ -129,10 +129,6 @@ const MULTILINGUAL_CORE_PATHS = new Set([
   '/glossary/beo/',
   '/glossary/irr/',
   '/glossary/grm/',
-  '/guides/cap-rate-benchmarks-by-city/austin-tx-cap-rates/',
-  '/guides/cap-rate-benchmarks-by-city/miami-fl-cap-rates/',
-  '/guides/cap-rate-benchmarks-by-city/dallas-tx-cap-rates/',
-  '/guides/cap-rate-benchmarks-by-city/phoenix-az-cap-rates/',
   '/about/',
   '/privacy/',
   '/contact/',
@@ -371,6 +367,10 @@ async function runVerification() {
         }
       });
 
+      const adSlotCount = document.querySelectorAll('[data-testid="adsense-ad-container"]').length;
+      const adsbygoogleInsCount = document.querySelectorAll('ins.adsbygoogle').length;
+      const defaultSlotCount = document.body.innerHTML.includes('default-slot') ? 1 : 0;
+
       return {
         isNextError,
         htmlLang,
@@ -386,6 +386,9 @@ async function runVerification() {
         hreflangs,
         jsonLdErrors,
         jsonLdData,
+        adSlotCount,
+        adsbygoogleInsCount,
+        defaultSlotCount,
       };
     });
 
@@ -437,6 +440,12 @@ async function runVerification() {
       }
     }
 
+    // Strict Check 5b: Zero empty AdSense slot containers
+    if (evaluated.adSlotCount > 0 || evaluated.adsbygoogleInsCount > 0 || evaluated.defaultSlotCount > 0) {
+      console.error(`❌ [${route}] Found leftover AdSlot / adsbygoogle <ins> / default-slot!`);
+      routeErrors++;
+    }
+
     // Strict Check 6: Hreflang rules
     if (isSitemapApproved) {
       const cleanSubPath = route.replace(/^\/(en|zh|es|pt)/, '');
@@ -458,6 +467,9 @@ async function runVerification() {
           routeErrors++;
         }
       }
+    } else if (Object.keys(evaluated.hreflangs).length > 0) {
+      console.error(`❌ [${route}] noindex route unexpectedly declared hreflang alternates:`, evaluated.hreflangs);
+      routeErrors++;
     }
 
     // Strict Check 7: Priority Pages Deep Validation

@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     locale,
     title: item.metaTitle,
     description: item.metaDescription,
+    noindex: true,
   });
 }
 
@@ -69,8 +70,6 @@ export default async function CityCapRatePage({ params }: PageProps) {
 
   const faqSchema = getFaqPageJsonLd(item.faqs);
 
-  const otherCities = CITY_SLUGS.filter((s) => s !== item.slug);
-
   return (
     <article className="space-y-10 py-4 max-w-4xl mx-auto">
       <JsonLd data={[breadcrumbSchema, faqSchema]} />
@@ -99,8 +98,8 @@ export default async function CityCapRatePage({ params }: PageProps) {
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
             {item.marketTier}
           </span>
-          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            {isZh ? '更新于：2026年11月 · Q4基准校准' : isEs ? 'Actualizado: Noviembre 2026 · Q4' : isPt ? 'Atualizado: Novembro 2026 · Q4' : 'Updated: November 2026 · Q4 Calibration'}
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+            {isZh ? '假设建模示例 · 非实时报价' : isEs ? 'Ejemplo Hipotético de Modelado' : isPt ? 'Exemplo Hipotético de Modelagem' : 'Hypothetical Modeling Example'}
           </span>
         </div>
 
@@ -305,88 +304,21 @@ export default async function CityCapRatePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Verified Local Data Sources & Tax Authorities */}
-      <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            {isZh ? `${item.cityName} 核心数据源与官方税政评估依据` : isEs ? `Fuentes de Datos y Autoridades Catastrales de ${item.cityName}` : isPt ? `Fontes de Dados e Autoridades Fiscais de ${item.cityName}` : `${item.cityName} Market Data Sources & Assessment Authorities`}
-          </h2>
-          <p className="text-xs text-slate-500">
-            {isZh
-              ? '本指南收益率区间参照以下机构市场研报与市政税务评估标准进行季度校验：'
-              : isEs
-              ? 'Los rangos de rendimiento se calibran trimestralmente frente a las siguientes publicaciones de corretaje y autoridades catastrales:'
-              : isPt
-              ? 'As faixas de rendimento são calibradas trimestralmente com base nas seguintes publicações de mercado e órgãos fiscais:'
-              : 'Benchmark yields are calibrated quarterly against institutional brokerage publications and official municipal assessment schedules:'}
-          </p>
-        </div>
-
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-          <li className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-            <span className="font-bold text-slate-800 block">
-              {item.slug === 'austin-tx-cap-rates'
-                ? 'Travis Central Appraisal District (TCAD)'
-                : item.slug === 'miami-fl-cap-rates'
-                ? 'Miami-Dade County Property Appraiser'
-                : item.slug === 'dallas-tx-cap-rates'
-                ? 'Dallas Central Appraisal District (DCAD) & TAD'
-                : 'Maricopa County Assessor (Commercial Assessment)'}
-            </span>
-            <p className="text-[11px] text-slate-500">
-              {item.slug === 'austin-tx-cap-rates'
-                ? (isZh ? '官方商业地产过户评估与税率核定规程' : 'Official municipal commercial reappraisal & tax rate schedules')
-                : item.slug === 'miami-fl-cap-rates'
-                ? (isZh ? '佛罗里达州商业不动产 TRIM 评估通知与税率核查' : 'TRIM assessment notices & commercial tax millage rates')
-                : item.slug === 'dallas-tx-cap-rates'
-                ? (isZh ? '北得州商业物业年审估值标准与申诉公报' : 'North Texas commercial appraisal standards & protest data')
-                : (isZh ? '亚利桑那州 Class 1 商业不动产法定评估比率' : 'Arizona Class 1 commercial assessment ratio guidelines')}
-            </p>
-          </li>
-
-          <li className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-            <span className="font-bold text-slate-800 block">
-              {isZh ? '全美机构市场调查与资本市场研报' : 'Institutional Market Surveys & Capital Market Reports'}
-            </span>
-            <p className="text-[11px] text-slate-500">
-              Newmark 2026 Valuation & Advisory Survey · CBRE North America Cap Rate Survey (Q3/Q4 2026) · Marcus & Millichap Research
-            </p>
-          </li>
-        </ul>
-      </section>
-
-      {/* Other City Benchmark Guides */}
-      <section className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-4">
-        <h2 className="text-lg font-bold text-white">
-          {isZh ? '查看其他重点都市圈 Cap Rate 基准' : isEs ? 'Explorar Referencias de Cap Rate en Otras Ciudades' : isPt ? 'Explorar Referências de Cap Rate em Outras Cidades' : 'Explore Other Metro Cap Rate Benchmarks'}
+      {/* Hypothetical Modeling Notice */}
+      <section className="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 space-y-2">
+        <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-amber-600" />
+          {isZh ? '假设示例说明' : isEs ? 'Nota sobre Ejemplos Hipotéticos' : isPt ? 'Nota sobre Exemplos Hipotéticos' : 'Hypothetical Modeling Notice'}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {otherCities.map((slug) => {
-            const city = cityMap[slug];
-            if (!city) return null;
-            return (
-              <Link
-                key={slug}
-                href={`/${locale}/guides/cap-rate-benchmarks-by-city/${slug}/`}
-                className="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-4 flex flex-col justify-between group transition-all"
-              >
-                <div>
-                  <div className="text-sm font-bold text-white group-hover:text-emerald-400">
-                    {city.cityName}, {city.state}
-                  </div>
-                  <div className="text-[11px] text-slate-400 mt-1 line-clamp-1">
-                    {city.marketTier}
-                  </div>
-                </div>
-                <div className="text-xs font-semibold text-emerald-400 mt-3 inline-flex items-center gap-1">
-                  <span>{isZh ? '查看基准' : isEs ? 'Ver Referencias' : isPt ? 'Ver Referências' : 'View Benchmarks'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <p className="text-xs text-slate-600 leading-relaxed">
+          {isZh
+            ? '本页中的所有 Cap Rate 区间、案例与假设均仅为教学建模示例，不代表任何实际成交数据或公开机构报价。实际承销请以当地成交可比案例与县税务评估记录为准。'
+            : isEs
+            ? 'Todos los rangos, cifras y casos de esta página son ejemplos hipotéticos con fines educativos y no representan cotizaciones reales de mercado ni estadísticas oficiales.'
+            : isPt
+            ? 'Todas as faixas, números e exemplos desta página são exemplos hipotéticos para fins educativos e não representam cotações reais de mercado nem estatísticas oficiais.'
+            : 'All cap rate ranges, tables, and worked numbers on this page are hypothetical modeling examples for educational underwriting practice and do not represent live market quotes or published survey statistics.'}
+        </p>
       </section>
 
       <ComplianceDisclaimer locale={locale} />
