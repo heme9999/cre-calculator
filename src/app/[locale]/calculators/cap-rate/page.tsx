@@ -55,6 +55,7 @@ export default async function CapRatePage({ params }: PageProps) {
   const workflowLabels = {
     chainLabel: locale === 'zh' ? '关键关联工具：' : locale === 'es' ? 'Flujo de Trabajo Relacionado:' : locale === 'pt' ? 'Fluxo de Trabalho Relacionado:' : 'Key Related Workflow:',
     noi: locale === 'zh' ? 'NOI 计算器' : locale === 'es' ? 'Calculadora de NOI' : locale === 'pt' ? 'Calculadora de NOI' : 'NOI Calculator',
+    noiGuide: locale === 'zh' ? '如何估算 NOI 指南' : locale === 'es' ? 'Guía Cómo Estimar el NOI' : locale === 'pt' ? 'Guia Como Estimar o NOI' : 'How to Estimate NOI Guide',
     dscr: locale === 'zh' ? 'DSCR 偿债覆盖率' : locale === 'es' ? 'Calculadora de DSCR' : locale === 'pt' ? 'Calculadora de DSCR' : 'DSCR Calculator',
     dealAnalyzer: locale === 'zh' ? 'Deal Analyzer 综合尽调' : locale === 'es' ? 'Deal Analyzer Integral' : locale === 'pt' ? 'Deal Analyzer Completo' : 'Deal Analyzer',
   };
@@ -284,6 +285,10 @@ export default async function CapRatePage({ params }: PageProps) {
             <span className="font-semibold text-slate-700">{workflowLabels.chainLabel}</span>
             <Link href={`/${locale}/calculators/noi/`} className="text-emerald-600 hover:underline font-medium">
               {workflowLabels.noi}
+            </Link>
+            <span>•</span>
+            <Link href={`/${locale}/guides/how-to-estimate-noi/`} className="text-emerald-600 hover:underline font-medium">
+              {workflowLabels.noiGuide}
             </Link>
             <span>•</span>
             <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-medium">

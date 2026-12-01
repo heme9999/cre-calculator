@@ -281,6 +281,40 @@ export default async function CalculatorsHubPage({ params }: PageProps) {
         : 'Determine the exact occupancy and revenue required to satisfy all operating expenses and debt obligations.',
       icon: Calculator,
     },
+    {
+      slug: 'irr',
+      badge: isZh ? '多期回报' : isEs ? 'Retorno Multi-Año' : isPt ? 'Retorno Multi-Ano' : 'Multi-Year Return',
+      title: isZh ? '5 年期 IRR（内部收益率）计算器' : isEs ? 'Calculadora de TIR (IRR a 5 Años)' : isPt ? 'Calculadora de TIR (IRR em 5 Anos)' : '5-Year IRR Calculator',
+      formula: '0 = Σ CFₜ ÷ (1 + IRR)ᵗ',
+      desc: isZh
+        ? '根据初始现金投入、第 1–5 年净现金流与第 5 年净出售回款，实时求解 5 年期内部收益率与总利润。'
+        : isEs
+        ? 'Calcule la Tasa Interna de Retorno (TIR) a 5 años combinando flujo de caja anual y valor neto de salida.'
+        : isPt
+        ? 'Calcule a Taxa Interna de Retorno (TIR) em 5 anos combinando fluxo de caixa anual e venda líquida.'
+        : 'Solve 5-year Internal Rate of Return (IRR) from initial cash outlay, annual cash flows, and net exit proceeds.',
+      icon: TrendingUp,
+    },
+    {
+      slug: 'yield-on-cost',
+      badge: isZh ? '开发利差' : isEs ? 'Desarrollo CRE' : isPt ? 'Desenvolvimento CRE' : 'Development Spread',
+      title: isZh ? 'Yield on Cost（成本收益率）计算器' : isEs ? 'Calculadora de Yield on Cost' : isPt ? 'Calculadora de Yield on Cost' : 'Yield on Cost Calculator',
+      formula: isZh
+        ? 'YoC = 稳定后 NOI ÷ 总项目成本'
+        : isEs
+        ? 'YoC = NOI Estabilizado ÷ Costo Total del Proyecto'
+        : isPt
+        ? 'YoC = NOI Estabilizado ÷ Custo Total do Projeto'
+        : 'YoC = Stabilized NOI ÷ Total Project Cost',
+      desc: isZh
+        ? '汇总买地与建安交割成本，测算增值改造或开发项目的稳定后成本收益率，并对比市场 Cap Rate。'
+        : isEs
+        ? 'Sume adquisición, obra y cierre para evaluar el Yield on Cost estabilizado frente al Cap Rate de mercado.'
+        : isPt
+        ? 'Some aquisição, obra e fechamento para medir o Yield on Cost estabilizado frente ao Cap Rate de mercado.'
+        : 'Sum acquisition, construction, and closing costs to benchmark stabilized Yield on Cost against market cap rates.',
+      icon: Layers,
+    },
   ];
 
   const propertyTypes = [

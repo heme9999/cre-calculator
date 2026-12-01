@@ -48,7 +48,11 @@ export function ArticleGuideView({
 
   const plainFaqs = (content.faqs || []).map((f) => ({
     question: f.question,
-    answer: f.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1'),
+    answer: f.answer
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\*([^*]+)\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1'),
   }));
   const jsonLdScripts: Record<string, unknown>[] = [jsonLdData];
   if (plainFaqs.length > 0) {

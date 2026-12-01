@@ -55,6 +55,8 @@ export default async function NoiPage({ params }: PageProps) {
   const nextSteps = {
     label: locale === 'zh' ? '后续计算步骤：' : locale === 'es' ? 'Siguientes Pasos de Cálculo:' : locale === 'pt' ? 'Próximas Etapas de Cálculo:' : 'Next Calculation Steps:',
     capRate: locale === 'zh' ? '计算 Cap Rate' : locale === 'es' ? 'Calculadora de Cap Rate' : locale === 'pt' ? 'Calculadora de Cap Rate' : 'Cap Rate Calculator',
+    noiGuide: locale === 'zh' ? '如何估算 NOI 指南' : locale === 'es' ? 'Guía Cómo Estimar el NOI' : locale === 'pt' ? 'Guia Como Estimar o NOI' : 'How to Estimate NOI Guide',
+    benchmarks: locale === 'zh' ? 'Cap Rate 基准指南' : locale === 'es' ? 'Guía de Cap Rates' : locale === 'pt' ? 'Guia de Cap Rates' : 'Cap Rate Benchmarks',
     coc: locale === 'zh' ? '计算 Cash-on-Cash' : locale === 'es' ? 'Calculadora de Cash-on-Cash' : locale === 'pt' ? 'Calculadora de Cash-on-Cash' : 'Cash-on-Cash Return',
     dscr: locale === 'zh' ? '测算 DSCR 偿债覆盖率' : locale === 'es' ? 'Calculadora de DSCR' : locale === 'pt' ? 'Calculadora de DSCR' : 'DSCR Debt Coverage',
   };
@@ -180,6 +182,14 @@ export default async function NoiPage({ params }: PageProps) {
             <span className="font-semibold text-slate-700">{nextSteps.label}</span>
             <Link href={`/${locale}/calculators/cap-rate/`} className="text-emerald-600 hover:underline font-medium">
               {nextSteps.capRate}
+            </Link>
+            <span>•</span>
+            <Link href={`/${locale}/guides/how-to-estimate-noi/`} className="text-emerald-600 hover:underline font-medium">
+              {nextSteps.noiGuide}
+            </Link>
+            <span>•</span>
+            <Link href={`/${locale}/guides/cap-rate-benchmarks-by-city/`} className="text-emerald-600 hover:underline font-medium">
+              {nextSteps.benchmarks}
             </Link>
             <span>•</span>
             <Link href={`/${locale}/calculators/cash-on-cash/`} className="text-emerald-600 hover:underline font-medium">

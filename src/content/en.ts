@@ -1,4 +1,5 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
+import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { LocaleContent } from './types';
 import { enNewGuides } from './newGuides';
 
@@ -16,6 +17,8 @@ export const enContent: LocaleContent = {
     freeRentalProperty: 'Rental Property',
     dscr: 'DSCR',
     debtYield: 'Debt Yield',
+    irr: 'IRR (5-Year)',
+    yieldOnCost: 'Yield on Cost',
     exchange1031: '1031 Exchange',
     leaseVsBuy: 'Lease vs Buy',
     breakEvenRatio: 'Break-Even Ratio',
@@ -251,6 +254,14 @@ export const enContent: LocaleContent = {
       {
         question: 'Can I use cap rate to value a property I already own?',
         answer: "Yes — plug in your property's current NOI and an estimated market value (or ask a broker for comparable sales) to see roughly where your cap rate sits relative to the market.",
+      },
+      {
+        question: 'What is included in NOI?',
+        answer: 'NOI equals Effective Gross Income (gross potential rent plus ancillary income, minus vacancy and credit loss) minus recurring operating expenses such as property taxes, insurance, utilities, repairs, and management fees. Mortgage debt service, capital expenditures, depreciation, and income taxes are excluded.',
+      },
+      {
+        question: 'How does changing the purchase price affect cap rate?',
+        answer: 'Holding annual NOI constant, a higher purchase price lowers the cap rate, while a lower purchase price raises it. For example, $168,000 of NOI at $2,400,000 is a 7.00% cap rate, whereas paying $2,800,000 compresses the going-in cap rate to 6.00%.',
       },
     ],
     relatedTitle: 'Related Calculators',
@@ -788,7 +799,7 @@ export const enContent: LocaleContent = {
     dataSources: [
       "OCC Comptroller's Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — verifying rent rolls, operating statements, vacancy allowances, and replacement reserves.",
       "Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Apr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — tax/insurance escrows, replacement reserve deposits, and 1.25x amortizing DCR.",
-      "Worked example figures (24-unit building at $2,800,000, $227,200 NOI) are hypothetical modeling assumptions."
+      "Worked example figures (24-unit building at $2,800,000, $227,200 NOI) are hypothetical modeling assumptions. After verifying NOI, test pricing in our [Cap Rate Calculator](https://crecalculators.com/en/calculators/cap-rate/) and compare against our [Cap Rate Benchmarks by City Guide](https://crecalculators.com/en/guides/cap-rate-benchmarks-by-city/)."
     ],
     relatedTitle: "Related CRE Calculators & Tools",
     relatedCalculators: [
@@ -933,6 +944,8 @@ export const enContent: LocaleContent = {
     ],
   },
   debtYield: debtYieldByLocale.en,
+  irr: irrByLocale.en,
+  yieldOnCost: yieldOnCostByLocale.en,
   rentRollTemplateGuide: enrichmentGuidesByLocale.en.rentRollTemplateGuide,
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.en.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.en.capRateVsCashOnCashGuide,

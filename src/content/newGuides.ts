@@ -71,7 +71,7 @@ export const enNewGuides: NewGuidesBundle = {
     dataSourcesTitle: 'References & Institutional Sources',
     dataSources: ["Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Apr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — 1.25x minimum amortizing DCR, 75%–80% max LTV, and up to 30-year amortization.", "HUD Multifamily, [Section 207/223(f) Mortgage Insurance](https://www.hud.gov/program_offices/housing/mfh/progdesc/purchrefi223f) — multifamily acquisition and refinancing program overview.", "OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — supervisory DSCR underwriting and stress testing.", "U.S. Small Business Administration, [SBA 504 Loans](https://www.sba.gov/loans/504-loans/) — owner-occupied CRE 50/40/10 financing structure."],
     relatedTitle: 'Related CRE Underwriting Calculators',
-    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
+    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Debt Yield Calculator", "slug": "debt-yield"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
     metaTitle: "Loan Amortization & Balloon Loans: Schedule & Refinance",
@@ -173,7 +173,7 @@ export const enNewGuides: NewGuidesBundle = {
       },
       {
         title: "How to Use Both Together",
-        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the IRR.\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
+        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the return in our [5-Year IRR Calculator](https://crecalculators.com/en/calculators/irr/).\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
       },
     ],
     faqTitle: 'Frequently Asked Questions (FAQs)',
@@ -202,7 +202,7 @@ export const enNewGuides: NewGuidesBundle = {
     dataSourcesTitle: 'References & Institutional Sources',
     dataSources: ["OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — cash flow, debt service, and return underwriting.", "Federal Reserve Board, [H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/) — 10-Year U.S. Treasury risk-free benchmark.", "Worked example numbers ($1,000,000 purchase, $250,000 down, 6.25% rate) are hypothetical modeling illustrations."],
     relatedTitle: 'Related CRE Underwriting Calculators',
-    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
+    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "IRR Calculator", "slug": "irr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}],
   },
   buyVsLeaseGuide: {
     metaTitle: "Buy vs Lease CRE: 5–10 Year Financial Decision Guide",
@@ -411,7 +411,7 @@ export const zhNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "\u53c2\u8003\u6765\u6e90\u4e0e\u673a\u6784\u5ba1\u8d37\u6807\u51c6",
     dataSources: ["Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Apr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — 1.25x minimum amortizing DCR, 75%–80% max LTV, and up to 30-year amortization.", "HUD Multifamily, [Section 207/223(f) Mortgage Insurance](https://www.hud.gov/program_offices/housing/mfh/progdesc/purchrefi223f) — multifamily acquisition and refinancing program overview.", "OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — supervisory DSCR underwriting and stress testing.", "U.S. Small Business Administration, [SBA 504 Loans](https://www.sba.gov/loans/504-loans/) — owner-occupied CRE 50/40/10 financing structure."],
     relatedTitle: "\u76f8\u5173\u5546\u4e1a\u5730\u4ea7\u627f\u9500\u5de5\u5177",
-    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
+    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Debt Yield Calculator", "slug": "debt-yield"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
     metaTitle: "\u5546\u4e1a\u8d37\u6b3e\u644a\u9500\u4e0e\u6c14\u7403\u8d37\u5b8c\u5168\u6307\u5357\uff1a\u89e3\u8bfb\u8fd8\u6b3e\u8868\u4e0e\u518d\u878d\u8d44\u65f6\u673a | CRE Tools",
@@ -513,7 +513,7 @@ export const zhNewGuides: NewGuidesBundle = {
       },
       {
         title: "How to Use Both Together",
-        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the IRR.\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
+        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the return in our [5-Year IRR Calculator](https://crecalculators.com/en/calculators/irr/).\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
       },
     ],
     faqTitle: "\u5e38\u89c1\u95ee\u9898\u89e3\u7b54 (FAQs)",
@@ -542,7 +542,7 @@ export const zhNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "\u53c2\u8003\u6765\u6e90\u4e0e\u673a\u6784\u5ba1\u8d37\u6807\u51c6",
     dataSources: ["OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — cash flow, debt service, and return underwriting.", "Federal Reserve Board, [H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/) — 10-Year U.S. Treasury risk-free benchmark.", "Worked example numbers ($1,000,000 purchase, $250,000 down, 6.25% rate) are hypothetical modeling illustrations."],
     relatedTitle: "\u76f8\u5173\u5546\u4e1a\u5730\u4ea7\u627f\u9500\u5de5\u5177",
-    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
+    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "IRR Calculator", "slug": "irr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}],
   },
   buyVsLeaseGuide: {
     metaTitle: "\u4e70\u697c vs \u79df\u697c\u51b3\u7b56\u6846\u67b6\uff1a\u5546\u4e1a\u5730\u4ea7\u8d2d\u7f6e\u4e0e\u79df\u8d41\u7684\u5168\u9762\u8d22\u52a1\u5206\u6790 | CRE Tools",
@@ -751,7 +751,7 @@ export const esNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "Fuentes y Est\u00e1ndares Institucionales",
     dataSources: ["Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Apr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — 1.25x minimum amortizing DCR, 75%–80% max LTV, and up to 30-year amortization.", "HUD Multifamily, [Section 207/223(f) Mortgage Insurance](https://www.hud.gov/program_offices/housing/mfh/progdesc/purchrefi223f) — multifamily acquisition and refinancing program overview.", "OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — supervisory DSCR underwriting and stress testing.", "U.S. Small Business Administration, [SBA 504 Loans](https://www.sba.gov/loans/504-loans/) — owner-occupied CRE 50/40/10 financing structure."],
     relatedTitle: "Herramientas de Evaluaci\u00f3n Financiera",
-    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
+    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Debt Yield Calculator", "slug": "debt-yield"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
     metaTitle: "Amortización Comercial y Créditos Balloon: Guía CRE",
@@ -853,7 +853,7 @@ export const esNewGuides: NewGuidesBundle = {
       },
       {
         title: "How to Use Both Together",
-        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the IRR.\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
+        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the return in our [5-Year IRR Calculator](https://crecalculators.com/en/calculators/irr/).\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
       },
     ],
     faqTitle: "Preguntas Frecuentes (FAQs)",
@@ -882,7 +882,7 @@ export const esNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "Fuentes y Est\u00e1ndares Institucionales",
     dataSources: ["OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — cash flow, debt service, and return underwriting.", "Federal Reserve Board, [H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/) — 10-Year U.S. Treasury risk-free benchmark.", "Worked example numbers ($1,000,000 purchase, $250,000 down, 6.25% rate) are hypothetical modeling illustrations."],
     relatedTitle: "Herramientas de Evaluaci\u00f3n Financiera",
-    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
+    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "IRR Calculator", "slug": "irr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}],
   },
   buyVsLeaseGuide: {
     metaTitle: "Comprar vs Arrendar Inmuebles Comerciales: Marco CRE",
@@ -1091,7 +1091,7 @@ export const ptNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "Fontes e Normas Institucionais",
     dataSources: ["Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Apr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — 1.25x minimum amortizing DCR, 75%–80% max LTV, and up to 30-year amortization.", "HUD Multifamily, [Section 207/223(f) Mortgage Insurance](https://www.hud.gov/program_offices/housing/mfh/progdesc/purchrefi223f) — multifamily acquisition and refinancing program overview.", "OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — supervisory DSCR underwriting and stress testing.", "U.S. Small Business Administration, [SBA 504 Loans](https://www.sba.gov/loans/504-loans/) — owner-occupied CRE 50/40/10 financing structure."],
     relatedTitle: "Ferramentas de An\u00e1lise Imobili\u00e1ria",
-    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
+    relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Debt Yield Calculator", "slug": "debt-yield"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
     metaTitle: "Amortização Comercial e Empréstimo Balloon: Guia CRE",
@@ -1193,7 +1193,7 @@ export const ptNewGuides: NewGuidesBundle = {
       },
       {
         title: "How to Use Both Together",
-        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the IRR.\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
+        content: "Neither number is wrong. The mistake is using only one. A workable routine for a first deal:\n\n1. Screen with cash-on-cash: does the property pay you in year one, under conservative vacancy and reserve assumptions? If not, move on.\n2. Underwrite with IRR: build the five-year cash flows, pick a defensible exit price, and compute the return in our [5-Year IRR Calculator](https://crecalculators.com/en/calculators/irr/).\n3. Stress the exit: rerun the IRR with a sale price 10% lower and vacancy 5 points higher. If the deal still works, it is genuinely robust. If it only works at the optimistic exit, the IRR is doing the selling, not the property.\n4. Compare dollars, not just percentages: look at total profit and total cash invested alongside the rates.\n\nThe [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) runs the full chain \u2014 NOI, cap rate, cash-on-cash, DSCR, and break-even \u2014 on one property, so you can check the screening numbers and the underwriting numbers in the same place instead of carrying figures between tools.",
       },
     ],
     faqTitle: "Perguntas Frequentes (FAQs)",
@@ -1222,7 +1222,7 @@ export const ptNewGuides: NewGuidesBundle = {
     dataSourcesTitle: "Fontes e Normas Institucionais",
     dataSources: ["OCC Comptroller\'s Handbook, [Commercial Real Estate Lending (Version 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — cash flow, debt service, and return underwriting.", "Federal Reserve Board, [H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/) — 10-Year U.S. Treasury risk-free benchmark.", "Worked example numbers ($1,000,000 purchase, $250,000 down, 6.25% rate) are hypothetical modeling illustrations."],
     relatedTitle: "Ferramentas de An\u00e1lise Imobili\u00e1ria",
-    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
+    relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "IRR Calculator", "slug": "irr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}],
   },
   buyVsLeaseGuide: {
     metaTitle: "Comprar vs Alugar Imóveis Comerciais: Modelo CRE",

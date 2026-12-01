@@ -25,6 +25,8 @@ export function CashOnCashCalculator({ locale }: Props) {
   
   const [annualNoi, setAnnualNoi] = useState<number>(84000);
   const [annualDebtService, setAnnualDebtService] = useState<number>(54000);
+  const [interestRateInput, setInterestRateInput] = useState<string>('');
+  const [amortizationYearsInput, setAmortizationYearsInput] = useState<string>('25');
 
   const isInitializedRef = useRef(false);
 
@@ -148,40 +150,78 @@ export function CashOnCashCalculator({ locale }: Props) {
   // Derived Values
   const downPaymentAmount = (purchasePrice * downPaymentPercent) / 100;
   const totalCashInvested = downPaymentAmount + closingCosts + upfrontCapex;
-  const annualCashFlow = annualNoi - annualDebtService;
-  
-  const cashOnCashReturn = totalCashInvested > 0 ? (annualCashFlow / totalCashInvested) * 100 : 0;
+  const loanAmount = Math.max(0, purchasePrice - downPaymentAmount);
+
+  const hasLoanRate = interestRateInput.trim() !== '' && !Number.isNaN(Number(interestRateInput));
+  const parsedRate = hasLoanRate ? Math.max(0, Number(interestRateInput)) : 0;
+  const parsedAmortYears = Math.max(0, Number(amortizationYearsInput) || 0);
+
+  let monthlyDebtPayment = annualDebtService / 12;
+  let effectiveAnnualDebtService = annualDebtService;
+
+  if (hasLoanRate && parsedAmortYears > 0) {
+    const totalMonths = Math.round(parsedAmortYears * 12);
+    if (loanAmount <= 0 || totalMonths <= 0) {
+      monthlyDebtPayment = 0;
+      effectiveAnnualDebtService = 0;
+    } else if (parsedRate === 0) {
+      monthlyDebtPayment = loanAmount / totalMonths;
+      effectiveAnnualDebtService = monthlyDebtPayment * 12;
+    } else {
+      const monthlyRate = parsedRate / 100 / 12;
+      const factor = Math.pow(1 + monthlyRate, totalMonths);
+      monthlyDebtPayment = (loanAmount * monthlyRate * factor) / (factor - 1);
+      effectiveAnnualDebtService = monthlyDebtPayment * 12;
+    }
+  }
+
+  const annualCashFlow = annualNoi - effectiveAnnualDebtService;
+  const isZeroDownOrZeroEquity = downPaymentAmount <= 0 || totalCashInvested <= 0;
+  const cashOnCashReturn = !isZeroDownOrZeroEquity ? (annualCashFlow / totalCashInvested) * 100 : 0;
   const capRate = purchasePrice > 0 ? (annualNoi / purchasePrice) * 100 : 0;
-  
-  const formattedCoc = formatPercent(cashOnCashReturn);
+  const dscr = effectiveAnnualDebtService > 0 ? annualNoi / effectiveAnnualDebtService : null;
+
+  const formattedCoc = isZeroDownOrZeroEquity ? '—' : formatPercent(cashOnCashReturn);
   const formattedCap = formatPercent(capRate);
+  const formatCurrencyCents = (val: number) =>
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(val);
 
   type ComparisonState = 'higher' | 'lower' | 'equal';
   const comparisonState: ComparisonState =
-    formattedCoc === formattedCap || Math.abs(cashOnCashReturn - capRate) < 0.005
+    isZeroDownOrZeroEquity || formattedCoc === formattedCap || Math.abs(cashOnCashReturn - capRate) < 0.005
       ? 'equal'
       : cashOnCashReturn > capRate
       ? 'higher'
       : 'lower';
 
   // Dynamic financial diagnostics (Item 7)
-  const loanAmount = Math.max(0, purchasePrice - downPaymentAmount);
-  const debtConstant = loanAmount > 0 ? (annualDebtService / loanAmount) * 100 : 0;
+  const debtConstant = loanAmount > 0 ? (effectiveAnnualDebtService / loanAmount) * 100 : 0;
   const upfrontFriction = closingCosts + upfrontCapex;
   const upfrontFrictionPercent = purchasePrice > 0 ? (upfrontFriction / purchasePrice) * 100 : 0;
 
   const estimatedOpex = Math.round(annualNoi * 0.40);
   const estimatedGpi = Math.round((annualNoi + estimatedOpex) / 0.95);
-  const estimatedRate = solveInterestRate(loanAmount, annualDebtService, 25);
+  const estimatedRate = hasLoanRate ? parsedRate : solveInterestRate(loanAmount, effectiveAnnualDebtService, parsedAmortYears || 25);
   const ccPercent = purchasePrice > 0 ? (closingCosts / purchasePrice) * 100 : 2;
 
   const dynamicDiagnosisText = (() => {
+    if (isZeroDownOrZeroEquity) {
+      if (isZh) return '首付为 $0 或总投入现金为 $0：无法计算有效的股权现金回报率（已避免除以零）。请输入大于 0 的首付或现金投入。';
+      if (isEs) return 'Pago inicial de $0 o capital invertido de $0: el retorno Cash-on-Cash requiere capital propio positivo (sin división por cero).';
+      if (isPt) return 'Entrada de $0 ou capital investido de $0: o retorno Cash-on-Cash exige capital próprio positivo (sem divisão por zero).';
+      return 'Zero down payment or zero cash invested: Cash-on-Cash Return requires positive equity capital (no division by zero).';
+    }
     if (comparisonState === 'lower') {
       if (annualCashFlow <= 0) {
-        if (isZh) return `现金流倒挂警示：年度偿债额 (${formatCurrency(annualDebtService)}) 超过或耗尽了净营业收入 (${formatCurrency(annualNoi)})，首年现金流出现赤字，负债未能产生正向分配。`;
-        if (isEs) return `Déficit de flujo de caja: El servicio anual de la deuda (${formatCurrency(annualDebtService)}) supera el NOI (${formatCurrency(annualNoi)}), generando flujo negativo en el año 1.`;
-        if (isPt) return `Déficit de fluxo de caixa: O serviço anual da dívida (${formatCurrency(annualDebtService)}) supera o NOI (${formatCurrency(annualNoi)}), gerando fluxo negativo no ano 1.`;
-        return `Cash flow deficit: Annual debt service (${formatCurrency(annualDebtService)}) exhausts NOI (${formatCurrency(annualNoi)}), producing negative year-1 cash flow.`;
+        if (isZh) return `现金流倒挂警示：年度偿债额 (${formatCurrency(effectiveAnnualDebtService)}) 超过或耗尽了净营业收入 (${formatCurrency(annualNoi)})，首年现金流出现赤字，负债未能产生正向分配。`;
+        if (isEs) return `Déficit de flujo de caja: El servicio anual de la deuda (${formatCurrency(effectiveAnnualDebtService)}) supera el NOI (${formatCurrency(annualNoi)}), generando flujo negativo en el año 1.`;
+        if (isPt) return `Déficit de fluxo de caixa: O serviço anual da dívida (${formatCurrency(effectiveAnnualDebtService)}) supera o NOI (${formatCurrency(annualNoi)}), gerando fluxo negativo no ano 1.`;
+        return `Cash flow deficit: Annual debt service (${formatCurrency(effectiveAnnualDebtService)}) exhausts NOI (${formatCurrency(annualNoi)}), producing negative year-1 cash flow.`;
       }
       if (debtConstant > capRate) {
         if (isZh) return `负杠杆效应：贷款偿债常数达到 ${debtConstant.toFixed(2)}%，高于物业资产回报率 (Cap Rate ${formattedCap})，本金摊销与利息支出分流了过多经营收入；${upfrontFriction > 0 ? `叠加前期费用与改造 (${formatCurrency(upfrontFriction)}，占买价 ${upfrontFrictionPercent.toFixed(1)}%) 增加了初始资金基数，使首年现金回报率低于资产收益率。` : '从而拉低了首年权益现金回报率。'}`;
@@ -232,8 +272,8 @@ export function CashOnCashCalculator({ locale }: Props) {
       { metric: 'Upfront CapEx', value: upfrontCapex },
       { metric: 'Total Initial Cash Invested', value: totalCashInvested },
       { metric: 'Annual Net Operating Income (NOI)', value: annualNoi },
-      { metric: 'Annual Debt Service', value: annualDebtService },
-      { metric: 'Net Annual Pre-Tax Cash Flow', value: annualCashFlow },
+      { metric: 'Annual Debt Service', value: Math.round(effectiveAnnualDebtService) },
+      { metric: 'Net Annual Pre-Tax Cash Flow', value: Math.round(annualCashFlow) },
       { metric: 'Cash-on-Cash Return', value: formattedCoc },
       { metric: 'Unleveraged Cap Rate', value: formattedCap },
       { metric: 'Debt Constant', value: `${debtConstant.toFixed(2)}%` },
@@ -248,7 +288,7 @@ export function CashOnCashCalculator({ locale }: Props) {
       purchasePrice,
       downPaymentPercent,
       annualNoi,
-      annualDebtService,
+      annualDebtService: Math.round(effectiveAnnualDebtService),
       cashOnCashReturn,
       annualCashFlow,
     });
@@ -419,10 +459,61 @@ export function CashOnCashCalculator({ locale }: Props) {
                     type="text"
                     inputMode="numeric"
                     role="spinbutton"
-                    value={formatNumberWithCommas(annualDebtService)}
-                    onChange={(e) => setAnnualDebtService(parseNumberInput(e.target.value))}
+                    value={formatNumberWithCommas(Math.round(effectiveAnnualDebtService))}
+                    onChange={(e) => {
+                      setInterestRateInput('');
+                      setAnnualDebtService(parseNumberInput(e.target.value));
+                    }}
                     className="w-full pl-7 pr-3 py-2 text-slate-900 font-semibold text-sm tabular-nums focus:outline-none"
                     placeholder="54,000"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="coc-interest-rate" className="block text-xs font-semibold text-slate-600 mb-1">
+                  {isZh ? '贷款年利率 (%)' : isEs ? 'Tasa de Interés (%)' : isPt ? 'Taxa de Juros (%)' : 'Interest Rate (%)'}
+                </label>
+                <div className="relative rounded-lg border border-slate-300 focus-ring overflow-hidden bg-white">
+                  <input
+                    id="coc-interest-rate"
+                    name="interestRate"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={interestRateInput}
+                    onChange={(e) => setInterestRateInput(e.target.value)}
+                    className="w-full pl-3 pr-7 py-2 text-slate-900 font-semibold text-sm tabular-nums focus:outline-none"
+                    placeholder="6.5"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 font-semibold">%</span>
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  {isZh
+                    ? `贷款本金: ${formatCurrency(loanAmount)}`
+                    : isEs
+                    ? `Monto del Préstamo: ${formatCurrency(loanAmount)}`
+                    : isPt
+                    ? `Valor do Empréstimo: ${formatCurrency(loanAmount)}`
+                    : `Loan Amount: ${formatCurrency(loanAmount)}`}
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="coc-amortization-years" className="block text-xs font-semibold text-slate-600 mb-1">
+                  {isZh ? '摊销年限 (年)' : isEs ? 'Amortización (Años)' : isPt ? 'Amortização (Anos)' : 'Amortization (Years)'}
+                </label>
+                <div className="relative rounded-lg border border-slate-300 focus-ring overflow-hidden bg-white">
+                  <input
+                    id="coc-amortization-years"
+                    name="amortizationYears"
+                    type="number"
+                    step="1"
+                    min="1"
+                    value={amortizationYearsInput}
+                    onChange={(e) => setAmortizationYearsInput(e.target.value)}
+                    className="w-full pl-3 pr-3 py-2 text-slate-900 font-semibold text-sm tabular-nums focus:outline-none"
+                    placeholder="25"
                   />
                 </div>
               </div>
@@ -462,7 +553,15 @@ export function CashOnCashCalculator({ locale }: Props) {
                   <CheckCircle2 className="w-4 h-4 text-slate-500 shrink-0" />
                 )}
                 <span>
-                  {comparisonState === 'higher'
+                  {isZeroDownOrZeroEquity
+                    ? (isZh
+                        ? '首付或投入现金为 $0 — 请输入大于 $0 的首付以计算 Cash-on-Cash（避免除以零）'
+                        : isEs
+                        ? 'Pago inicial o capital invertido de $0 — ingrese capital positivo para calcular Cash-on-Cash'
+                        : isPt
+                        ? 'Entrada ou capital investido de $0 — informe capital positivo para calcular Cash-on-Cash'
+                        : 'Down payment or cash invested is $0 — enter positive equity to calculate Cash-on-Cash Return')
+                    : comparisonState === 'higher'
                     ? (isZh
                         ? `首年现金回报率高于无杠杆 Cap Rate (${formattedCap})`
                         : isEs
@@ -516,7 +615,23 @@ export function CashOnCashCalculator({ locale }: Props) {
                 <span className="text-slate-800">
                   {isZh ? '年税前净现金流:' : isEs ? 'Flujo de Caja Anual Antes de Impuestos:' : isPt ? 'Fluxo de Caixa Anual Antes de Impostos:' : 'Annual Pre-Tax Cash Flow:'}
                 </span>
-                <span data-testid="coc-result-cash-flow" className="text-slate-900">{formatCurrency(annualCashFlow)}</span>
+                <span data-testid="coc-result-cash-flow" className="text-slate-900">{formatCurrency(Math.round(annualCashFlow))}</span>
+              </div>
+              <div className="flex justify-between text-xs text-slate-600">
+                <span>
+                  {isZh ? '月度还款额 (P&I):' : isEs ? 'Pago Mensual (P&I):' : isPt ? 'Parcela Mensal (P&I):' : 'Monthly Debt Payment:'}
+                </span>
+                <span data-testid="coc-result-monthly-payment" className="font-semibold tabular-nums">{formatCurrencyCents(monthlyDebtPayment)}</span>
+              </div>
+              <div className="flex justify-between text-xs text-slate-600">
+                <span>
+                  {isZh ? '年度债务支出 (ADS):' : isEs ? 'Servicio Anual de Deuda:' : isPt ? 'Serviço Anual da Dívida:' : 'Annual Debt Service:'}
+                </span>
+                <span data-testid="coc-result-annual-debt" className="font-semibold tabular-nums">{formatCurrency(Math.round(effectiveAnnualDebtService))}</span>
+              </div>
+              <div className="flex justify-between text-xs text-slate-600">
+                <span>DSCR:</span>
+                <span data-testid="coc-result-dscr" className="font-semibold tabular-nums">{dscr !== null ? `${dscr.toFixed(2)}x` : '—'}</span>
               </div>
               <div className="flex justify-between text-xs text-slate-500">
                 <span>
@@ -559,14 +674,14 @@ export function CashOnCashCalculator({ locale }: Props) {
               </span>
               <div className="grid grid-cols-1 gap-2">
                 <Link
-                  href={`/${locale}/calculators/dscr/#noi=${annualNoi}&debt=${annualDebtService}`}
+                  href={`/${locale}/calculators/dscr/#noi=${annualNoi}&debt=${Math.round(effectiveAnnualDebtService)}`}
                   className="flex items-center justify-between p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition text-slate-200 hover:text-white"
                 >
-                  <span>{isZh ? `带入当前还贷方案 ($${formatCurrency(annualDebtService).replace('$', '')}) 测算 DSCR` : isEs ? 'Evaluar DSCR con este servicio de deuda' : isPt ? 'Avaliar DSCR com este serviço da dívida' : 'Check DSCR Coverage for this Debt'}</span>
+                  <span>{isZh ? `带入当前还贷方案 ($${formatCurrency(effectiveAnnualDebtService).replace('$', '')}) 测算 DSCR` : isEs ? 'Evaluar DSCR con este servicio de deuda' : isPt ? 'Avaliar DSCR com este serviço da dívida' : 'Check DSCR Coverage for this Debt'}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
                 </Link>
                 <Link
-                  href={`/${locale}/tools/deal-analyzer/#pp=${purchasePrice}&dp=${downPaymentPercent}&noi=${annualNoi}&ds=${annualDebtService}&gpi=${estimatedGpi}&opex=${estimatedOpex}&vac=5&ir=${estimatedRate}&ay=25&cc=${ccPercent.toFixed(2)}`}
+                  href={`/${locale}/tools/deal-analyzer/#pp=${purchasePrice}&dp=${downPaymentPercent}&noi=${annualNoi}&ds=${Math.round(effectiveAnnualDebtService)}&gpi=${estimatedGpi}&opex=${estimatedOpex}&vac=5&ir=${estimatedRate}&ay=${parsedAmortYears || 25}&cc=${ccPercent.toFixed(2)}`}
                   className="flex items-center justify-between p-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 transition text-white font-semibold"
                 >
                   <span>{isZh ? '带入 Deal Analyzer 进行综合承销与压力测试' : isEs ? 'Llevar a Deal Analyzer para Evaluación y Prueba de Estrés' : isPt ? 'Levar ao Deal Analyzer para Subscrição e Teste de Estresse' : 'Send to Deal Analyzer for Comprehensive Underwriting & Stress Test'}</span>

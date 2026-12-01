@@ -111,7 +111,14 @@ export default async function ApartmentBuildingMortgagePage({ params }: PageProp
               href={`/${locale}/calculators/dscr/`}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
             >
-              <span>{isZh ? '打开 DSCR 计算器' : 'Open DSCR Calculator'}</span>
+              <span>{isZh ? '打开 DSCR 计算器' : isEs ? 'Abrir Calculadora de DSCR' : isPt ? 'Abrir Calculadora de DSCR' : 'Open DSCR Calculator'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href={`/${locale}/calculators/debt-yield/`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
+            >
+              <span>{isZh ? '打开 Debt Yield 计算器' : isEs ? 'Abrir Calculadora de Debt Yield' : isPt ? 'Abrir Calculadora de Debt Yield' : 'Open Debt Yield Calculator'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link

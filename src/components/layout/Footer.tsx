@@ -100,6 +100,16 @@ export function Footer({ locale }: FooterProps) {
                   {nav.breakEvenRatio}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/calculators/irr/`} className="hover:text-emerald-400 transition-colors">
+                  {nav.irr}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/calculators/yield-on-cost/`} className="hover:text-emerald-400 transition-colors">
+                  {nav.yieldOnCost}
+                </Link>
+              </li>
             </ul>
           </div>
 

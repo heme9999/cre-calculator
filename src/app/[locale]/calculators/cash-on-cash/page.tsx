@@ -246,7 +246,7 @@ export default async function CashOnCashPage({ params }: PageProps) {
                   <>
                     如果贷款利率上升到 7.5%，且假设压力情景下 NOI 压缩至 $210,400 会怎样？
                     <br />
-                    年还贷本息升至 $212,829，而 NOI 缩水至 $210,400。此时年税前现金流降至 -$2,429。这意味着在该压力情景下，Cash-on-Cash Return 跌至 -0.28%。同时，{' '}
+                    年还贷本息升至 $212,829，而 NOI 缩水至 $210,400。此时年税前现金流降至 -$2,429。这意味着在该压力情景下，Cash-on-Cash Return 跌至 -0.28%（-$2,429 ÷ $864,000 总投入现金）。同时，{' '}
                     <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-semibold">DSCR 偿债覆盖率</Link>
                     {' '}降至 0.99x（已跌破 1.00x 偿债盈亏线，意味着净营业收入不足以覆盖年度还本付息，并可能依据具体贷款合同触发 DSCR 契约违约条款）。要一次性测试这些风险，建议使用完整的{' '}
                     <Link href={`/${locale}/tools/deal-analyzer/`} className="text-emerald-600 hover:underline font-semibold">Deal Analyzer 综合尽调工具</Link>。
@@ -255,7 +255,7 @@ export default async function CashOnCashPage({ params }: PageProps) {
                   <>
                     ¿Qué sucede si la tasa sube al 7.5% y bajo un escenario de estrés el NOI cae a $210,400?
                     <br />
-                    El servicio anual de la deuda aumenta a $212,829, mientras que el NOI se reduce a $210,400. El flujo de caja antes de impuestos cae a -$2,429. Bajo este escenario de estrés, su Rendimiento Cash-on-Cash desciende a -0.28%. Además, su{' '}
+                    El servicio anual de la deuda aumenta a $212,829, mientras que el NOI se reduce a $210,400. El flujo de caja antes de impuestos cae a -$2,429. Bajo este escenario de estrés, su Rendimiento Cash-on-Cash desciende a -0.28% (-$2,429 ÷ $864,000 de capital invertido). Además, su{' '}
                     <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-semibold">DSCR (Cobertura del Servicio de la Deuda)</Link>
                     {' '}baja a 0.99x (por debajo del punto de equilibrio de 1.00x, lo que significa que el NOI no cubre la deuda anual y podría incumplir los convenios del préstamo). Para modelar estos riesgos simultáneamente, utilice{' '}
                     <Link href={`/${locale}/tools/deal-analyzer/`} className="text-emerald-600 hover:underline font-semibold">Deal Analyzer</Link>.
@@ -264,7 +264,7 @@ export default async function CashOnCashPage({ params }: PageProps) {
                   <>
                     E se os juros subirem para 7,5% e, em um cenário de estresse, o NOI cair para $210,400?
                     <br />
-                    O serviço anual da dívida sobe para $212,829, enquanto o NOI cai para $210,400. O fluxo de caixa antes dos impostos passa para -$2,429. Sob esse cenário de estresse, seu Retorno Cash-on-Cash cai para -0,28%. Além disso, seu{' '}
+                    O serviço anual da dívida sobe para $212,829, enquanto o NOI cai para $210,400. O fluxo de caixa antes dos impostos passa para -$2,429. Sob esse cenário de estresse, seu Retorno Cash-on-Cash cai para -0,28% (-$2,429 ÷ $864,000 de capital investido). Além disso, seu{' '}
                     <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-semibold">DSCR (Índice de Cobertura do Serviço da Dívida)</Link>
                     {' '}recua para 0,99x (abaixo do ponto de equilíbrio de 1,00x, indicando que o NOI não cobre a dívida anual e pode violar cláusulas do contrato). Para modelar esses riscos simultaneamente, utilize o{' '}
                     <Link href={`/${locale}/tools/deal-analyzer/`} className="text-emerald-600 hover:underline font-semibold">Deal Analyzer</Link>.
@@ -273,7 +273,7 @@ export default async function CashOnCashPage({ params }: PageProps) {
                   <>
                     What if loan rates rise to 7.5% and NOI compresses to $210,400 in a downside scenario?
                     <br />
-                    Annual debt service jumps to $212,829, while NOI shrinks to $210,400. Pre-tax cash flow falls to -$2,429. Under this stress scenario, your Cash-on-Cash Return falls to -0.28%. Additionally, your{' '}
+                    Annual debt service jumps to $212,829, while NOI shrinks to $210,400. Pre-tax cash flow falls to -$2,429. Under this stress scenario, your Cash-on-Cash Return falls to -0.28% (-$2,429 ÷ $864,000 total cash invested). Additionally, your{' '}
                     <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-semibold">DSCR (Debt Service Coverage Ratio)</Link>
                     {' '}drops to 0.99x (below 1.00x debt-service breakeven, meaning NOI no longer covers annual debt service and may breach lender DSCR covenants depending on the loan agreement). To model these risks simultaneously, use the full{' '}
                     <Link href={`/${locale}/tools/deal-analyzer/`} className="text-emerald-600 hover:underline font-semibold">Deal Analyzer underwriting tool</Link>.

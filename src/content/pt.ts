@@ -1,4 +1,5 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
+import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { LocaleContent } from './types';
 import { ptNewGuides } from './newGuides';
 
@@ -16,6 +17,8 @@ export const ptContent: LocaleContent = {
     freeRentalProperty: 'Imóvel de Locação',
     dscr: 'Cobertura da Dívida (DSCR)',
     debtYield: 'Debt Yield',
+    irr: 'TIR (IRR em 5 Anos)',
+    yieldOnCost: 'Yield on Cost',
     exchange1031: 'Troca 1031 (Diferimento Fiscal)',
     leaseVsBuy: 'Alugar vs Comprar',
     breakEvenRatio: 'Ponto de Equilíbrio (BER)',
@@ -180,6 +183,8 @@ export const ptContent: LocaleContent = {
       { question: 'Qual é um bom Cap Rate para investir?', answer: 'Depende da classe do ativo e da praça. Em mercados primários como Nova York ou Miami, ativos classe A operam entre 4,8% e 5,5%, enquanto em mercados secundários oscilam entre 6,0% e 7,5%.' },
       { question: 'Qual a diferença entre Cap Rate e Retorno Cash-on-Cash?', answer: 'O Cap Rate avalia o ativo integralmente sem dívida. O Cash-on-Cash afere o rendimento do dinheiro em caixa efetivamente desembolsado como entrada após quitar as parcelas do financiamento.' },
       { question: 'O Cap Rate inclui as parcelas do empréstimo?', answer: 'Não. O Cap Rate é uma métrica desalavancada; parcelas de amortização e juros são deliberadamente excluídas para permitir comparações neutras entre propriedades.' },
+      { question: 'O que está incluído no NOI?', answer: 'O NOI equivale à Receita Bruta Efetiva (aluguel potencial bruto mais outras receitas, menos vacância e inadimplência) menos despesas operacionais recorrentes como IPTU/impostos prediais, seguro, utilidades, manutenção e administração. Exclui serviço da dívida, CapEx, depreciação e imposto de renda.' },
+      { question: 'Como alterar o preço de compra afeta o Cap Rate?', answer: 'Mantendo o NOI anual constante, um preço de compra maior reduz o Cap Rate e um preço menor o eleva. Por exemplo, $168,000 de NOI por $2,400,000 gera 7,00% de Cap Rate, enquanto pagar $2,800,000 comprime a taxa para 6,00%.' },
     ],
     relatedTitle: 'Calculadoras Financeiras Relacionadas',
     relatedCalculators: [
@@ -716,7 +721,7 @@ export const ptContent: LocaleContent = {
     dataSources: [
       "OCC Comptroller's Handbook, [Commercial Real Estate Lending (Versão 2.0)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — verificação de rent roll, demonstrativos operacionais, vacância e reservas de reposição.",
       "Freddie Mac Multifamily, [Optigo® Fixed-Rate Loans Term Sheet (Abr 2026)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — depósitos de impostos/seguros, reservas de reposição e DCR mínimo amortizável de 1,25x.",
-      "Os números do exemplo prático (edifício de 24 unidades a $2,800,000, NOI de $227,200) são premissas hipotéticas de modelagem.",
+      "Os números do exemplo prático (edifício de 24 unidades a $2,800,000, NOI de $227,200) são premissas hipotéticas de modelagem. Após validar o NOI, confira a avaliação na [Calculadora de Cap Rate](https://crecalculators.com/pt/calculators/cap-rate/) e no [Guia de Padrões de Cap Rate](https://crecalculators.com/pt/guides/cap-rate-benchmarks-by-city/).",
     ],
     relatedTitle: 'Calculadoras e Ferramentas Relacionadas',
     relatedCalculators: [
@@ -861,6 +866,8 @@ export const ptContent: LocaleContent = {
     ],
   },
   debtYield: debtYieldByLocale.pt,
+  irr: irrByLocale.pt,
+  yieldOnCost: yieldOnCostByLocale.pt,
   rentRollTemplateGuide: enrichmentGuidesByLocale.pt.rentRollTemplateGuide,
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.pt.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.pt.capRateVsCashOnCashGuide,

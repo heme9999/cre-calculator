@@ -23,7 +23,7 @@ test('Header calculators disclosure navigation accessibility attributes in stati
     assert.ok(navMatch, `#calculators-navigation container must exist (${locale})`);
     const navInner = navMatch[1];
     const linkMatches = navInner.match(/<a\s[^>]*>/g) || [];
-    assert.equal(linkMatches.length, 11, `Expected 11 calculator links inside #calculators-navigation (${locale})`);
+    assert.equal(linkMatches.length, 13, `Expected 13 calculator links inside #calculators-navigation (${locale})`);
     for (const linkTag of linkMatches) {
       assert.match(linkTag, /tabindex=["']-1["']/, `Closed disclosure link must have tabindex="-1" (${locale}): ${linkTag}`);
     }
@@ -38,6 +38,8 @@ test('Header calculators disclosure navigation accessibility attributes in stati
       `/${locale}/calculators/free-rental-property-calculator/`,
       `/${locale}/calculators/dscr/`,
       `/${locale}/calculators/debt-yield/`,
+      `/${locale}/calculators/irr/`,
+      `/${locale}/calculators/yield-on-cost/`,
       `/${locale}/calculators/1031-exchange/`,
       `/${locale}/calculators/lease-vs-buy/`,
       `/${locale}/calculators/break-even-ratio/`,

@@ -1,4 +1,5 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
+import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { LocaleContent } from './types';
 import { zhNewGuides } from './newGuides';
 
@@ -16,6 +17,8 @@ export const zhContent: LocaleContent = {
     freeRentalProperty: '出租物业现金流 (Rental Property)',
     dscr: '偿债覆盖率 (DSCR)',
     debtYield: 'Debt Yield (债务收益率)',
+    irr: '内部收益率 (IRR)',
+    yieldOnCost: '成本收益率 (Yield on Cost)',
     exchange1031: '1031 Exchange (递延税)',
     leaseVsBuy: 'Lease vs Buy (租买对比)',
     breakEvenRatio: 'Break-Even Ratio (收支平衡比)',
@@ -251,6 +254,14 @@ export const zhContent: LocaleContent = {
       {
         question: '我能用Cap Rate给自己已持有的物业估值吗？',
         answer: '可以。把你物业当前的NOI，以及一个估计的市场价值（可以找经纪人要同类成交案例作参考）代入公式，就能大致判断你的Cap Rate相对市场处在什么水平。',
+      },
+      {
+        question: 'NOI 中包含哪些收入与支出项目？',
+        answer: 'NOI 等于有效总收入（毛租金与杂项收入减去空置和坏账损失）减去经常性运营开支，例如房产税、保险、公共水电、日常维修和物业管理费；不包含贷款本息、资本性支出（CapEx）、折旧与所得税。',
+      },
+      {
+        question: '调整购买价格会如何影响 Cap Rate？',
+        answer: '在年度 NOI 保持不变的情况下，购买价格越高，Cap Rate 越低；购买价格越低，Cap Rate 越高。例如年 NOI 为 $168,000 时，按 $2,400,000 成交对应 7.00% Cap Rate，若涨价到 $2,800,000 则会被压缩至 6.00%。',
       },
     ],
     relatedTitle: '相关计算器',
@@ -790,7 +801,7 @@ export const zhContent: LocaleContent = {
     dataSources: [
       '美国货币监理署 OCC，[《商业地产信贷监理手册 (2.0版)》](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) — 租约核实、运营报表重构、空置损失与准备金规范。',
       'Freddie Mac Multifamily，[Optigo® 固定利率贷款条款表 (2026年4月)](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) — 税费托管、重置准备金要求与 1.25x 摊销口径 DCR。',
-      '文中 24 单元公寓案例（$2,800,000 挂牌价 / $227,200 NOI）为教学假设示例。'
+      '文中 24 单元公寓案例（$2,800,000 挂牌价 / $227,200 NOI）为教学假设示例。核实 NOI 后可在 [Cap Rate 计算器](https://crecalculators.com/zh/calculators/cap-rate/) 测算估值，并对照 [美国 Cap Rate 基准指南](https://crecalculators.com/zh/guides/cap-rate-benchmarks-by-city/)。'
     ],
     relatedTitle: '相关工具',
     relatedCalculators: [
@@ -993,6 +1004,8 @@ export const zhContent: LocaleContent = {
     ],
   },
   debtYield: debtYieldByLocale.zh,
+  irr: irrByLocale.zh,
+  yieldOnCost: yieldOnCostByLocale.zh,
   rentRollTemplateGuide: enrichmentGuidesByLocale.zh.rentRollTemplateGuide,
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.zh.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.zh.capRateVsCashOnCashGuide,

@@ -127,6 +127,11 @@ export default async function Exchange1031Page({ params }: PageProps) {
                 </a>
               </li>
               <li>
+                <a href="https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
+                  IRS Section 1031 Like-Kind Exchanges (45/180-Day Rules)
+                </a>
+              </li>
+              <li>
                 <a href="https://www.irs.gov/forms-pubs/about-form-8824" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-medium">
                   IRS Form 8824 (Like-Kind Exchanges)
                 </a>

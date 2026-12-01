@@ -20,6 +20,8 @@ export const MULTILINGUAL_CORE_ROUTES = new Set([
   'calculators/free-rental-property-calculator',
   'calculators/dscr',
   'calculators/debt-yield',
+  'calculators/irr',
+  'calculators/yield-on-cost',
   'calculators/1031-exchange',
   'calculators/lease-vs-buy',
   'calculators/break-even-ratio',

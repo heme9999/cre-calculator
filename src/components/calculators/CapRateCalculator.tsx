@@ -176,8 +176,8 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
       {/* Header / Mode Switcher */}
       <div className="bg-slate-900 text-white p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full mb-2">
-            <Calculator className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full mb-2 whitespace-nowrap">
+            <Calculator className="w-3.5 h-3.5 shrink-0" />
             {t.capRateCalc.interactiveBadge}
           </div>
           <h2 className="text-xl md:text-2xl font-bold">
@@ -194,7 +194,7 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
             type="button"
             aria-pressed={mode === 'forward'}
             onClick={() => setMode('forward')}
-            className={`px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-[background-color,color,box-shadow,transform] duration-150 ease-out active-press ${
+            className={`px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs md:text-sm font-semibold rounded-lg whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-150 ease-out active-press ${
               mode === 'forward'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
@@ -206,7 +206,7 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
             type="button"
             aria-pressed={mode === 'reverse'}
             onClick={() => setMode('reverse')}
-            className={`px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-[background-color,color,box-shadow,transform] duration-150 ease-out active-press ${
+            className={`px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs md:text-sm font-semibold rounded-lg whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-150 ease-out active-press ${
               mode === 'reverse'
                 ? 'bg-emerald-600 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'

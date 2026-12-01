@@ -9,6 +9,9 @@ function getLastModified(url: string): Date {
     url.includes('/calculators/cap-rate/') ||
     url.includes('/guides/cap-rate-benchmarks-by-city/') ||
     url.includes('/calculators/debt-yield/') ||
+    url.includes('/calculators/irr/') ||
+    url.includes('/calculators/yield-on-cost/') ||
+    url.includes('/calculators/cash-on-cash/') ||
     url.includes('/guides/rent-roll-template/') ||
     url.includes('/guides/t12-operating-statement-noi-normalization/') ||
     url.includes('/guides/cap-rate-vs-cash-on-cash-return/') ||
@@ -98,6 +101,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/calculators/1031-exchange/`,
     `${SITE_URL}/en/calculators/lease-vs-buy/`,
     `${SITE_URL}/en/calculators/break-even-ratio/`,
+    `${SITE_URL}/en/calculators/irr/`,
+    `${SITE_URL}/en/calculators/yield-on-cost/`,
     `${SITE_URL}/en/tools/deal-analyzer/`,
     `${SITE_URL}/en/guides/`,
     `${SITE_URL}/en/guides/cap-rate-benchmarks-by-city/`,
@@ -144,6 +149,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/calculators/1031-exchange/`,
     `${SITE_URL}/zh/calculators/lease-vs-buy/`,
     `${SITE_URL}/zh/calculators/break-even-ratio/`,
+    `${SITE_URL}/zh/calculators/irr/`,
+    `${SITE_URL}/zh/calculators/yield-on-cost/`,
     `${SITE_URL}/zh/tools/deal-analyzer/`,
     `${SITE_URL}/zh/guides/`,
     `${SITE_URL}/zh/guides/cap-rate-benchmarks-by-city/`,
@@ -190,6 +197,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/calculators/1031-exchange/`,
     `${SITE_URL}/es/calculators/lease-vs-buy/`,
     `${SITE_URL}/es/calculators/break-even-ratio/`,
+    `${SITE_URL}/es/calculators/irr/`,
+    `${SITE_URL}/es/calculators/yield-on-cost/`,
     `${SITE_URL}/es/tools/deal-analyzer/`,
     `${SITE_URL}/es/guides/`,
     `${SITE_URL}/es/guides/cap-rate-benchmarks-by-city/`,
@@ -236,6 +245,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/calculators/1031-exchange/`,
     `${SITE_URL}/pt/calculators/lease-vs-buy/`,
     `${SITE_URL}/pt/calculators/break-even-ratio/`,
+    `${SITE_URL}/pt/calculators/irr/`,
+    `${SITE_URL}/pt/calculators/yield-on-cost/`,
     `${SITE_URL}/pt/tools/deal-analyzer/`,
     `${SITE_URL}/pt/guides/`,
     `${SITE_URL}/pt/guides/cap-rate-benchmarks-by-city/`,

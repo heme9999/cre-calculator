@@ -576,6 +576,20 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
           <div className="space-y-2 mb-6 border-b border-slate-200 pb-4">
             <h3 className="text-sm font-bold text-slate-900">{content.methodologyTitle}</h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{content.methodologyContent}</p>
+            <p className="text-xs text-slate-600 pt-1">
+              <Link href={`/${locale}/guides/how-to-estimate-noi/`} className="text-emerald-700 hover:underline font-semibold">
+                {isZh ? '如何估算与重构 NOI 指南' : isEs ? 'Guía Cómo Estimar el NOI' : isPt ? 'Guia Como Estimar o NOI' : 'How to Estimate & Normalize NOI Guide'}
+              </Link>
+              {' · '}
+              <a
+                href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 hover:underline font-semibold"
+              >
+                OCC Commercial Real Estate Lending Handbook (Version 2.0)
+              </a>
+            </p>
           </div>
         )}
 

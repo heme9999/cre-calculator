@@ -69,6 +69,8 @@ export interface NavContent {
   freeRentalProperty: string;
   dscr: string;
   debtYield: string;
+  irr: string;
+  yieldOnCost: string;
   exchange1031: string;
   leaseVsBuy: string;
   breakEvenRatio: string;
@@ -186,6 +188,8 @@ export interface LocaleContent {
   freeRentalPropertyCalculator: CalculatorPageContent;
   dscr: CalculatorPageContent;
   debtYield: CalculatorPageContent;
+  irr: CalculatorPageContent;
+  yieldOnCost: CalculatorPageContent;
   exchange1031: CalculatorPageContent;
   leaseVsBuy: CalculatorPageContent;
   breakEvenRatio: CalculatorPageContent;
