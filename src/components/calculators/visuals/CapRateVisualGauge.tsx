@@ -44,12 +44,12 @@ export function CapRateVisualGauge({ capRate, purchasePrice, noi, locale }: Prop
   return (
     <figure className="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 space-y-4 text-left my-4">
       {/* Header & Numeric Summary */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
         <div>
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
             {isZh ? '资本化率参考标尺' : isEs ? 'Escala de Referencia de Cap Rate' : isPt ? 'Escala de Referência de Cap Rate' : 'Cap Rate Benchmark Scale'}
           </span>
-          <div className="flex items-baseline gap-2 mt-0.5">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-0.5">
             <span className={`text-2xl font-black ${!isValid ? 'text-slate-400' : isNegative ? 'text-rose-600' : 'text-emerald-600'}`}>
               {isValid ? formatPercent(capRate) : '—'}
             </span>

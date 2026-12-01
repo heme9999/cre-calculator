@@ -213,28 +213,28 @@ export const enrichmentGuidesByLocale: Record<
         title: 'Commercial Rent Roll Template & Audit Guide',
         description: 'Free CSV rent roll template with a 12-unit example, field definitions, and red-flag checks.',
         badge: 'Free Template',
-        readTime: '7 min read',
+        readTime: '9 min read',
       },
       {
         slug: 't12-operating-statement-noi-normalization',
         title: 'T-12 Operating Statement Template & NOI Normalization',
         description: 'Free T-12 CSV template plus an in-place to stabilized NOI bridge with labeled assumptions.',
         badge: 'Free Template',
-        readTime: '8 min read',
+        readTime: '10 min read',
       },
       {
         slug: 'cap-rate-vs-cash-on-cash-return',
         title: 'Cap Rate vs. Cash-on-Cash Return: When to Use Each',
         description: 'Work one $2.8M deal under all-cash, positive leverage, and negative leverage to compare both yields.',
         badge: 'Return Metrics',
-        readTime: '6 min read',
+        readTime: '9 min read',
       },
       {
         slug: 'how-to-underwrite-a-multifamily-deal',
         title: 'How to Underwrite a Multifamily Deal End-to-End',
         description: 'Complete 24-unit walkthrough from Rent Roll and T-12 through Cap Rate, DSCR, Debt Yield, and CoC.',
         badge: 'Pillar Guide',
-        readTime: '12 min read',
+        readTime: '14 min read',
       },
     ],
     rentRollTemplateGuide: {
@@ -244,19 +244,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Download our free, zero-signup CSV rent roll template and learn how underwriters spot month-to-month risk, concessions, loss-to-lease, and rollover cliffs.',
       sections: [
         {
-          title: 'Essential Columns in an Institutional Rent Roll',
+          title: '1. Essential Columns in an Institutional Commercial Rent Roll',
           content:
-            'A clean rent roll connects every physical unit or commercial suite to its legal cash flow. Consistent with supervisory commercial real estate underwriting in the [OCC Comptroller\'s Handbook: Commercial Real Estate Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), every schedule should capture:\n\n- **Unit / Suite & Floorplan / Sq Ft:** Ties physical inventory to rent per square foot or per unit.\n- **Occupancy Status:** Distinguishes occupied annual leases, month-to-month (MTM) holdovers, notice-to-vacate units, vacant-ready units, and down units needing CapEx.\n- **Lease Start & Expiration Dates:** Reveals seasonal leasing concentration and near-term rollover risk.\n- **Contract Rent vs. Market Rent & Concessions:** Measures true in-place collected rent separately from free-rent concessions and theoretical loss-to-lease.',
+            'A clean rent roll connects every physical unit or commercial suite to its legal cash-flow obligation. Consistent with supervisory commercial real estate underwriting in the [OCC Comptroller\'s Handbook: Commercial Real Estate Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), an audit-ready schedule should capture nine core fields without merging cells or hiding concessions inside notes:\n\n- **Unit / Suite ID & Floorplan / Square Footage:** Ties each physical unit or commercial suite to rent per square foot ($/SF) or rent per unit so you can benchmark comparable units accurately.\n- **Occupancy Status Code:** Separates occupied annual leases, month-to-month (MTM) holdovers, notice-to-vacate units, vacant rent-ready units, and offline down units requiring renovation CapEx.\n- **Lease Start, Move-In & Expiration Dates:** Surfaces seasonal leasing concentration, short-term renewals, and near-term quarterly rollover risk.\n- **Contract Base Rent vs. Market Rent:** Separates legally obligated in-place rent from broker-estimated market rent, quantifying true loss-to-lease upside.\n- **Recurring Concessions & Utility Reimbursements (RUBS):** Isolates free-rent discounts, move-in specials, pet fees, and parking or utility bill-backs from base rent.\n- **Security Deposit & Delinquency Balance:** Flags units with unpaid arrears or missing deposits that often precede silent skips or eviction costs.',
         },
         {
-          title: 'Hypothetical 12-Unit Rent Roll Example & Red-Flag Audit',
+          title: '2. Complete Hypothetical 12-Unit Rent Roll Example & Audit Table',
           content:
-            'Below is a hypothetical 12-unit multifamily rent roll excerpt matching our downloadable CSV template (all numbers are illustrative modeling examples):\n\n| Unit | Status | Lease End | Contract ($/mo) | Market ($/mo) | Red-Flag Check |\n|---|---|---|---|---|---|\n| 101 | Occupied | 2026-12-31 | $1,250 | $1,300 | Standard annual lease |\n| 103 | Occupied (MTM) | MTM | $1,150 | $1,300 | **Month-to-month:** higher move-out risk |\n| 104 | Vacant - Down | — | $0 | $1,300 | **Down unit:** budget turn CapEx before income |\n| 105 | Occupied | 2027-04-30 | $1,525 | $1,550 | **$100/mo concession:** effective rent is $1,425 |\n| 107–108 | Occupied | Jun 2027 | $1,545 avg | $1,550 | **Rollover concentration:** cluster expiring in Q2 |\n| 111 | Notice | 2026-11-30 | $1,675 | $1,725 | **Notice given:** treat as near-term vacancy |\n\n**Four Red Flags to Reconcile Against T-12 Collections:**\n1. **Month-to-Month Tenants:** High MTM share signals either under-management or tenants waiting to leave; do not assume 100% renewal.\n2. **Hidden Concessions:** One month free on a 12-month lease reduces effective monthly rent by 8.33% even if the face rent looks full.\n3. **Loss-to-Lease:** Contract rent below market rent shows potential upside only upon turnover—lenders size Day-1 loans on in-place contract rent, not market rent.\n4. **Rollover Concentration:** Multiple commercial or apartment leases expiring in the same quarter create simultaneous vacancy and turn-cost spikes.',
+            'Below is our complete hypothetical 12-unit multifamily rent roll matching the downloadable CSV template above (all figures are illustrative modeling assumptions for educational comparison):\n\n| Unit | Type | Status | Lease End | Contract ($/mo) | Concession ($/mo) | Net Effective ($/mo) | Market ($/mo) | Underwriter Flag |\n|---|---|---|---|---|---|---|---|---|\n| 101 | 1BR/1BA | Occupied | 2026-12-31 | $1,250 | $0 | $1,250 | $1,300 | Standard annual lease |\n| 102 | 1BR/1BA | Occupied | 2027-02-28 | $1,275 | $0 | $1,275 | $1,300 | Healthy renewal spread |\n| 103 | 1BR/1BA | Occupied (MTM) | MTM | $1,150 | $0 | $1,150 | $1,300 | **MTM holdover:** elevated turnover risk |\n| 104 | 1BR/1BA | Vacant - Down | — | $0 | $0 | $0 | $1,300 | **Down unit:** budget turn CapEx first |\n| 105 | 2BR/1BA | Occupied | 2027-04-30 | $1,525 | −$100 | $1,425 | $1,550 | **Recurring concession:** use $1,425 net |\n| 106 | 2BR/1BA | Occupied | 2027-05-31 | $1,550 | $0 | $1,550 | $1,550 | At market rent |\n| 107 | 2BR/1BA | Occupied | 2027-06-30 | $1,540 | $0 | $1,540 | $1,550 | **Q2 cluster:** expires alongside Unit 108 |\n| 108 | 2BR/1BA | Occupied | 2027-06-30 | $1,550 | $0 | $1,550 | $1,550 | **Q2 cluster:** rollover concentration |\n| 109 | 2BR/2BA | Vacant - Ready | — | $0 | $0 | $0 | $1,650 | Rent-ready vacancy |\n| 110 | 2BR/2BA | Occupied | 2027-08-31 | $1,650 | $0 | $1,650 | $1,650 | Standard annual lease |\n| 111 | 2BR/2BA | Notice | 2026-11-30 | $1,675 | $0 | $1,675 | $1,725 | **Notice given:** treat as near-term vacancy |\n| 112 | 2BR/2BA | Occupied | 2027-09-30 | $1,700 | $0 | $1,700 | $1,725 | Standard annual lease |\n| **Total** | **12 Units** | **10 Occ / 2 Vac** | — | **$14,865** | **−$100** | **$14,765** | **$17,850** | **83.3% physical occupancy** |\n\nWhen annualizing this schedule, notice the gap between **Market Gross Potential ($17,850/mo = $214,200/yr)** and **Net Effective In-Place Collections ($14,765/mo = $177,180/yr)**. An aggressive broker might market the property off $214,200 potential rent, whereas a disciplined lender sizes Day-1 debt off verified $177,180 in-place cash flow.',
         },
         {
-          title: 'Connecting the Rent Roll to Your NOI & Deal Analyzer',
+          title: '3. Physical Occupancy vs. Economic Occupancy Reconciliation',
           content:
-            'Sum actual in-place contract rents (net of recurring concessions) to establish Gross Potential Rent, then cross-check against trailing-12 (T-12) bank deposits in our NOI Calculator and [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/). Never copy face rents blindly without confirming collections.',
+            'Many first-time buyers confuse **physical occupancy** (occupied units divided by total units) with **economic occupancy** (actual net rent collected divided by Gross Potential Rent). In the 12-unit table above, 10 of 12 units are physically occupied (`83.3%` physical occupancy), yet economic collections equal `$14,765 ÷ $17,850 = 82.7%` because Unit 105 carries a `$100/mo` concession and Unit 103 sits `$150/mo` below market.\n\nIf Unit 111 (Notice) vacates at month-end before Unit 109 leases up, physical occupancy temporarily drops to `75.0%` while down Unit 104 waits on renovation. Always track four separate deductions between Gross Potential Rent and Effective Gross Income:\n\n1. **Loss-to-Lease:** Market Rent minus Contract Rent on occupied below-market units (e.g., `$150/mo` on Unit 103 + `$50/mo` on Unit 101).\n2. **Physical Vacancy:** Uncollected market rent on vacant ready and down units (`$2,950/mo` across Units 104 and 109).\n3. **Concessions:** Amortized free rent or recurring monthly discounts (`$100/mo` on Unit 105).\n4. **Bad Debt / Delinquency:** Billed rent that tenants fail to pay, verified against the aging delinquency report and trailing bank deposits.',
+        },
+        {
+          title: '4. Five Underwriting Red Flags & Lease-File Cross-Checks',
+          content:
+            'Before trusting any rent roll, cross-check at least five operational red flags against signed lease abstracts and the seller’s trailing-12 operating statement:\n\n1. **Hidden Upfront Concessions:** A "one month free on a 12-month lease" incentive lowers effective monthly rent by **8.33%** even if the face rent column shows full market rate. Amortize every upfront concession across the lease term.\n2. **Month-to-Month (MTM) Concentration:** A high share of MTM leases (above 15%–20% of units) often signals deferred rent increases or unaddressed maintenance complaints. Do not assume 100% of MTM tenants will sign higher renewal leases without turnover costs.\n3. **Quarterly Rollover Cliffs:** When 25%–40% of leases expire in the same quarter (or a single commercial tenant occupies 30%+ of rentable area), simultaneous move-outs can depress Debt Service Coverage Ratio (DSCR) below lender covenants.\n4. **Phantom "Non-Revenue" Units:** Confirm whether model units, leasing offices, or courtesy-officer apartments are included in Gross Potential Rent and offset cleanly in concessions or payroll.\n5. **Delinquency & Deposit Mismatches:** If the rent roll shows a tenant as "Occupied — Current" while the aging ledger shows 60+ days past due, reclassify that unit as economic vacancy until collections normalize.',
+        },
+        {
+          title: '5. Feeding Verified Rent Roll Outputs into NOI, DSCR & Deal Analyzer',
+          content:
+            'Once your rent roll is reconciled against trailing bank deposits, carry only **net effective in-place rent** (plus recurring, contractually documented parking or RUBS income) into your T-12 operating statement. Next, review our [T-12 Operating Statement & NOI Normalization Guide](https://crecalculators.com/en/guides/t12-operating-statement-noi-normalization/) to pair verified revenue with reassessed property taxes, insurance, and market management fees.\n\nFinally, test the resulting NOI inside our [NOI Calculator](https://crecalculators.com/en/calculators/noi/) and run full debt-sizing and stress tests in the [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/). Never copy face rents blindly into a lender model without confirming actual cash collections.',
         },
       ],
       faqTitle: 'Frequently Asked Questions',
@@ -302,14 +312,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Audit trailing-12 financials line by line, strip questionable seller add-backs, and build a transparent In-Place NOI to Stabilized NOI bridge.',
       sections: [
         {
-          title: 'How to Audit a Seller’s Trailing-12 (T-12) Statement',
+          title: '1. Why Raw Seller T-12 Statements Rarely Equal True Underwritten NOI',
           content:
-            'A seller’s T-12 shows 12 consecutive months of historical revenue and expenses—but raw T-12 numbers rarely equal true, sustainable NOI. Following supervisory underwriting standards in the [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), normalize four areas:\n\n- **Vacancy & Bad Debt:** Replace abnormally low 0%–2% trailing vacancy with normalized submarket vacancy (e.g., 5.0%).\n- **Self-Managed Properties:** Add a market management fee (typically 4%–8% of EGI) if the seller paid $0.\n- **Property Tax Reassessment:** Model post-sale county tax reassessment rather than the seller’s legacy tax bill.\n- **Add-Backs & Reserves:** Keep legitimate one-time legal settlements out of recurring OpEx, but reject recurring repairs disguised as one-time CapEx. Note that institutional lenders such as [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) also deduct replacement reserves below NOI when sizing debt.',
+            'A Trailing-12 (T-12) operating statement displays 12 consecutive months of actual cash receipts and disbursements—showing month-by-month seasonality that an Offering Memorandum (OM) summary hides. However, raw seller T-12 totals almost never represent sustainable post-closing Net Operating Income (NOI).\n\nSellers frequently self-manage properties without charging a management fee, carry legacy property tax assessments far below the buyer’s post-sale tax basis, defer routine repairs ahead of listing, or classify recurring unit-turn expenses as "one-time capital improvements." Consistent with supervisory standards in the [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), buyers and lenders rebuild the T-12 line by line into **Normalized In-Place NOI** before sizing an offer or mortgage.',
         },
         {
-          title: 'Hypothetical Bridge: Seller T-12 → In-Place NOI → Stabilized NOI',
+          title: '2. Line-by-Line Revenue Normalization & Vacancy Floors',
           content:
-            'The table below separates **Seller T-12 Actuals**, **Normalized In-Place NOI**, and a **Labeled Year-1 Stabilized Projection** for a hypothetical 24-unit multifamily property:\n\n| Line Item | Seller T-12 (Actual) | Normalized In-Place | Stabilized Year 1 (Projected) | Basis / Assumption |\n|---|---|---|---|---|\n| Gross Potential Rent | $336,000 | $336,000 | $346,080 | +3.0% labeled rent growth |\n| Vacancy & Credit Loss | −$6,720 (2.0%) | −$16,800 (5.0%) | −$17,304 (5.0%) | Normalized submarket vacancy |\n| **Effective Gross Income (EGI)** | **$329,280** | **$319,200** | **$328,776** | GPI minus vacancy |\n| Operating Expenses (incl. 5% Mgmt) | −$76,040 | −$92,000 | −$94,760 | Added $15,960 mgmt; +3.0% inflation |\n| **Net Operating Income (NOI)** | **$253,240** | **$227,200** | **$234,016** | Base offer sized on $227,200 |\n| Replacement Reserves ($250/unit) | $0 | −$6,000 | −$6,000 | Lender below-NOI reserve |\n\n**Key Rule:** Always size your purchase offer and Day-1 loan on **Normalized In-Place NOI ($227,200)**, keeping the Stabilized Year-1 projection ($234,016) clearly separated as labeled post-close execution upside. Pair this with our [How to Estimate NOI Guide](https://crecalculators.com/en/guides/how-to-estimate-noi/) when historical books are missing.',
+            'Start at the top of the T-12 and verify every revenue line against the current rent roll and 12 months of bank deposits:\n\n- **Gross Potential Rent (GPR) vs. Loss-to-Lease:** Anchor GPR to current signed leases, not aspirational broker pro-forma rents. Keep any theoretical market-rent upside strictly in a separate Year-1 Stabilized column.\n- **Normalized Vacancy & Credit Loss Floor:** Even if a seller reports `1%–2%` trailing physical vacancy during a tight leasing quarter, most institutional lenders enforce a minimum **5.0% economic vacancy and bad-debt floor** on stabilized multifamily assets.\n- **Concessions & Delinquency Write-Offs:** Verify whether the seller’s accounting software netted move-in specials directly out of Gross Rent or booked them as an expense; never double-count or omit them.\n- **Ancillary & RUBS Income:** Separate recurring utility reimbursements (water/trash RUBS), laundry, and reserved parking from non-recurring insurance payouts, forfeited security deposits, or lease-termination fees that will not repeat next year.',
+        },
+        {
+          title: '3. Rebuilding Operating Expenses: Non-Controllable vs. Controllable Lines',
+          content:
+            'Once Effective Gross Income (EGI) is established, audit operating expenses across non-controllable and controllable categories:\n\n- **Property Tax Reassessment (Critical):** In many U.S. jurisdictions, an arm’s-length sale triggers tax reassessment based on the purchase price. Calculate expected taxes using the county millage rate and statutory assessment ratio applied to your **$2,800,000 offer**, rather than copying the seller’s historical tax bill.\n- **Property & Liability Insurance:** Obtain an actual Day-1 insurance binder quote. Seller blanket policies or multi-property discounts rarely transfer to a single-asset buyer, especially in coastal or hail-exposed states.\n- **Imputed Property Management Fee:** If the seller self-managed and booked `$0` management expense, impute a market third-party fee (typically **4.0%–6.0% of EGI** for 20+ unit properties, or up to `8%` on smaller assets) so the asset can operate hands-free.\n- **Utilities, Payroll, R&M & Make-Ready:** Check trailing 3-month vs. 12-month spikes for water leaks, seasonal heating/cooling bills, and unit-turn painting or flooring. Benchmark total OpEx per unit and as an OpEx ratio (% of EGI).',
+        },
+        {
+          title: '4. Auditing Seller Add-Backs: Legitimate vs. Aggressive Adjustments',
+          content:
+            'Brokers routinely present an "Adjusted T-12" listing seller add-backs meant to boost NOI. Use the decision table below to separate valid one-time adjustments from recurring expenses disguised as CapEx:\n\n| Seller Proposed Add-Back | Accept or Reject? | Underwriting Rationale |\n|---|---|---|\n| **Seller entity legal / accounting fees** | **Accept (Remove from OpEx)** | Owner-entity overhead does not transfer to the property’s operating basis. |\n| **Full roof replacement or structural repiping** | **Accept (Reclassify as CapEx)** | Major capital replacements belong below NOI in capital budgets, not recurring R&M. |\n| **Unit turn paint, carpet & appliance swaps** | **Reject (Keep in OpEx)** | Ongoing tenant turnover is a normal recurring operating cost every year. |\n| **"Eliminating seller’s $18k maintenance role"** | **Reject (Keep Market Payroll/R&M)** | Someone must perform turns and work orders; vendor labor replaces in-house payroll. |\n| **One-time uninsured storm deductibles** | **Partial / Stress-Check** | Remove true catastrophic outliers, but verify higher renewal insurance premiums. |',
+        },
+        {
+          title: '5. Worked Bridge: Seller T-12 ($253,240) → Normalized In-Place ($227,200) → Stabilized Year 1',
+          content:
+            'The table below reconciles **Seller T-12 Actuals**, **Normalized In-Place NOI**, and a **Labeled Year-1 Stabilized Projection** on our hypothetical **24-unit multifamily baseline ($2,800,000 purchase price)**:\n\n| Line Item | Seller T-12 (Actual) | Underwriter Adjustment | Normalized In-Place | Year-1 Stabilized (Projected) | Basis / Labeled Assumption |\n|---|---|---|---|---|---|\n| **Gross Potential Rent** | $336,000 | $0 | $336,000 | $346,080 | +3.0% labeled renewal rent growth |\n| **Vacancy & Credit Loss** | −$6,720 (2.0%) | −$10,080 | −$16,800 (5.0%) | −$17,304 (5.0%) | Enforced 5.0% submarket vacancy floor |\n| **Effective Gross Income (EGI)** | **$329,280** | **−$10,080** | **$319,200** | **$328,776** | Verified collectible revenue |\n| Real Estate Taxes | −$32,000 | −$3,000 | −$35,000 | −$36,050 | Post-sale reassessment + 3.0% trend |\n| Property Insurance | −$14,500 | −$1,500 | −$16,000 | −$16,480 | Current Day-1 broker quote |\n| Repairs, Turns & Utilities | −$29,540 | +$4,500 (true roof CapEx) | −$25,040 | −$25,791 | Normalized R&M ($20k) + Utilities ($5,040) |\n| Property Management (5.0%) | $0 (Self-managed) | −$15,960 | −$15,960 | −$16,439 | Market 5.0% third-party management fee |\n| **Total Operating Expenses** | **−$76,040 (23.1%)** | **−$15,960** | **−$92,000 (28.8%)** | **−$94,760 (28.8%)** | Normalized OpEx = $3,833/unit |\n| **Net Operating Income (NOI)** | **$253,240** | **−$26,040** | **$227,200** | **$234,016** | **Size offer & Day-1 loan on $227,200** |\n| Replacement Reserves ($250/unit) | $0 | −$6,000 | −$6,000 | −$6,000 | Below-NOI lender reserve ([Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) |\n\n**Key Underwriting Rule:** Always size your purchase price and Day-1 senior loan on **Normalized In-Place NOI ($227,200)**—never on the unadjusted seller T-12 ($253,240) or Year-1 pro-forma ($234,016). Notice how institutional lenders such as [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) also deduct `$250–$350/unit` in replacement reserves below NOI (`$221,200` net cash flow after reserves) when testing DSCR. Cross-check missing historical books with our [How to Estimate NOI Guide](https://crecalculators.com/en/guides/how-to-estimate-noi/), test figures in the [NOI Calculator](https://crecalculators.com/en/calculators/noi/), and run full leverage checks in the [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/).',
         },
       ],
       faqTitle: 'Frequently Asked Questions',
@@ -355,19 +380,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'See exactly how leverage separates property-level yield (Cap Rate) from investor equity yield (Cash-on-Cash) on the exact same property.',
       sections: [
         {
-          title: 'Two Different Questions on the Same Property',
+          title: '1. Core Formulas & Denominator Differences: Asset Yield vs. Equity Yield',
           content:
-            '- **Cap Rate (`NOI ÷ Purchase Price`):** Measures the unleveraged yield of the **real estate itself**, ignoring debt, interest rates, and down payment size. Ideal for comparing asking prices across properties.\n- **Cash-on-Cash Return (`Pre-Tax Cash Flow ÷ Total Cash Invested`):** Measures the leveraged Year-1 cash yield on **your actual equity check** (down payment plus closing costs and reserves) after paying mortgage principal and interest.',
+            'Although investors often quote both percentages in the same breath, **Cap Rate** and **Cash-on-Cash Return** measure completely different slices of a commercial real estate investment:\n\n- **Capitalization Rate (`Cap Rate = Annual NOI ÷ Purchase Price`):** Measures the **unleveraged property-level yield** before mortgage debt, loan closing costs, and income taxes. Because it strips out financing structures, Cap Rate lets you compare asking prices apples-to-apples across competing properties in the same submarket.\n- **Cash-on-Cash Return (`CoC = Annual Before-Tax Cash Flow ÷ Total Cash Invested`):** Measures the **leveraged Year-1 cash yield on your actual equity check** (`Down Payment + Closing Costs + Initial Reserves`) after paying Annual Debt Service (`Principal + Interest`).\n\nTwo buyers purchasing the exact same building at the exact same `$2,800,000` price see an identical going-in Cap Rate, yet their Cash-on-Cash Returns can diverge by 400+ basis points depending on LTV, interest rate, interest-only periods, and amortization.',
         },
         {
-          title: 'One Hypothetical $2.8M Deal Under Three Financing Cases',
+          title: '2. One Hypothetical $2.8M Deal Under Four Financing Structures',
           content:
-            'Assume our hypothetical 24-unit apartment building priced at **$2,800,000** with verified **NOI of $227,200** (Going-In **Cap Rate = 8.11%**):\n\n| Scenario | Loan Terms | Annual Debt Service | Pre-Tax Cash Flow | Total Cash Invested | Cash-on-Cash Return |\n|---|---|---|---|---|---|\n| **1. All-Cash (0% LTV)** | No debt | $0 | $227,200 | $2,856,000 (incl. 2% closing) | **7.96%** (8.11% excl. closing) |\n| **2. Positive Leverage (75% LTV)** | $2.10M @ 6.50%, 25y amort | $170,152 | $57,048 | $756,000 ($700k + $56k) | **7.55%** (8.15% excl. closing) |\n| **3. Rate Shock / Tighter Terms** | $2.10M @ 8.50%, 25y amort | $202,917 | $24,283 | $756,000 | **3.21%** (Negative leverage) |\n\nNotice how the property’s **Cap Rate stays 8.11%** in every column, while **Cash-on-Cash swings from 7.55% down to 3.21%** purely from debt cost. When your debt constant (annual payment ÷ loan) exceeds the Cap Rate, leverage becomes **negative** and reduces your cash yield. For multi-year appreciation and sale proceeds, pair this with our [Cash-on-Cash vs. IRR Guide](https://crecalculators.com/en/guides/cash-on-cash-vs-irr/).',
+            'To isolate how debt transforms equity cash yield, apply four realistic financing structures to our hypothetical **24-unit multifamily baseline** (`$2,800,000` purchase price, `$227,200` normalized NOI, **Going-In Cap Rate = 8.11%**, `2.0%` closing costs & reserves = `$56,000`):\n\n| Financing Structure | Loan Amount & Terms | Annual Loan Constant | Annual Debt Service | Pre-Tax Cash Flow | Total Cash Invested | Going-In Cap Rate | Cash-on-Cash Return |\n|---|---|---|---|---|---|---|---|\n| **A. All-Cash (0% LTV)** | $0 debt | — | $0 | $227,200 | $2,856,000 ($2.80M + $56k) | **8.11%** | **7.96%** (8.11% excl. closing) |\n| **B. 75% LTV Interest-Only (IO)** | $2,100,000 @ 6.50% IO | 6.50% | $136,500 | $90,700 | $756,000 ($700k + $56k) | **8.11%** | **12.00%** (+389 bps positive spread) |\n| **C. 75% LTV Amortizing (25y)** | $2,100,000 @ 6.50% / 25y | 8.10% | $170,152 | $57,048 | $756,000 ($700k + $56k) | **8.11%** | **7.55%** (8.15% excl. closing) |\n| **D. 75% LTV Rate Shock (8.50%)** | $2,100,000 @ 8.50% / 25y | 9.66% | $202,917 | $24,283 | $756,000 ($700k + $56k) | **8.11%** | **3.21%** (Negative leverage) |\n\nLook closely at **Scenario B vs. Scenario C**: both loans carry the exact same `6.50%` interest rate and `$2,100,000` principal, yet IO delivers **12.00% CoC** while 25-year amortization yields **7.55% CoC** (`$33,652` of Year-1 principal paydown reduces spendable cash flow while building equity on the balance sheet). And in **Scenario D**, an `8.50%` rate crushes Cash-on-Cash down to **3.21%**—less than half the property’s unleveraged Cap Rate!',
         },
         {
-          title: 'When to Use Each Metric',
+          title: '3. The Annual Loan Constant Rule: When Leverage Helps vs. Hurts',
           content:
-            'Use **Cap Rate** first to screen asking prices and value properties against market comps. Use **Cash-on-Cash Return** once you have a realistic lender term sheet to confirm that debt service leaves enough Year-1 cash flow to meet your equity hurdle.',
+            'Many beginners compare a property’s **Cap Rate (`8.11%`)** directly against the **nominal mortgage interest rate (`6.50%`)** and assume leverage is automatically accretive to cash flow. In reality, Year-1 cash-flow leverage depends on the **Annual Loan Constant (`Annual Debt Service ÷ Loan Amount`)**, which includes both interest and scheduled principal amortization:\n\n- **Positive Cash-Flow Leverage:** Occurs when `Cap Rate > Annual Loan Constant` (for example, `8.11% Cap Rate > 6.50% IO Constant` in Scenario B, lifting CoC to `12.00%`).\n- **Neutral Cash-Flow Leverage:** Occurs when `Cap Rate ≈ Annual Loan Constant` (in Scenario C, `8.11% Cap Rate ≈ 8.10%` 25-year constant; adding `$56,000` of closing costs pulls CoC slightly below Cap Rate to `7.55%`, even though principal paydown still creates total-return accretion).\n- **Negative Cash-Flow Leverage:** Occurs when `Cap Rate < Annual Loan Constant` (in Scenario D, `8.11% < 9.66%`). Every dollar borrowed reduces Year-1 cash yield—a common hazard whenever [Federal Reserve H.15 Treasury yields](https://www.federalreserve.gov/releases/h15/) push commercial borrowing rates above going-in cap rates.',
+        },
+        {
+          title: '4. What Neither Cap Rate Nor Year-1 Cash-on-Cash Captures',
+          content:
+            'Both metrics share one structural limitation: they are **Year-1 snapshots**. Neither metric alone measures:\n\n1. **Below-the-Line Capital Expenditures:** Roof replacements, HVAC swaps, and tenant improvements (TI/LC) consume real cash even though accounting NOI excludes them.\n2. **Principal Amortization Equity Build:** In Scenario C above, `$33,652` of Year-1 debt service pays down loan principal (`4.45%` of your `$756,000` equity!), which Cash-on-Cash ignores.\n3. **Multi-Year Rent Growth & Exit Cap Rate Risk:** A value-add deal with a `5.50%` Year-1 Cap Rate and `4.00%` Year-1 CoC may still deliver a `15%+` total return if rents grow `20%` over 36 months without exit cap-rate expansion.\n\nTo evaluate multi-year appreciation, refinance proceeds, and exit timing, pair these Year-1 tools with our [Cash-on-Cash vs. IRR Guide](https://crecalculators.com/en/guides/cash-on-cash-vs-irr/).',
+        },
+        {
+          title: '5. Practical Screening Playbook: Which Metric Leads by Strategy?',
+          content:
+            'Use **Cap Rate** first during initial brokerage screening to check whether an asking price makes sense relative to comparable sales in our [Cap Rate Calculator](https://crecalculators.com/en/calculators/cap-rate/). For stabilized all-cash or triple-net (NNN) acquisitions, Cap Rate closely approximates unlevered cash yield.\n\nOnce a lender provides indicative spreads and amortization terms, switch to **Cash-on-Cash Return** in our [Cash-on-Cash Calculator](https://crecalculators.com/en/calculators/cash-on-cash/) and [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/) to verify that Year-1 distributable cash clears your equity hurdle—and remains positive under a `+100 bps` rate or vacancy stress test, per [OCC Commercial Real Estate Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) risk standards.',
         },
       ],
       faqTitle: 'Frequently Asked Questions',
@@ -413,24 +448,44 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'A flagship step-by-step underwriting walkthrough connecting every worksheet, ratio, and stress test on one complete 24-unit apartment acquisition.',
       sections: [
         {
-          title: 'Step 1: Audit the Rent Roll & T-12 to Establish True NOI',
+          title: 'Stage 1: Deal Intake, Submarket Screen & 24-Unit Baseline',
           content:
-            'Every reliable multifamily model starts by verifying revenue and expenses before touching a loan calculator. On our hypothetical **24-unit suburban apartment building** listed at **$2,800,000 ($116,667/unit)**:\n\n1. **Rent Roll Check:** 24 units × $1,166.67/month average contract rent = **$336,000 Gross Potential Rent**. Use our [Rent Roll Template Guide](https://crecalculators.com/en/guides/rent-roll-template/) to flag MTM leases, concessions, and down units.\n2. **T-12 Normalization:** Replace the seller’s 2% vacancy with a normalized **5.0% submarket vacancy (−$16,800)** to reach **$319,200 Effective Gross Income (EGI)**. Add a normalized 5% management fee ($15,960) alongside taxes ($35,000), insurance ($16,000), repairs ($20,000), and utilities ($5,040) for **$92,000 Operating Expenses** (28.8% OpEx ratio). See our [T-12 & NOI Normalization Guide](https://crecalculators.com/en/guides/t12-operating-statement-noi-normalization/).\n3. **Verified In-Place NOI:** `$319,200 − $92,000 = $227,200`.',
+            'Institutional multifamily underwriting follows a strict bottom-up sequence: verify physical leases and historical expenses first, establish an unlevered purchase price second, size senior debt across multiple lender guardrails third, and stress-test equity cash flow last. Jumping straight to a seller’s projected Year-3 return without auditing Day-1 cash flow is the fastest way to overpay.\n\nTo keep every formula concrete, this pillar guide walks through one hypothetical **24-unit Class B suburban garden apartment acquisition** (all numbers are illustrative modeling assumptions):\n\n- **Asking / Offer Price:** `$2,800,000` (`$116,667` per unit)\n- **Unit Mix & Average Contract Rent:** 24 units averaging `$1,166.67/month` (`$336,000` annual Gross Potential Income)\n- **Target Senior Debt:** `75.0%` LTV (`$2,100,000` loan) at `6.50%` fixed interest, `25-year` amortization\n- **Closing Costs & Initial Working Reserves:** `2.0%` of purchase price (`$56,000`), bringing Total Cash Invested to `$756,000`\n\nBefore building a spreadsheet, screen three deal-killer fundamentals: property vintage and roof/plumbing CapEx profile, whether tenants or the landlord pay water/electric utilities, and real rent comps within a 1–3 mile radius.',
         },
         {
-          title: 'Step 2: Price the Asset with Cap Rate & Sensitivity',
+          title: 'Stage 2: Auditing the Rent Roll & Economic Occupancy',
           content:
-            'Divide verified NOI by the asking price: `$227,200 ÷ $2,800,000 = 8.11%` going-in Cap Rate. Test how your offer price shifts if market cap rates expand by +25 to +75 bps using the sensitivity table inside our [Cap Rate Calculator](https://crecalculators.com/en/calculators/cap-rate/) and compare against our [Cap Rate Benchmarks Guide](https://crecalculators.com/en/guides/cap-rate-benchmarks-by-city/).',
+            'Every reliable model begins with unit-level lease verification rather than an Offering Memorandum summary. Follow our [Commercial Rent Roll Template & Audit Guide](https://crecalculators.com/en/guides/rent-roll-template/) to reconcile contract rents, lease expiration dates, concessions, and delinquency against trailing bank statements:\n\n1. **Verify Gross Potential Income (GPI):** Across 24 units averaging `$1,166.67/mo`, annual Gross Potential Rent equals **$336,000** (`24 × $1,166.67 × 12`). Strip out non-recurring application fees or one-time deposits.\n2. **Flag Lease-Roll & MTM Exposure:** Identify month-to-month (MTM) holdovers, notice-to-vacate units, and down units requiring turn CapEx before generating rent. Never underwrite down units as Day-1 cash flow.\n3. **Apply a Normalized Vacancy Floor:** Even if the seller’s trailing 90 days show `98%` occupancy, apply a conservative **5.0% submarket economic vacancy & credit loss (`−$16,800`)**, establishing **Effective Gross Income (EGI) = $319,200**.\n\nKeep any theoretical "loss-to-lease" market-rent upside strictly out of Day-1 EGI; lenders size closing proceeds on verified in-place collections.',
         },
         {
-          title: 'Step 3: Size Debt Across LTV, DSCR, and Debt Yield',
+          title: 'Stage 3: T-12 Normalization & Building the In-Place NOI Bridge',
           content:
-            'Consistent with institutional standards in the [Freddie Mac Optigo® Fixed-Rate Term Sheet](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) (1.25x minimum amortizing DCR, 75%–80% max LTV) and the [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), test all three lender constraints at **6.50% interest, 25-year amortization**:\n\n- **LTV Limit (75%):** `$2,800,000 × 75% = $2,100,000` loan (Monthly payment: `$14,179` / Annual Debt Service: `$170,152`).\n- **DSCR Check:** `$227,200 ÷ $170,152 = 1.34x` (passes 1.25x floor).\n- **Debt Yield Check:** `$227,200 ÷ $2,100,000 = 10.82%` (verify in our [Debt Yield Calculator](https://crecalculators.com/en/calculators/debt-yield/)).\n- **Break-Even Ratio:** `($92,000 + $170,152) ÷ $319,200 = 82.13%` (78.0% Break-Even Occupancy).',
+            'Next, audit the seller’s Trailing-12 (T-12) operating statement line by line using our [T-12 Operating Statement & NOI Normalization Guide](https://crecalculators.com/en/guides/t12-operating-statement-noi-normalization/) and [NOI Calculator](https://crecalculators.com/en/calculators/noi/). Sellers frequently omit management fees or show below-market property taxes that reset upon sale:\n\n| Underwriting Line Item | Seller Unadjusted T-12 | Underwriter Adjustment | Normalized In-Place Model | Per-Unit / % Basis |\n|---|---|---|---|---|\n| **Gross Potential Income (GPI)** | $336,000 | $0 | **$336,000** | $14,000/unit/yr |\n| **Vacancy & Bad Debt** | −$6,720 (2.0%) | −$10,080 | **−$16,800 (5.0%)** | Enforced 5.0% floor |\n| **Effective Gross Income (EGI)** | **$329,280** | **−$10,080** | **$319,200** | $13,300/unit/yr |\n| Reassessed Property Taxes | −$32,000 | −$3,000 | −$35,000 | Post-sale reassessment |\n| Property & Liability Insurance | −$14,500 | −$1,500 | −$16,000 | Day-1 binder quote |\n| Repairs, Turns & Utilities | −$29,540 | +$4,500 (true CapEx) | −$25,040 | $20k R&M + $5,040 utilities |\n| Third-Party Management (5.0%) | $0 (Self-managed) | −$15,960 | −$15,960 | 5.0% of $319,200 EGI |\n| **Total Operating Expenses** | **−$76,040** | **−$15,960** | **−$92,000** | **28.8% OpEx Ratio ($3,833/unit)** |\n| **Verified In-Place NOI** | **$253,240** | **−$26,040** | **$227,200** | **Base valuation & debt basis** |\n\nNotice how removing `$26,040` of artificial seller inflation prevents overpaying by more than `$320,000` at an 8% cap rate. Also remember that institutional lenders such as [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) deduct `$250–$350/unit` in replacement reserves (`$6,000/yr` at `$250/unit`) below NOI when calculating underwritten DSCR.',
         },
         {
-          title: 'Step 4: Measure Equity Cash Yield & Run Stress Tests',
+          title: 'Stage 4: Cap Rate Valuation & ±75 bps Exit/Entry Sensitivity',
           content:
-            'Total cash invested = `$700,000` (25% down) + `$56,000` (2.0% closing & reserves) = **$756,000**. Pre-tax cash flow = `$227,200 − $170,152 = $57,048` → **7.55% Cash-on-Cash Return** (see [Cap Rate vs. Cash-on-Cash Guide](https://crecalculators.com/en/guides/cap-rate-vs-cash-on-cash-return/)).\n\n**Combined Stress Test (+100 bps Rate to 7.50% & 10% Vacancy):** NOI drops to `$210,400`, annual debt service rises to `$186,226`, and DSCR compresses to **1.13x** (below a 1.25x lender floor). Run this complete chain live in our [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/).',
+            'With verified In-Place NOI fixed at **$227,200**, divide by the `$2,800,000` purchase price to establish your **Going-In Cap Rate = 8.11%** (`$227,200 ÷ $2,800,000`). Compare that unlevered yield against submarket comparables in our [Multifamily Cap Rate Calculator](https://crecalculators.com/en/calculators/multifamily-cap-rate/) and [Cap Rate Benchmarks by City Guide](https://crecalculators.com/en/guides/cap-rate-benchmarks-by-city/).\n\nBecause small cap-rate shifts move property values sharply, run an immediate ±75 bps sensitivity table in our [Cap Rate Calculator](https://crecalculators.com/en/calculators/cap-rate/):\n\n- **7.36% Cap Rate (−75 bps):** `$227,200 ÷ 0.0736 = $3,086,957` (`+$286,957` / `+10.2%`)\n- **8.11% Cap Rate (Applied Base):** `$227,200 ÷ 0.08114 = $2,800,000` (`$0`)\n- **8.86% Cap Rate (+75 bps):** `$227,200 ÷ 0.0886 = $2,564,334` (`−$235,666` / `−8.4%`)\n\nIf you plan a 5-year hold, underwrite your exit valuation at least **25–50 bps higher** than your entry cap rate so your thesis does not rely on cap-rate compression.',
+        },
+        {
+          title: 'Stage 5: Sizing Senior Debt Across LTV, DSCR & Debt Yield Simultaneously',
+          content:
+            'Consistent with institutional underwriting standards in the [Freddie Mac Optigo® Fixed-Rate Term Sheet](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) (`1.25x` minimum amortizing DCR, `75%–80%` max LTV) and the [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), commercial lenders size proceeds to the **lowest** of three simultaneous limits:\n\n1. **Maximum LTV (75.0%):** `$2,800,000 × 75% = $2,100,000` loan. At **6.50% interest / 25-year amortization**, monthly debt service is **$14,179** (`$170,152` Annual Debt Service, `8.10%` loan constant). Verify payment schedules in the [Apartment Building Mortgage Calculator](https://crecalculators.com/en/calculators/apartment-building-mortgage/).\n2. **Minimum DSCR (1.25x Floor):** `$227,200 ÷ $170,152 = 1.34x` in our [DSCR Calculator](https://crecalculators.com/en/calculators/dscr/). Because `1.34x > 1.25x`, DSCR passes at 75% LTV (max DSCR-constrained loan at `1.25x` would allow `$181,760` ADS ≈ `$2,243,300` loan).\n3. **Minimum Debt Yield (e.g., 10.00% CMBS Floor):** `$227,200 ÷ $2,100,000 = 10.82%` in our [Debt Yield Calculator](https://crecalculators.com/en/calculators/debt-yield/) (max Debt-Yield-constrained loan at `10.0%` = `$2,272,000`).\n\nIn this `8.11%` cap-rate example, **75% LTV ($2,100,000)** is the binding limit. Notice, however, that if mortgage rates jumped to `7.75%` (`8.94%` loan constant), a `1.25x` DSCR floor would restrict Annual Debt Service to `$181,760`, cutting maximum loan proceeds from `$2,100,000` down to **`$2,032,400` (`72.6%` LTV)**.',
+        },
+        {
+          title: 'Stage 6: Equity Cash-on-Cash, Break-Even Cushion & Dual-Shock Stress Test',
+          content:
+            'With the `$2,100,000` loan sized, verify equity returns and downside survivability before signing a purchase contract:\n\n- **Total Cash Invested:** `$700,000` (25% down payment) + `$56,000` (`2.0%` closing costs & working reserves) = **$756,000**.\n- **Before-Tax Cash Flow & Cash-on-Cash:** `$227,200 NOI − $170,152 ADS = $57,048` annual cash flow → **7.55% Cash-on-Cash Return** (`$57,048 ÷ $756,000`). Compare leverage sensitivity in our [Cap Rate vs. Cash-on-Cash Guide](https://crecalculators.com/en/guides/cap-rate-vs-cash-on-cash-return/) and [Cash-on-Cash Calculator](https://crecalculators.com/en/calculators/cash-on-cash/).\n- **Break-Even Ratio & Occupancy Cushion:** `($92,000 OpEx + $170,152 Debt Service) ÷ $319,200 EGI = 82.13%` Break-Even Ratio, or **78.0% Break-Even Occupancy** (`$262,152 ÷ $336,000` GPI) in our [Break-Even Ratio Calculator](https://crecalculators.com/en/calculators/break-even-ratio/). The property can absorb 22% total vacancy before cash flow turns negative.\n- **Combined Dual-Shock Stress Test (+100 bps Rate to 7.50% & 10% Vacancy):** If market vacancy doubles from 5% to 10%, EGI falls to `$302,400` and NOI drops to **$210,400**. Simultaneously, a `7.50%` refinancing or floating-rate shock lifts Annual Debt Service to **$186,226**, compressing DSCR to **1.13x** (below a `1.25x` lender covenant) while leaving `$24,174` (`3.20%` CoC) of thin cash cushion. Run this full stress model live in our [Deal Analyzer](https://crecalculators.com/en/tools/deal-analyzer/).',
+        },
+        {
+          title: 'Stage 7: Physical Due Diligence & Price Retrade Decision Rules',
+          content:
+            'Once under contract, translate every inspection finding into quantitative underwriting adjustments using our [Commercial Real Estate Underwriting Checklist](https://crecalculators.com/en/guides/commercial-real-estate-underwriting-checklist/). Verify 100% of lease files, run sewer-scope and roof inspections, confirm municipal zoning compliance, and lock in third-party property insurance quotes before your financing or inspection contingency expires.\n\nIf physical due diligence uncovers `$85,000` in deferred roof or boiler replacements—or if county tax records confirm taxes will reassess `$6,000/yr` higher than modeled (`$74,000` value impact at an `8.11%` cap rate)—apply a disciplined **dollar-for-dollar price retrade or closing credit** rather than stretching equity assumptions to make the deal fit.',
+        },
+        {
+          title: 'Stage 8: Final 24-Unit Go / No-Go Underwriting Scorecard',
+          content:
+            'Before presenting any acquisition to partners or a lender, summarize every verified metric side by side against your investment committee thresholds:\n\n| Metric | Verified 24-Unit Result | Illustrative Screening Threshold | Pass / Watch Status |\n|---|---|---|---|\n| **Normalized In-Place NOI** | $227,200 ($9,467/unit) | Verified against T-12 + bank deposits | **Pass** (stripped $26,040 inflation) |\n| **Going-In Cap Rate** | 8.11% ($2,800,000 price) | Positive spread over 6.50% debt rate | **Pass** (+161 bps rate spread) |\n| **Loan-to-Value (LTV)** | 75.0% ($2,100,000 loan) | ≤ 75%–80% senior limit | **Pass** (binding constraint) |\n| **Amortizing DSCR (25y)** | 1.34x ($170,152 ADS) | ≥ 1.25x lender floor | **Pass** (+0.09x base cushion) |\n| **Debt Yield** | 10.82% | ≥ 9.5%–10.0% typical floor | **Pass** (+82 bps above 10%) |\n| **Year-1 Cash-on-Cash** | 7.55% ($57,048 BTCF) | Positive levered cash yield | **Pass** (includes $56k closing) |\n| **Break-Even Ratio (BER)** | 82.13% (78.0% occ.) | ≤ 85.0% conservative screen | **Pass** (22% vacancy buffer) |\n| **Dual-Shock Stress DSCR** | 1.13x (+100 bps, 10% vac.) | ≥ 1.00x survival floor | **Watch** (requires interest/reserve discipline) |\n\nBecause the base deal passes every Day-1 credit test yet compresses to **1.13x DSCR** under a simultaneous rate and vacancy shock, a disciplined buyer either locks fixed-rate agency or bank debt with adequate cash reserves—or trims the offer price slightly to widen the debt-service buffer.',
         },
       ],
       faqTitle: 'Frequently Asked Questions',
@@ -477,28 +532,28 @@ export const enrichmentGuidesByLocale: Record<
         title: '商业地产 Rent Roll 租约明细模板与核查指南',
         description: '免费下载 CSV 租约明细模板，含 12 单元示例、字段定义与 4 大红旗核查项。',
         badge: '免费模板',
-        readTime: '7 分钟阅读',
+        readTime: '9 分钟阅读',
       },
       {
         slug: 't12-operating-statement-noi-normalization',
         title: 'T-12 经营报表模板与 NOI 正常化（含稳定 NOI 桥接）',
         description: '免费下载 T-12 CSV 模板，剔除卖方加回项并构建当前 NOI 至稳定 NOI 的透明桥接。',
         badge: '免费模板',
-        readTime: '8 分钟阅读',
+        readTime: '10 分钟阅读',
       },
       {
         slug: 'cap-rate-vs-cash-on-cash-return',
         title: 'Cap Rate 与 Cash-on-Cash Return 对比：各自适用场景',
         description: '用同一套 280 万美元交易对比全款、正杠杆与高利率负杠杆下的两种收益率差异。',
         badge: '收益指标',
-        readTime: '6 分钟阅读',
+        readTime: '9 分钟阅读',
       },
       {
         slug: 'how-to-underwrite-a-multifamily-deal',
         title: '多户住宅（Multifamily）承销全流程实战指南',
         description: '24 单元公寓端到端承销：Rent Roll → T-12 → 稳定 NOI → Cap Rate → DSCR + Debt Yield。',
         badge: '旗舰指南',
-        readTime: '12 分钟阅读',
+        readTime: '14 分钟阅读',
       },
     ],
     rentRollTemplateGuide: {
@@ -508,19 +563,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: '免费下载免注册 CSV 租约明细模板，掌握如何识别按月续租（MTM）、租金优惠、Loss-to-Lease 与租约集中到期风险。',
       sections: [
         {
-          title: '机构级 Rent Roll 必备核心字段',
+          title: '1. 机构级商业地产 Rent Roll 必备核心字段',
           content:
-            '规范的 Rent Roll 将每一套公寓或商业单元与真实法律现金流逐一绑定。参照 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) 的审贷要求，明细表应包含：\n\n- **单元号 / 户型 / 面积：** 核对单套租金与每平方英尺租金水平。\n- **出租状态：** 区分年度长租、按月续租（MTM）、已发退租通知、空置待租与需翻新停租单元。\n- **起租日与到期日：** 暴露特定季度的租约集中到期悬崖。\n- **合同租金、市场租金与租金优惠：** 将账面合同租金与免租优惠、Loss-to-Lease 潜在涨租空间分开列示。',
+            '规范的 Rent Roll（租约明细表）将每一套公寓或商业单元与其背后的法律现金流逐一绑定。参照 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) 的审贷标准，一份可直接用于银行尽调的 Rent Roll 应包含九大核心字段，且不得将免租优惠藏在备注栏里：\n\n- **单元号、户型与面积（Sq Ft）：** 将物理库存与单套租金、每平方英尺租金（$/SF）绑定，便于同户型横向对比。\n- **出租状态编码：** 严格区分年度长租（Occupied）、按月续租（MTM）、已发退租通知（Notice）、空置待租（Vacant-Ready）与需翻新停租（Down）单元。\n- **起租日、入住日与到期日：** 用于识别季节性招租集中度与未来几个季度的集中退租悬崖。\n- **合同租金与市场租金：** 将已签约的法律实收租金与经纪人估算的市场租金分开列示，量化真实的 Loss-to-Lease 涨租空间。\n- **常规优惠（Concessions）与公用事业分摊（RUBS）：** 单独剥离首月免租、车位费、宠物费及水电垃圾分摊收入。\n- **押金余额与欠租账龄：** 提前暴露长期拖欠租金或押金缺失的隐患单元。',
         },
         {
-          title: '12 单元多户住宅假设示例与四大红旗核查',
+          title: '2. 完整 12 单元多户住宅假设示例与逐户核查表',
           content:
-            '以下为与可下载 CSV 模板一致的 12 单元多户住宅假设示例（非真实挂牌数据）：\n\n| 单元 | 状态 | 到期日 | 合同月租 | 市场月租 | 红旗核查项 |\n|---|---|---|---|---|---|\n| 101 | 已租 | 2026-12-31 | $1,250 | $1,300 | 标准年度租约 |\n| 103 | 按月续租 (MTM) | MTM | $1,150 | $1,300 | **MTM：** 随时可能搬离 |\n| 104 | 空置待修 | — | $0 | $1,300 | **停租单元：** 需先计入翻新资本支出 |\n| 105 | 已租 | 2027-04-30 | $1,525 | $1,550 | **优惠 $100/月：** 实际净收 $1,425 |\n| 107–108 | 已租 | 2027-06 | 均 $1,545 | $1,550 | **到期集中：** 同一季度集中到期 |\n| 111 | 已通知退租 | 2026-11-30 | $1,675 | $1,725 | **即将空置：** 按近期空置准备 |\n\n**四大核查要点：** 1) 按月续租比例过高；2) 隐性免租优惠稀释实际租金；3) Loss-to-Lease 仅在换手后兑现，银行首日放款只看合同实收；4) 租约集中在同一季度到期会放大现金流波动。',
+            '下表与上方免费下载的 CSV 模板一一对应，展示一栋假设 12 单元多户住宅的完整 Rent Roll 结构（所有数字均为教学演算假设）：\n\n| 单元 | 户型 | 出租状态 | 到期日 | 合同月租 | 月度优惠 | 净实收月租 | 市场月租 | 承销核查批注 |\n|---|---|---|---|---|---|---|---|---|\n| 101 | 1室1卫 | 已租 | 2026-12-31 | $1,250 | $0 | $1,250 | $1,300 | 标准年度租约 |\n| 102 | 1室1卫 | 已租 | 2027-02-28 | $1,275 | $0 | $1,275 | $1,300 | 续租价差稳健 |\n| 103 | 1室1卫 | 按月续租 (MTM) | MTM | $1,150 | $0 | $1,150 | $1,300 | **MTM：** 随时可能搬离 |\n| 104 | 1室1卫 | 空置待修 (Down) | — | $0 | $0 | $0 | $1,300 | **停租单元：** 需先计入翻新资本支出 |\n| 105 | 2室1卫 | 已租 | 2027-04-30 | $1,525 | −$100 | $1,425 | $1,550 | **持续优惠：** 净实收按 $1,425 计 |\n| 106 | 2室1卫 | 已租 | 2027-05-31 | $1,550 | $0 | $1,550 | $1,550 | 已达市场租金水平 |\n| 107 | 2室1卫 | 已租 | 2027-06-30 | $1,540 | $0 | $1,540 | $1,550 | **Q2 集中到期：** 与 108 同月到期 |\n| 108 | 2室1卫 | 已租 | 2027-06-30 | $1,550 | $0 | $1,550 | $1,550 | **Q2 集中到期：** 放大换手风险 |\n| 109 | 2室2卫 | 空置待租 (Ready) | — | $0 | $0 | $0 | $1,650 | 可随时招租的空置单元 |\n| 110 | 2室2卫 | 已租 | 2027-08-31 | $1,650 | $0 | $1,650 | $1,650 | 标准年度租约 |\n| 111 | 2室2卫 | 已发退租通知 | 2026-11-30 | $1,675 | $0 | $1,675 | $1,725 | **即将空置：** 按近期退租预算处理 |\n| 112 | 2室2卫 | 已租 | 2027-09-30 | $1,700 | $0 | $1,700 | $1,725 | 标准年度租约 |\n| **合计** | **12 单元** | **10 已租 / 2 空置** | — | **$14,865** | **−$100** | **$14,765** | **$17,850** | **物理出租率 83.3%** |\n\n将上述月度数据年化时，务必注意**市场潜在总租金（$17,850/月 = $214,200/年）**与**当前净实收租金（$14,765/月 = $177,180/年）**之间的巨大落差。卖方宣传册常按 $214,200 估算价值，而严谨的贷款机构只会以可核实的 $177,180 实收现金流为首日贷款基准。',
         },
         {
-          title: '将 Rent Roll 接入 NOI 与 Deal Analyzer',
+          title: '3. 物理出租率与经济出租率（Economic Occupancy）对账',
           content:
-            '将有效合同实收汇总为潜在总租金，并在 NOI 计算器与 [Deal Analyzer](https://crecalculators.com/zh/tools/deal-analyzer/) 中与过去 12 个月（T-12）银行入账流水交叉核对。',
+            '新手买家常把**物理出租率（已租套数 ÷ 总套数）**混同于**经济出租率（实际净收租金 ÷ 市场潜在总租金）**。在上表 12 单元示例中，10 套有租客居住，物理出租率为 `83.3%`；但扣除 105 单元每月 $100 优惠与 103 单元低于市场价的折让后，经济实收比例仅为 `$14,765 ÷ $17,850 = 82.7%`。\n\n如果 111 单元（已通知退租）在月底搬离而 109 单元尚未签出，物理出租率将短期跌至 `75.0%`。承销建模时，应从市场潜在总租金中分项扣除：1）Loss-to-Lease 租差折让；2）空置与停租损失；3）免租优惠摊销；4）坏账与欠租核销。',
+        },
+        {
+          title: '4. 租约核查的五大红旗与租约原件交叉验证',
+          content:
+            '在信任任何一份 Rent Roll 之前，至少对照已签租约摘要与过去 12 个月银行流水核对五项红旗：\n\n1. **隐性前期免租优惠：** 12 个月租期赠送 1 个月免租，相当于将表面月租打折 **8.33%**。务必把所有一次性免租摊销进净有效租金。\n2. **按月续租（MTM）占比过高：** 若 MTM 单元超过总户数的 15%–20%，通常意味着卖方长期未调租或物业维护积压，切勿假设所有 MTM 租客都会无条件接受大幅涨租。\n3. **季度集中到期悬崖：** 若 25%–40% 的租约集中在同一季度到期，集中退租叠加翻新成本会瞬间拉低 DSCR。\n4. **虚假“非创收单元”：** 核实样板间、租赁办公室或管理员免费住房是否被错误计入潜在总租金。\n5. **欠租账龄与状态矛盾：** 若 Rent Roll 显示“正常在租”，但欠租明细表显示拖欠超过 60 天，应直接按经济空置处理。',
+        },
+        {
+          title: '5. 将核实后的 Rent Roll 数据接入 NOI 与 Deal Analyzer',
+          content:
+            '将 Rent Roll 与银行存款流水核对无误后，仅把**净有效合同实收租金**（外加有合同依据的常规车位与水电分摊收入）带入 T-12 经营报表。随后建议阅读《[T-12 经营报表模板与 NOI 正常化指南](https://crecalculators.com/zh/guides/t12-operating-statement-noi-normalization/)》，补齐过户后房产税重估、保险报价与市场化物业管理费。\n\n最后将结果输入 [NOI 净营业收入计算器](https://crecalculators.com/zh/calculators/noi/) 与 [Deal Analyzer 综合尽调工具](https://crecalculators.com/zh/tools/deal-analyzer/) 完成偿债覆盖率与压力测试。切忌未经流水核对就照搬卖方表观租金。',
         },
       ],
       faqTitle: '常见问题',
@@ -566,14 +631,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: '逐项审计过去 12 个月（T-12）收支，剔除不合理加回项，清晰区分“当前实测 NOI”与“稳定期预测 NOI”。',
       sections: [
         {
-          title: '如何审计卖方的 T-12 经营报表',
+          title: '1. 为什么未经调整的卖方 T-12 几乎不等于真实承销 NOI？',
           content:
-            'T-12 记录了过去 12 个月账面收支，但未经调整的 T-12 往往高估真实盈利能力。参照 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html)，重点调整四项：\n\n- **空置与坏账：** 将卖方偏低的 0%–2% 空置率恢复至区域正常水平（如 5.0%）。\n- **自管物业管理费：** 若卖方自管未计提费用，须补回 4%–8% 的市场化物业管理费。\n- **过户后房产税重估：** 按交易对价与当地税率重新估算，不能照抄卖方历史税单。\n- **加回项与重置储备金：** 剔除一次性维修伪装，同时留意如 [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) 等机构会在 NOI 之下再扣减每单元重置储备金用于审贷。',
+            'T-12（Trailing 12 Months）经营报表逐月记录过去 12 个月的实际现金收支，能揭示单张年度摘要表所掩盖的季节性波动。然而，卖方提供的原始 T-12 几乎从不等于过户后可持续的真实净营业收入（NOI）。\n\n常见失真来源包括：卖方自己兼任物业管理而未计提管理费、沿用十年前的低基数房产税、挂牌前刻意推迟日常维修，或把高频出现的退租刷漆、换地毯费用包装成“一次性资本性支出”。参照 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) 的审慎准则，买方与贷款机构必须在出价前将 T-12 逐行重塑为**当前正常化 NOI**。',
         },
         {
-          title: '假设桥接表：卖方 T-12 → 当前正常化 NOI → 稳定 NOI',
+          title: '2. 收入端逐行正常化：租金、空置下限与杂项收入',
           content:
-            '下表以假设 24 单元公寓为例，严格区分**历史实测**与**带假设标签的预测**：\n\n| 科目 | 卖方 T-12 账面 | 当前正常化 NOI | 稳定期第一年（预测） | 调整依据与假设 |\n|---|---|---|---|---|\n| 潜在总租金 (GPI) | $336,000 | $336,000 | $346,080 | 预测含 +3.0% 租金增长（已标注） |\n| 空置与坏账 | −$6,720 (2.0%) | −$16,800 (5.0%) | −$17,304 (5.0%) | 调整至 5.0% 市场正常空置 |\n| **有效毛收入 (EGI)** | **$329,280** | **$319,200** | **$328,776** | GPI 扣除空置损失 |\n| 运营开支（含 5% 管理费） | −$76,040 | −$92,000 | −$94,760 | 补入 $15,960 管理费；预测 +3.0% 通胀 |\n| **净营业收入 (NOI)** | **$253,240** | **$227,200** | **$234,016** | 报价与首日贷款基于 $227,200 |\n| 重置储备金 ($250/单元) | $0 | −$6,000 | −$6,000 | 贷方在 NOI 之下扣减项 |\n\n**核心原则：** 买方报价与首日贷款必须锚定 **$227,200 当前正常化 NOI**；若缺乏历史账目，可配合《[如何估算 NOI 指南](https://crecalculators.com/zh/guides/how-to-estimate-noi/)》从市场租金反推。',
+            '自上而下审计 T-12 收入项时，应将其与最新 Rent Roll 及 12 个月银行对账单逐一对应：\n\n- **潜在总租金（GPR）与租差（Loss-to-Lease）：** 首日承销须锚定当前已签约合同租金，而非卖方憧憬的“市场可达租金”，将涨租空间严格留待稳定期预测栏。\n- **强制空置与坏账下限：** 即使卖方在过去 3 个月恰好保持 `1%–2%` 的极低空置率，大多数机构贷方仍会对稳定期多户住宅强制执行至少 **5.0% 的经济空置与坏账下限**。\n- **优惠与欠租口径：** 确认物业软件是直接从总租金中扣减免租优惠，还是将其列在费用端，防止漏扣或重复计算。\n- **杂项与水电分摊（RUBS）：** 仅保留可持续的洗衣房、车位与水电分摊收入，剔除一次性保险赔款、没收押金或退租违约金。',
+        },
+        {
+          title: '3. 支出端重构：不可控刚性费用与可控运营开支',
+          content:
+            '核实有效毛收入（EGI）后，按刚性与可控两类重构运营开支：\n\n- **过户后房产税重估（最关键）：** 美国多数县市会在产权交易后按新成交价重估税基。请按您的 **$2,800,000 报价** 与当地税率重新核算预估税单，切勿照搬卖方历史税额。\n- **财产与责任保险：** 向当地保险经纪获取基于买方持有主体和当前重建成本的真实首日保单报价，卖方多物业打包折扣通常无法过户。\n- **补提第三方物业管理费：** 若卖方自管并将管理费记为 `$0`，承销时须按 **EGI 的 4.0%–6.0%**（20 单元以上常见区间，更小物业可达 `8%`）补提市场化管理费。\n- **水电、维修与退租翻新（R&M / Make-Ready）：** 核查过去 12 个月水费异常峰值与年度换手成本，并用每单元开支与 OpEx 占比（% of EGI）做合理性交叉验证。',
+        },
+        {
+          title: '4. 卖方加回项（Add-Backs）真伪辨析表',
+          content:
+            '卖方经纪常附带一份“调整后 T-12”列出各类加回项以抬高 NOI。买方可使用下表迅速区分合理的一次性剥离与伪装成 CapEx 的日常运营支出：\n\n| 卖方主张的加回项 | 接受还是拒绝？ | 承销判断依据 |\n|---|---|---|\n| **卖方持股实体的法务或审计费** | **接受（可从 OpEx 剔除）** | 属于卖方上层持股公司开销，不会随物业转移给买方。 |\n| **整栋屋顶更换或全楼主管道重排** | **接受（重分类至 CapEx）** | 属于大额资本性重置工程，不计入日常运营维修。 |\n| **退租单元刷漆、换地毯与家电更新** | **拒绝（保留在 OpEx 内）** | 租客换手每年都会发生，属于持续性的刚性运营成本。 |\n| **“砍掉卖方 $18,000 驻场维修工薪资”** | **拒绝（保留市场人工/维修）** | 日常报修与翻新仍需外部承包商完成，外包费用会替代人工。 |\n| **一次性极端天气保险免赔额支出** | **部分剔除并做压力测试** | 可剔除罕见灾损，但必须按续保后更高的保费重新测算。 |',
+        },
+        {
+          title: '5. 完整桥接实战：卖方 T-12 ($253,240) → 当前正常化 ($227,200) → 稳定期第一年',
+          content:
+            '下表以假设 **24 单元多户住宅（买价 $2,800,000）** 为例，逐行展示**卖方 T-12 实绩**、**承销调整项**、**当前正常化 NOI** 与**带假设标签的第一年稳定预测**：\n\n| 财务科目 | 卖方 T-12 账面 | 承销调整项 | 当前正常化 NOI | 第一年稳定预测 | 依据与显式假设标签 |\n|---|---|---|---|---|---|\n| **潜在总租金 (GPI)** | $336,000 | $0 | $336,000 | $346,080 | 预测含 +3.0% 续租涨幅（已标注） |\n| **空置与坏账损失** | −$6,720 (2.0%) | −$10,080 | −$16,800 (5.0%) | −$17,304 (5.0%) | 执行 5.0% 区域正常空置下限 |\n| **有效毛收入 (EGI)** | **$329,280** | **−$10,080** | **$319,200** | **$328,776** | 核实后的可收现金收入 |\n| 房产税（重估口径） | −$32,000 | −$3,000 | −$35,000 | −$36,050 | 按过户重估价 + 3.0% 年度涨幅 |\n| 物业财产与责任保险 | −$14,500 | −$1,500 | −$16,000 | −$16,480 | 首日独立保单报价 |\n| 维修、退租翻新与水电 | −$29,540 | +$4,500（屋顶大修） | −$25,040 | −$25,791 | 正常化维修 $20k + 水电 $5,040 |\n| 第三方物业管理费 (5.0%) | $0（卖方自管） | −$15,960 | −$15,960 | −$16,439 | 按 EGI 的 5.0% 补提市场管理费 |\n| **运营开支合计 (OpEx)** | **−$76,040 (23.1%)** | **−$15,960** | **−$92,000 (28.8%)** | **−$94,760 (28.8%)** | 正常化开支 = $3,833/单元 |\n| **净营业收入 (NOI)** | **$253,240** | **−$26,040** | **$227,200** | **$234,016** | **报价与首日贷款锚定 $227,200** |\n| 重置储备金 ($250/单元) | $0 | −$6,000 | −$6,000 | −$6,000 | NOI 之下扣减项（[Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)） |\n\n**核心风控纪律：** 买方报价与首日贷款额度必须锚定 **$227,200 当前正常化 NOI**，切忌为卖方未调整的 $253,240 账面数字买单。同时注意如 [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) 等机构会在 NOI 下方再扣减 `$250–$350/单元` 重置储备金（即按 `$221,200` 净现金流核算 DSCR）。若卖方缺乏历史账目，请配合《[如何估算 NOI 指南](https://crecalculators.com/zh/guides/how-to-estimate-noi/)》，并在 [NOI 计算器](https://crecalculators.com/zh/calculators/noi/) 与 [Deal Analyzer](https://crecalculators.com/zh/tools/deal-analyzer/) 中验证最终收益。',
         },
       ],
       faqTitle: '常见问题',
@@ -619,14 +699,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: '用同一栋假设 24 单元公寓，看清贷款利率与融资结构如何让两个核心指标走向不同方向。',
       sections: [
         {
-          title: '回答两个完全不同的投资问题',
+          title: '1. 核心公式与分母差异：物业无杠杆收益率 vs. 股权现金回报率',
           content:
-            '- **Cap Rate（`NOI ÷ 购买价`）：** 衡量**物业资产本身**的无杠杆收益率，完全忽略贷款成数、利率和摊销期，适合横向比较不同物业的挂牌价格。\n- **Cash-on-Cash Return（`税前净现金流 ÷ 实际投入现金`）：** 衡量扣除还本付息后，**你自己掏出的首付+过户费**在第一年赚到的现金回报率。',
+            '投资者在看盘时常把 **Cap Rate（资本化率）** 与 **Cash-on-Cash Return（现金回报率）** 放在一起比较，但两者衡量的对象完全不同：\n\n- **Cap Rate（`年 NOI ÷ 购买价格`）：** 衡量**物业资产本身**的无杠杆收益率，完全剥离贷款成数、利率、摊销年限与过户费用，最适合横向对比同一片区不同挂牌物业的估值高低。\n- **Cash-on-Cash Return（`税前净现金流 ÷ 实际投入现金总额`）：** 衡量扣除年度还本付息（ADS）后，**投资者自己掏出的首付、过户费与初期准备金**在第一年赚到的现金收益率。\n\n哪怕两位买家以完全相同的 `$2,800,000` 买下同一栋楼（进场 Cap Rate 完全相同），只要贷款成数、只还息期（IO）或利率不同，两人的 Cash-on-Cash Return 就可能相差 400 个基点以上。',
         },
         {
-          title: '同一套 280 万美元交易在三种融资情景下的对照',
+          title: '2. 同一套 280 万美元交易在四种融资方案下的完整对照',
           content:
-            '假设 24 单元公寓总价 **$2,800,000**，核实 **NOI 为 $227,200**（进场 **Cap Rate 恒为 8.11%**）：\n\n| 融资情景 | 贷款条件 | 年还本付息 | 税前净现金流 | 总投入现金 | Cash-on-Cash Return |\n|---|---|---|---|---|---|\n| **1. 全现金 (0% LTV)** | 无贷款 | $0 | $227,200 | $2,856,000（含 2% 过户费） | **7.96%** |\n| **2. 正杠杆 (75% LTV)** | $210 万 @ 6.50%, 25年摊销 | $170,152 | $57,048 | $756,000（首付70万+5.6万） | **7.55%** |\n| **3. 高利率压力 (75% LTV)** | $210 万 @ 8.50%, 25年摊销 | $202,917 | $24,283 | $756,000 | **3.21%**（负杠杆） |\n\n可见物业本身的 **Cap Rate 始终是 8.11%**，而 **Cash-on-Cash Return** 随着融资成本上升从 7.55% 跌至 3.21%。若想进一步看多年持有期与退出收益，可结合《[Cash-on-Cash 与 IRR 对比指南](https://crecalculators.com/zh/guides/cash-on-cash-vs-irr/)》。',
+            '以全站统一的假设 **24 单元多户住宅**（总价 `$2,800,000`，核实 NOI `$227,200`，**进场 Cap Rate 恒为 8.11%**，过户费与准备金按 `2.0% = $56,000` 计）为例，对比四种融资结构：\n\n| 融资方案 | 贷款本金与条件 | 年度还款常数 | 年还本付息 (ADS) | 税前净现金流 | 总投入现金 | 进场 Cap Rate | Cash-on-Cash Return |\n|---|---|---|---|---|---|---|---|\n| **A. 全现金 (0% LTV)** | 无贷款 | — | $0 | $227,200 | $2,856,000（$280万+$5.6万） | **8.11%** | **7.96%**（不含过户费为 8.11%） |\n| **B. 75% LTV 只还息 (IO)** | $2,100,000 @ 6.50% IO | 6.50% | $136,500 | $90,700 | $756,000（$70万+$5.6万） | **8.11%** | **12.00%**（+389 bps 正利差） |\n| **C. 75% LTV 25年摊销** | $2,100,000 @ 6.50% / 25年 | 8.10% | $170,152 | $57,048 | $756,000（$70万+$5.6万） | **8.11%** | **7.55%**（不含过户费为 8.15%） |\n| **D. 75% LTV 高利率压力** | $2,100,000 @ 8.50% / 25年 | 9.66% | $202,917 | $24,283 | $756,000 | **8.11%** | **3.21%**（明显负杠杆） |\n\n对比 **方案 B 与方案 C**：两者利率同为 `6.50%`、贷款额同为 `$2,100,000`，但只还息期（IO）带来 **12.00% CoC**，而 25 年本息摊销降至 **7.55% CoC**——因为首年有 `$33,652` 现金流用于偿还本金（增加了资产净值，但减少了当期可分红现金）。而在 **方案 D** 中，`8.50%` 的高利率把现金回报压低到 **3.21%**，不到物业自身 Cap Rate 的一半！',
+        },
+        {
+          title: '3. 年度还款常数（Loan Constant）定律：杠杆究竟放大还是吞噬收益？',
+          content:
+            '很多新手直接拿 **Cap Rate（8.11%）** 去对比 **名义贷款利率（6.50%）**，从而误以为只要利率低于 Cap Rate 就一定有正现金流杠杆。实际上，决定首年现金流杠杆方向的是包含本金摊销在内的 **年度还款常数（`年还本付息 ÷ 贷款本金`）**：\n\n- **正现金流杠杆：** 当 `Cap Rate > 年度还款常数` 时出现（例如方案 B 中 `8.11% > 6.50%`，将 CoC 推高至 `12.00%`）。\n- **中性现金流杠杆：** 当 `Cap Rate ≈ 年度还款常数` 时出现（方案 C 中 `8.11% ≈ 8.10%`；再把 `$56,000` 过户费计入投入分母后，首年 CoC 略低于 Cap Rate 为 `7.55%`，但本金摊还仍在积累股权净值）。\n- **负现金流杠杆：** 当 `Cap Rate < 年度还款常数` 时出现（方案 D 中 `8.11% < 9.66%`）。此时借得越多、当期现金收益率越低——每当 [美联储 H.15 美债收益率](https://www.federalreserve.gov/releases/h15/) 走高推升商业按揭利率时，负杠杆风险就会显著抬头。',
+        },
+        {
+          title: '4. Cap Rate 与首年 Cash-on-Cash 都无法覆盖的四大维度',
+          content:
+            '这两个指标共同的局限在于它们都是 **第一年静态快照**，均未反映：\n\n1. **NOI 之下的大额资本开支：** 屋顶、空调机组与商业租户装修补贴（TI/LC）不计入会计 NOI，却实实在在消耗现金。\n2. **本金摊还带来的股权积累：** 在方案 C 中，首年 `$33,652` 还本额占 `$756,000` 投入本金的 `4.45%`，CoC 并未计入这部分隐性收益。\n3. **多年租金成长与退出 Cap Rate 扩张风险：** 某些低进场 Cap Rate 的增值改造项目，若 36 个月后租金显著提升，整体回报仍可能远高于首年静态读数。\n\n若需把多年租金增长、本金积累与未来卖出变现纳入统一框架，请结合《[Cash-on-Cash 与 IRR 对比指南](https://crecalculators.com/zh/guides/cash-on-cash-vs-irr/)》。',
+        },
+        {
+          title: '5. 实战筛选流程：不同投资策略该先看哪一个指标？',
+          content:
+            '在初步筛盘阶段，先用 [Cap Rate 资本化率计算器](https://crecalculators.com/zh/calculators/cap-rate/) 横向比较挂牌价是否偏离同区成交基准；对于全款收购或长租期 NNN（三净租约）资产，Cap Rate 已非常接近实际现金回报。\n\n一旦拿到银行或机构报价单（Term Sheet），立即切换到 [现金回报率 (CoC) 计算器](https://crecalculators.com/zh/calculators/cash-on-cash/) 与 [Deal Analyzer 综合尽调工具](https://crecalculators.com/zh/tools/deal-analyzer/)，确认首年可分配现金达标，并参照 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) 完成 `+100 bps` 利率上行压力测试。',
         },
       ],
       faqTitle: '常见问题',
@@ -672,24 +767,44 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: '以一栋 24 单元郊区公寓为例，将 Rent Roll、T-12 正常化、Cap Rate 敏感性、DSCR、Debt Yield 与压力测试串联成完整决策闭环。',
       sections: [
         {
-          title: '第 1 步：审计 Rent Roll 与 T-12，确定真实 NOI',
+          title: '第 1 步：项目初筛、区域核验与 24 单元基准模型',
           content:
-            '对报价 **$2,800,000（$116,667/单元）** 的假设 24 单元公寓：\n1. **Rent Roll 核查：** 24 单元 × $1,166.67/月 = **$336,000 潜在总租金**（工具见《[Rent Roll 模板指南](https://crecalculators.com/zh/guides/rent-roll-template/)》）。\n2. **T-12 正常化：** 按 5.0% 市场空置率扣除 $16,800 得 **$319,200 EGI**；计入 5% 管理费（$15,960）、房产税（$35,000）、保险（$16,000）、维修（$20,000）与水电翻新（$5,040）共计 **$92,000 运营开支**（方法见《[T-12 与 NOI 正常化指南](https://crecalculators.com/zh/guides/t12-operating-statement-noi-normalization/)》）。\n3. **核实当前 NOI：** `$319,200 − $92,000 = $227,200`。',
+            '机构级多户住宅承销遵循严格的“自下而上”顺序：先核实租约与历史账目，再确定无杠杆买价，随后跨多道信贷门槛测算贷款额度，最后进行股权收益与组合压力测试。跳过首日现金流核验而直接套用卖方第三年预期回报，是商业地产投资中最常见的买贵原因。\n\n本旗舰指南以全站统一的假设 **24 单元郊区 B 级花园公寓**（所有金额均为教学演算假设）贯穿全程：\n\n- **报价 / 成交假设价：** `$2,800,000`（单套 `$116,667`）\n- **户型与合同月租均值：** 24 单元均租 `$1,166.67/月`，对应年化潜在总租金 `$336,000`\n- **目标优先级贷款：** `75.0%` LTV（`$2,100,000`），利率 `6.50%`、25 年摊销\n- **过户费与运营准备金：** 买价的 `2.0%`（`$56,000`），总投入股权 `$756,000`\n\n在打开电子表格前，先核查三大硬指标：建筑年代与屋顶/管道寿命、水电表是否分户由租客自付，以及方圆 1–3 英里内的真实可比成交租金。',
         },
         {
-          title: '第 2 步：用 Cap Rate 与敏感性表评估出价',
+          title: '第 2 步：审计 Rent Roll 与经济出租率（Economic Occupancy）',
           content:
-            '进场 Cap Rate = `$227,200 ÷ $2,800,000 = 8.11%`。可在 [Cap Rate 计算器](https://crecalculators.com/zh/calculators/cap-rate/) 查看 ±75 bps 下的隐含价值区间，并对照 [美国 Cap Rate 基准指南](https://crecalculators.com/zh/guides/cap-rate-benchmarks-by-city/)。',
+            '可靠模型必须从逐户租约核对起步，而不是照搬卖方推介书（OM）的汇总数字。参照《[商业地产 Rent Roll 租约明细模板与核查指南](https://crecalculators.com/zh/guides/rent-roll-template/)》，将合同租金、到期日、优惠与欠租账龄同银行入账流水逐行对账：\n\n1. **锁定潜在总租金（GPI）：** 24 单元 × `$1,166.67/月` × 12 = **$336,000**，剔除一次性申请费或押金扣款。\n2. **排查集中到期与停租单元：** 标记按月续租（MTM）、已通知退租与需翻新停租（Down）单元；停租单元在投入翻新 CapEx 前不计入首日收入。\n3. **执行正常化空置下限：** 即使卖方过去 90 天出租率高达 `98%`，仍应按区域平均水平计提 **5.0% 经济空置与坏账（−$16,800）**，得出 **有效毛收入（EGI）= $319,200**。\n\n切记将所谓的“市场涨租空间（Loss-to-Lease）”严格留在稳定期情景中，贷款机构首日放款只认当前实收。',
         },
         {
-          title: '第 3 步：同时检验 LTV、DSCR、Debt Yield 与 BER',
+          title: '第 3 步：T-12 经营报表正常化与当前 NOI 桥接表',
           content:
-            '对照 [Freddie Mac Optigo® 条款](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)（最低 1.25x 摊销 DCR、最高 75%–80% LTV）与 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html)，在 **6.50% 利率 / 25 年摊销** 下检验：\n- **75% LTV 贷款额：** `$2,100,000`（月供 `$14,179` / 年还贷 `$170,152`）。\n- **DSCR：** `$227,200 ÷ $170,152 = 1.34x`（高于 1.25x 门槛）。\n- **Debt Yield：** `$227,200 ÷ $2,100,000 = 10.82%`（见 [Debt Yield 计算器](https://crecalculators.com/zh/calculators/debt-yield/)）。\n- **Break-Even Ratio：** `($92,000 + $170,152) ÷ $319,200 = 82.13%`（盈亏平衡出租率 78.0%）。',
+            '接下来使用《[T-12 经营报表模板与 NOI 正常化指南](https://crecalculators.com/zh/guides/t12-operating-statement-noi-normalization/)》与 [NOI 净营业收入计算器](https://crecalculators.com/zh/calculators/noi/)，逐项重塑卖方过去 12 个月开支。卖方账面常遗漏自管管理费或沿用过户前的低房产税：\n\n| 承销科目 | 卖方原始 T-12 | 承销调整项 | 当前正常化模型 | 单套 / 占比基准 |\n|---|---|---|---|---|\n| **潜在总租金 (GPI)** | $336,000 | $0 | **$336,000** | $14,000/单元/年 |\n| **空置与坏账** | −$6,720 (2.0%) | −$10,080 | **−$16,800 (5.0%)** | 强制 5.0% 下限 |\n| **有效毛收入 (EGI)** | **$329,280** | **−$10,080** | **$319,200** | $13,300/单元/年 |\n| 重估后房产税 | −$32,000 | −$3,000 | −$35,000 | 按新成交价重估 |\n| 财产与责任保险 | −$14,500 | −$1,500 | −$16,000 | 首日独立保单报价 |\n| 维修、翻新与水电 | −$29,540 | +$4,500（屋顶 CapEx） | −$25,040 | 维修 $20k + 水电 $5,040 |\n| 第三方物业管理费 (5.0%) | $0（自管） | −$15,960 | −$15,960 | EGI 的 5.0% |\n| **运营开支合计** | **−$76,040** | **−$15,960** | **−$92,000** | **OpEx 占比 28.8%（$3,833/套）** |\n| **核实当前 NOI** | **$253,240** | **−$26,040** | **$227,200** | **估值与贷款测算基准** |\n\n可以看到，剔除 `$26,040` 的账面虚高后，买方在 8% Cap Rate 下避免多付超过 `$320,000` 的冤枉钱。同时请留意，[Freddie Mac Optigo® 固定利率贷款条款](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) 会在 NOI 下方再扣减 `$250–$350/单元` 重置储备金（按 `$250/套` 计为 `$6,000/年`）用于核定承销 DSCR。',
         },
         {
-          title: '第 4 步：测算现金回报与组合压力测试',
+          title: '第 4 步：Cap Rate 定价与 ±75 bps 敏感性区间',
           content:
-            '总投入现金 = `$700,000`（25% 首付）+ `$56,000`（2% 过户与准备金）= **$756,000**；税前净现金流 `$57,048` → **7.55% Cash-on-Cash**（见《[Cap Rate 与 Cash-on-Cash 对比](https://crecalculators.com/zh/guides/cap-rate-vs-cash-on-cash-return/)》）。在 **利率 +100 bps 至 7.50% 且空置升至 10%** 的组合压力下，NOI 降至 `$210,400`，年还贷升至 `$186,226`，DSCR 降至 **1.13x**。点击 [Deal Analyzer](https://crecalculators.com/zh/tools/deal-analyzer/) 一键运行完整链条。',
+            '将核实后的当前 NOI **$227,200** 除以报价 `$2,800,000`，得到 **进场 Cap Rate = 8.11%**。使用 [多户住宅 Cap Rate 计算器](https://crecalculators.com/zh/calculators/multifamily-cap-rate/) 与《[美国主要城市 Cap Rate 基准指南](https://crecalculators.com/zh/guides/cap-rate-benchmarks-by-city/)》对比同区成交水平。\n\n在 [Cap Rate 资本化率计算器](https://crecalculators.com/zh/calculators/cap-rate/) 中同步观察 ±75 bps 波动对隐含物业价值的巨大影响：\n\n- **7.36% Cap Rate（−75 bps）：** `$227,200 ÷ 0.0736 = $3,086,957`（`+$286,957` / `+10.2%`）\n- **8.11% Cap Rate（当前基准）：** `$227,200 ÷ 0.08114 = $2,800,000`（`$0`）\n- **8.86% Cap Rate（+75 bps）：** `$227,200 ÷ 0.0886 = $2,564,334`（`−$235,666` / `−8.4%`）\n\n若计划持有 5 年后退出，稳健做法是在模型中将退出 Cap Rate 设得比进场高 **25–50 bps**，避免把盈利押注在估值扩张上。',
+        },
+        {
+          title: '第 5 步：同步检验 LTV、DSCR 与 Debt Yield 三重贷款上限',
+          content:
+            '对照 [Freddie Mac Optigo® 条款](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)（最低 `1.25x` 摊销 DCR、最高 `75%–80%` LTV）与 [OCC 商业地产信贷手册](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html)，商业银行放款额度取以下三项约束的**最小值**（按 **6.50% 利率 / 25 年摊销** 测算）：\n\n1. **最高 LTV 约束（75.0%）：** `$2,800,000 × 75% = $2,100,000` 贷款本金。在 [公寓大楼商业贷款计算器](https://crecalculators.com/zh/calculators/apartment-building-mortgage/) 中可得月供 **$14,179**（年还贷 **$170,152**，还款常数 `8.10%`）。\n2. **最低 DSCR 约束（1.25x）：** 在 [DSCR 计算器](https://crecalculators.com/zh/calculators/dscr/) 中计算 `$227,200 ÷ $170,152 = 1.34x`，顺利通过 `1.25x` 门槛。\n3. **最低 Debt Yield 约束（如 10.00% CMBS 线）：** 在 [Debt Yield 计算器](https://crecalculators.com/zh/calculators/debt-yield/) 中计算 `$227,200 ÷ $2,100,000 = 10.82%`（按 10% 反推上限为 `$2,272,000`）。\n\n在本例中，**75% LTV（$2,100,000）** 是最先卡住额度的限制条件；但若利率升至 `7.75%`（还款常数 `8.94%`），`1.25x` DSCR 将迫使可贷额度缩水至 **`$2,032,400`（`72.6%` LTV）**。',
+        },
+        {
+          title: '第 6 步：测算 Cash-on-Cash、盈亏平衡率与双重组合压力测试',
+          content:
+            '在确认 `$2,100,000` 贷款可行后，进一步核验股权收益与抗风险安全垫：\n\n- **总投入现金：** `$700,000`（25% 首付）+ `$56,000`（`2.0%` 过户与准备金）= **$756,000**。\n- **税前现金流与 CoC：** `$227,200 − $170,152 = $57,048` → **7.55% Cash-on-Cash**（详见《[Cap Rate 与 Cash-on-Cash 对比](https://crecalculators.com/zh/guides/cap-rate-vs-cash-on-cash-return/)》与 [现金回报率计算器](https://crecalculators.com/zh/calculators/cash-on-cash/)）。\n- **盈亏平衡率（BER）：** `($92,000 + $170,152) ÷ $319,200 = 82.13%`，对应 [BER 计算器](https://crecalculators.com/zh/calculators/break-even-ratio/) 中的 **78.0% 盈亏平衡出租率**，保留 22 个百分点的空置缓冲垫。\n- **双重压力测试（利率 +100 bps 至 7.50% 且空置升至 10%）：** 有效毛收入降至 `$302,400`，NOI 滑落至 **$210,400**；同时年还贷额跃升至 **$186,226**，DSCR 压缩至 **1.13x**（跌破 1.25x 常见贷款契约线），但仍保有 `$24,174`（`3.20%` CoC）的正向现金流。点击 [Deal Analyzer](https://crecalculators.com/zh/tools/deal-analyzer/) 即可实时演练全套模型。',
+        },
+        {
+          title: '第 7 步：实地尽调与合同调价（Retrade）决策纪律',
+          content:
+            '签署意向合同进入尽调期后，使用《[商业地产承销尽调清单](https://crecalculators.com/zh/guides/commercial-real-estate-underwriting-checklist/)》逐项核验：100% 抽查租约原件、完成屋顶与下水道内窥镜检测、核实市政合规性，并在取消尽调保护条款前锁定正式保单报价。\n\n若实地查验发现 `$85,000` 的未披露屋顶或锅炉大修，或县税务局确认过户税费将比原模型每年高出 `$6,000`（按 `8.11%` Cap Rate 折合 `$74,000` 估值减损），应坚持 **按美元等额调价或要求过户抵扣**，而非通过盲目调高未来涨租预期来强行“凑数”过会。',
+        },
+        {
+          title: '第 8 步：24 单元项目最终 Go / No-Go 承销评分卡',
+          content:
+            '在向合作投资人或银行递交最终立项前，建议将所有核实后的核心指标与筛选底线并列汇总：\n\n| 核心指标 | 24 单元实测结果 | 示意筛选门槛 | 审慎评估状态 |\n|---|---|---|---|\n| **正常化当前 NOI** | $227,200（$9,467/套） | 与 T-12 及银行流水核对一致 | **通过**（已剔除 $26,040 虚高） |\n| **进场 Cap Rate** | 8.11%（$2,800,000 总价） | 高于 6.50% 名义贷款利率 | **通过**（+161 bps 正利差） |\n| **贷款成数 (LTV)** | 75.0%（$2,100,000 贷款） | ≤ 75%–80% 优先级上限 | **通过**（当前约束上限） |\n| **25 年摊销 DSCR** | 1.34x（$170,152 年还贷） | ≥ 1.25x 常见银行门槛 | **通过**（+0.09x 安全垫） |\n| **Debt Yield** | 10.82% | ≥ 9.5%–10.0% 常见下限 | **通过**（高于 10% 线 82 bps） |\n| **首年 Cash-on-Cash** | 7.55%（$57,048 现金流） | 扣除过户费后仍具稳健现金回报 | **通过**（含 $56k 过户费） |\n| **盈亏平衡率 (BER)** | 82.13%（78.0% 出租率） | ≤ 85.0% 保守筛选线 | **通过**（22% 空置缓冲） |\n| **双重压力 DSCR** | 1.13x（+100 bps, 10% 空置） | ≥ 1.00x 生存底线 | **关注**（需锁定固定利率与储备金） |\n\n可以看到，基准模型虽然全部过关，但在利率与空置双重冲击下 DSCR 会收窄至 **1.13x**；稳健买家应当锁定长期固定利率并保留充足运营储备金，或适当压低出价以换取更宽厚的偿债缓冲垫。',
         },
       ],
       faqTitle: '常见问题',
@@ -736,28 +851,28 @@ export const enrichmentGuidesByLocale: Record<
         title: 'Plantilla de Rent Roll Comercial y Guía de Auditoría',
         description: 'Descarga gratuita en CSV con ejemplo de 12 unidades, definición de campos y señales de alerta.',
         badge: 'Plantilla Gratis',
-        readTime: '7 min de lectura',
+        readTime: '9 min de lectura',
       },
       {
         slug: 't12-operating-statement-noi-normalization',
         title: 'Plantilla T-12 y Normalización del NOI (con Puente Estabilizado)',
         description: 'Descarga gratuita en CSV para auditar gastos, eliminar ajustes del vendedor y proyectar NOI estabilizado.',
         badge: 'Plantilla Gratis',
-        readTime: '8 min de lectura',
+        readTime: '10 min de lectura',
       },
       {
         slug: 'cap-rate-vs-cash-on-cash-return',
         title: 'Cap Rate vs. Retorno Cash-on-Cash: Cuándo Usar Cada Uno',
         description: 'Compare una misma operación de $2.8M al contado, con apalancamiento positivo y bajo estrés de tasas.',
         badge: 'Métricas Clave',
-        readTime: '6 min de lectura',
+        readTime: '9 min de lectura',
       },
       {
         slug: 'how-to-underwrite-a-multifamily-deal',
         title: 'Cómo Evaluar una Operación Multifamiliar de Principio a Fin',
         description: 'Caso completo de 24 unidades: Rent Roll, T-12, Cap Rate, DSCR, Debt Yield y prueba de estrés.',
         badge: 'Guía Pilar',
-        readTime: '12 min de lectura',
+        readTime: '14 min de lectura',
       },
     ],
     rentRollTemplateGuide: {
@@ -767,14 +882,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Descargue gratis nuestra plantilla CSV sin registro y aprenda a detectar contratos mes a mes, concesiones, loss-to-lease y vencimientos concentrados.',
       sections: [
         {
-          title: 'Columnas Esenciales en un Rent Roll Institucional',
+          title: '1. Columnas Esenciales en un Rent Roll Institucional',
           content:
-            'Un Rent Roll bien estructurado vincula cada unidad física con su flujo contractual real. Conforme al [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), debe incluir:\n\n- **Unidad / Superficie:** Relaciona el inventario físico con la renta por unidad o pie cuadrado.\n- **Estado de Ocupación:** Distingue contratos anuales vigentes, mes a mes (MTM), avisos de salida y unidades vacantes o en remodelación.\n- **Fechas de Inicio y Vencimiento:** Revela concentraciones trimestrales de renovación.\n- **Renta Contractual vs. Renta de Mercado y Concesiones:** Separa el cobro real de los incentivos temporales.',
+            'Un Rent Roll bien estructurado vincula cada unidad residencial o local comercial con su flujo contractual verificable. De acuerdo con los criterios de suscripción del [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), toda plantilla lista para comité de crédito debe registrar nueve campos clave sin combinar celdas ni ocultar descuentos en notas:\n\n- **Unidad / Local y Tipología / Superficie:** Relaciona el inventario físico con la renta por unidad o por pie cuadrado para comparar activos homogéneos.\n- **Estado de Ocupación:** Separa contratos anuales vigentes, inquilinos mes a mes (MTM), unidades con aviso de salida, vacantes listas para arrendar y unidades inhabilitadas que requieren CapEx.\n- **Fechas de Inicio, Mudanza y Vencimiento:** Revela estacionalidad comercial y concentraciones trimestrales de renovación.\n- **Renta Contractual vs. Renta de Mercado:** Distingue el cobro exigible hoy de la renta estimada de mercado, midiendo el verdadero margen de *loss-to-lease*.\n- **Concesiones Recurrentes y Reembolsos (RUBS):** Aísla meses gratis, descuentos iniciales, cuotas de estacionamiento y recuperación de agua o basura.\n- **Depósito en Garantía y Morosidad Acumulada:** Detecta saldos vencidos o depósitos ausentes que anticipan desocupaciones.',
         },
         {
-          title: 'Ejemplo Hipotético de 12 Unidades y 4 Señales de Alerta',
+          title: '2. Ejemplo Hipotético Completo de 12 Unidades y Tabla de Auditoría',
           content:
-            'Extracto hipotético coincidente con nuestra plantilla CSV descargable:\n\n| Unidad | Estado | Vencimiento | Renta Contrato | Renta Mercado | Revisión |\n|---|---|---|---|---|---|\n| 101 | Ocupada | 2026-12-31 | $1,250 | $1,300 | Contrato anual estándar |\n| 103 | Mes a mes (MTM) | MTM | $1,150 | $1,300 | **Alerta MTM:** mayor riesgo de salida |\n| 104 | Vacante - Obra | — | $0 | $1,300 | **Inhabilitada:** presupuestar CapEx |\n| 105 | Ocupada | 2027-04-30 | $1,525 | $1,550 | **Concesión $100/mes:** renta neta $1,425 |\n| 107–108 | Ocupada | Jun 2027 | $1,545 prom | $1,550 | **Concentración:** vencen juntas en Q2 |\n| 111 | Con aviso | 2026-11-30 | $1,675 | $1,725 | **Salida próxima:** modelar vacancia |\n\nCruce siempre estos ingresos con los depósitos reales del T-12 en nuestra calculadora de NOI y [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/).',
+            'A continuación se presenta la tabla íntegra de 12 unidades alineada con nuestra plantilla CSV descargable (todas las cifras son supuestos hipotéticos con fines educativos):\n\n| Unidad | Tipo | Estado | Vencimiento | Renta Contrato | Concesión | Renta Neta | Renta Mercado | Revisión del Analista |\n|---|---|---|---|---|---|---|---|---|\n| 101 | 1H/1B | Ocupada | 2026-12-31 | $1,250 | $0 | $1,250 | $1,300 | Contrato anual estándar |\n| 102 | 1H/1B | Ocupada | 2027-02-28 | $1,275 | $0 | $1,275 | $1,300 | Renovación saludable |\n| 103 | 1H/1B | Mes a mes (MTM) | MTM | $1,150 | $0 | $1,150 | $1,300 | **Alerta MTM:** mayor riesgo de salida |\n| 104 | 1H/1B | Vacante - Obra | — | $0 | $0 | $0 | $1,300 | **Inhabilitada:** presupuestar CapEx antes |\n| 105 | 2H/1B | Ocupada | 2027-04-30 | $1,525 | −$100 | $1,425 | $1,550 | **Concesión recurrente:** usar $1,425 netos |\n| 106 | 2H/1B | Ocupada | 2027-05-31 | $1,550 | $0 | $1,550 | $1,550 | En línea con el mercado |\n| 107 | 2H/1B | Ocupada | 2027-06-30 | $1,540 | $0 | $1,540 | $1,550 | **Clúster Q2:** vence junto con 108 |\n| 108 | 2H/1B | Ocupada | 2027-06-30 | $1,550 | $0 | $1,550 | $1,550 | **Clúster Q2:** concentración de salidas |\n| 109 | 2H/2B | Vacante - Lista | — | $0 | $0 | $0 | $1,650 | Lista para comercializar |\n| 110 | 2H/2B | Ocupada | 2027-08-31 | $1,650 | $0 | $1,650 | $1,650 | Contrato anual estándar |\n| 111 | 2H/2B | Con aviso | 2026-11-30 | $1,675 | $0 | $1,675 | $1,725 | **Salida próxima:** tratar como vacante |\n| 112 | 2H/2B | Ocupada | 2027-09-30 | $1,700 | $0 | $1,700 | $1,725 | Contrato anual estándar |\n| **Total** | **12 Ud.** | **10 Ocup. / 2 Vac.** | — | **$14,865** | **−$100** | **$14,765** | **$17,850** | **Ocupación física: 83.3%** |\n\nAl anualizar este cuadro, observe la brecha entre la **Renta Bruta Potencial de Mercado ($17,850/mes = $214,200/año)** y los **Cobros Netos Efectivos Vigentes ($14,765/mes = $177,180/año)**. Un vendedor puede comercializar el edificio sobre $214,200 teóricos, pero el banco dimensiona la deuda del primer día sobre $177,180 reales.',
+        },
+        {
+          title: '3. Conciliación entre Ocupación Física y Ocupación Económica',
+          content:
+            'Muchos compradores confunden la **ocupación física** (unidades ocupadas entre unidades totales) con la **ocupación económica** (renta neta efectivamente cobrada entre el Ingreso Bruto Potencial). En el ejemplo anterior, 10 de 12 apartamentos están ocupados (`83.3%` física), pero el cobro económico neto equivale a `$14,765 ÷ $17,850 = 82.7%` debido a la concesión de `$100/mes` en la unidad 105 y al descuento contractual de la unidad 103.\n\nSi la unidad 111 (con aviso) desocupa a fin de mes antes de arrendar la unidad 109, la ocupación física cae temporalmente al `75.0%`. Para no sobrevalorar ingresos, desglose siempre cuatro deducciones entre el potencial bruto y el Ingreso Bruto Efectivo (EGI): 1) *loss-to-lease* en contratos antiguos; 2) vacancia física y unidades en obra; 3) concesiones amortizadas; y 4) incobrables verificados contra depósitos bancarios.',
+        },
+        {
+          title: '4. Cinco Señales de Alerta y Cruce con Expedientes de Arrendamiento',
+          content:
+            'Antes de dar por válido cualquier Rent Roll, audite cinco focos rojos frente a los contratos firmados y los extractos bancarios de los últimos 12 meses:\n\n1. **Concesiones Iniciales Ocultas:** Un mes gratis en un contrato de 12 meses reduce la renta mensual efectiva en **8.33%** aunque la columna nominal muestre tarifa plena.\n2. **Exceso de Contratos Mes a Mes (MTM):** Superar el 15%–20% en régimen MTM suele reflejar falta de gestión o inquilinos esperando marcharse; no asuma renovaciones al 100% sin costos de rotación.\n3. **Vencimientos Concentrados en un Trimestre:** Cuando el 25%–40% de los contratos expira en el mismo trimestre, las salidas simultáneas comprimen el DSCR por debajo del mínimo bancario.\n4. **Unidades Modelo o de Cortesía Mal Contabilizadas:** Confirme que oficinas de gestión o apartamentos de personal no inflen la renta potencial sin su contrapartida de descuento.\n5. **Contradicción entre Estado y Morosidad:** Si el cuadro marca una unidad como "Ocupada al corriente" pero el reporte de antigüedad muestra 60+ días de atraso, reclasifíquela como vacancia económica.',
+        },
+        {
+          title: '5. Conectar el Rent Roll Auditado con el NOI y el Deal Analyzer',
+          content:
+            'Una vez conciliado el Rent Roll con los ingresos bancarios, traslade únicamente la **renta neta efectiva vigente** (más ingresos recurrentes documentados de estacionamiento o RUBS) al estado operativo T-12. A continuación, aplique nuestra [Guía de Plantilla T-12 y Normalización del NOI](https://crecalculators.com/es/guides/t12-operating-statement-noi-normalization/) para ajustar impuestos prediales, seguros y honorarios de administración.\n\nPor último, verifique el flujo resultante en la [Calculadora de NOI](https://crecalculators.com/es/calculators/noi/) y ejecute las pruebas de deuda y estrés en el [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/).',
         },
       ],
       faqTitle: 'Preguntas Frecuentes',
@@ -820,14 +950,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Audite los últimos 12 meses línea por línea, descarte ajustes irreales del vendedor y separe el NOI actual del NOI estabilizado proyectado.',
       sections: [
         {
-          title: 'Auditoría de un Estado Operativo T-12',
+          title: '1. Por Qué el T-12 Bruto del Vendedor Rara Vez Equivale al NOI Suscribible',
           content:
-            'Siguiendo las pautas del [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), ajuste cuatro partidas clave: 1) normalice la vacancia a promedios de mercado (p. ej. 5.0%); 2) incorpore honorarios de gestión profesional (4%–8% del EGI) si el vendedor autogestionaba; 3) recalcule impuestos prediales tras la compraventa; y 4) separe las reservas de reemplazo exigidas bajo el NOI por programas como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf).',
+            'Un estado operativo T-12 (*Trailing 12 Months*) muestra 12 meses consecutivos de ingresos y egresos reales, revelando la estacionalidad que un folleto comercial suele ocultar. Sin embargo, la cifra final sin depurar casi nunca representa el Ingreso Operativo Neto (NOI) sostenible tras el cierre.\n\nCon frecuencia, el propietario actual autogestiona el edificio sin registrar salario administrativo, paga impuestos prediales basados en una tasación antigua, pospone reparaciones antes de vender o reclasifica rotaciones rutinarias como inversiones de capital. Siguiendo las directrices del [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), el comprador y el banco reconstruyen cada partida hasta obtener un **NOI Actual Normalizado**.',
         },
         {
-          title: 'Puente Hipotético: T-12 del Vendedor → NOI Actual → NOI Estabilizado',
+          title: '2. Normalización de Ingresos Línea por Línea y Piso de Vacancia',
           content:
-            '| Partida | T-12 Vendedor (Real) | NOI Normalizado Actual | Año 1 Estabilizado (Proyectado) | Supuesto |\n|---|---|---|---|---|\n| Renta Bruta Potencial | $336,000 | $336,000 | $346,080 | +3.0% crecimiento etiquetado |\n| Vacancia y Morosidad | −$6,720 (2.0%) | −$16,800 (5.0%) | −$17,304 (5.0%) | Vacancia normalizada 5.0% |\n| **EGI** | **$329,280** | **$319,200** | **$328,776** | GPI menos vacancia |\n| Gastos Operativos (incl. 5% gestión) | −$76,040 | −$92,000 | −$94,760 | +$15,960 gestión; +3.0% inflación |\n| **NOI** | **$253,240** | **$227,200** | **$234,016** | Oferta basada en $227,200 |\n| Reservas Reemplazo ($250/ud) | $0 | −$6,000 | −$6,000 | Deducción bancaria bajo NOI |\n\nPara casos sin historial contable, consulte también nuestra guía [Cómo Estimar el NOI](https://crecalculators.com/es/guides/how-to-estimate-noi/).',
+            'Comience por la parte superior del T-12 y cruce cada renglón con el Rent Roll vigente y 12 meses de extractos bancarios:\n\n- **Renta Bruta Potencial (GPR) vs. Loss-to-Lease:** Ancle el GPR a los contratos vigentes firmados, manteniendo cualquier subida proyectada a rentas de mercado en una columna separada de Año 1 Estabilizado.\n- **Piso Normalizado de Vacancia y Morosidad:** Aunque el vendedor registre apenas `1%–2%` de vacancia reciente, la banca institucional exige un mínimo prudencial del **5.0% de vacancia económica** en multifamiliares estabilizados.\n- **Concesiones e Incobrables:** Verifique si el software contable descontó las promociones directamente del ingreso o las registró como gasto, evitando duplicidades u omisiones.\n- **Ingresos Auxiliares y RUBS:** Conserve recuperaciones recurrentes de agua, lavandería y estacionamiento, pero excluya indemnizaciones de seguro o penalizaciones únicas por rescisión.',
+        },
+        {
+          title: '3. Reconstrucción de Gastos Operativos: Fijos No Controlables vs. Controlables',
+          content:
+            'Una vez fijado el Ingreso Bruto Efectivo (EGI), audite tanto los rubros fiscales y contractuales como el mantenimiento corriente:\n\n- **Reevaluación del Impuesto Predial (Crítico):** En múltiples condados de EE.UU., la compraventa actualiza la base gravable hacia el nuevo precio. Estime el impuesto aplicando la tasa local sobre su **oferta de $2,800,000** en lugar de copiar el recibo histórico del vendedor.\n- **Seguro de Propiedad y Responsabilidad Civil:** Solicite una cotización vinculante para el día del cierre; las pólizas globales de cartera del vendedor no son transferibles.\n- **Honorarios Imputados de Administración:** Si el vendedor declaraba `$0` por autogestión, incorpore una comisión profesional de mercado (**4.0%–6.0% del EGI** en edificios de 20+ unidades, o hasta `8%` en activos menores).\n- **Servicios, Mantenimiento y Preparación de Unidades:** Revise picos trimestrales de agua, facturas estacionales de calefacción y costos anuales de pintura o pisos, validando el gasto por unidad y el ratio OpEx (% sobre EGI).',
+        },
+        {
+          title: '4. Auditoría de Ajustes del Vendedor (*Add-Backs*): Qué Aceptar y Qué Rechazar',
+          content:
+            'Los intermediarios suelen adjuntar un "T-12 Ajustado" para elevar artificialmente el NOI. Utilice esta matriz para filtrar cada ajuste propuesto:\n\n| Ajuste Propuesto por el Vendedor | ¿Aceptar o Rechazar? | Criterio de Suscripción |\n|---|---|---|\n| **Honorarios legales o contables de la sociedad vendedora** | **Aceptar (Excluir del OpEx)** | Gastos corporativos del vendedor que no se transfieren al inmueble. |\n| **Sustitución integral de techo o tubería matriz** | **Aceptar (Reclasificar a CapEx)** | Reposiciones de capital de largo plazo van debajo del NOI, no en mantenimiento corriente. |\n| **Pintura, alfombra y electrodomésticos por rotación** | **Rechazar (Mantener en OpEx)** | La rotación anual de inquilinos es un gasto operativo recurrente inevitable. |\n| **"Eliminar puesto de mantenimiento de $18,000"** | **Rechazar (Mantener costo de mercado)** | Contratistas externos sustituirán esa mano de obra para atender órdenes de trabajo. |\n| **Deducible único por tormenta extrema** | **Parcial / Estresar prima** | Excluya el evento extraordinario, pero modele la prima de renovación más alta. |',
+        },
+        {
+          title: '5. Puente Práctico: T-12 Vendedor ($253,240) → NOI Normalizado ($227,200) → Año 1 Estabilizado',
+          content:
+            'La tabla siguiente concilia el **T-12 Real del Vendedor**, el **NOI Normalizado Actual** y una **Proyección Estabilizada de Año 1 Etiquetada** sobre nuestro modelo hipotético de **24 unidades ($2,800,000)**:\n\n| Partida Contable | T-12 Vendedor (Real) | Ajuste del Analista | NOI Normalizado Actual | Año 1 Estabilizado (Proyectado) | Base / Supuesto Explícito |\n|---|---|---|---|---|---|\n| **Renta Bruta Potencial** | $336,000 | $0 | $336,000 | $346,080 | +3.0% crecimiento etiquetado en renovaciones |\n| **Vacancia y Morosidad** | −$6,720 (2.0%) | −$10,080 | −$16,800 (5.0%) | −$17,304 (5.0%) | Piso normalizado del 5.0% |\n| **Ingreso Bruto Efectivo (EGI)** | **$329,280** | **−$10,080** | **$319,200** | **$328,776** | Ingreso cobrable verificado |\n| Impuestos Prediales | −$32,000 | −$3,000 | −$35,000 | −$36,050 | Reevaluación tras compra + 3.0% |\n| Seguros del Inmueble | −$14,500 | −$1,500 | −$16,000 | −$16,480 | Cotización vigente al cierre |\n| Reparaciones, Rotación y Servicios | −$29,540 | +$4,500 (techo CapEx) | −$25,040 | −$25,791 | R&M $20k + Servicios $5,040 |\n| Administración Externa (5.0%) | $0 (Autogestión) | −$15,960 | −$15,960 | −$16,439 | Comisión de mercado del 5.0% |\n| **Total Gastos Operativos** | **−$76,040 (23.1%)** | **−$15,960** | **−$92,000 (28.8%)** | **−$94,760 (28.8%)** | OpEx normalizado = $3,833/unidad |\n| **NOI (Ingreso Operativo Neto)** | **$253,240** | **−$26,040** | **$227,200** | **$234,016** | **Oferta y préstamo sobre $227,200** |\n| Reservas de Reemplazo ($250/ud) | $0 | −$6,000 | −$6,000 | −$6,000 | Reserva bajo NOI ([Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) |\n\n**Regla de Oro:** Dimensione siempre su oferta y financiamiento inicial sobre el **NOI Normalizado Actual ($227,200)** y recuerde que prestamistas como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) descuentan `$250–$350/unidad` adicionales bajo NOI (`$221,200` de flujo neto tras reservas) al validar el DSCR. Si faltan libros contables previos, combine este método con nuestra guía [Cómo Estimar el NOI](https://crecalculators.com/es/guides/how-to-estimate-noi/), valide cifras en la [Calculadora de NOI](https://crecalculators.com/es/calculators/noi/) y ejecute el análisis completo en el [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/).',
         },
       ],
       faqTitle: 'Preguntas Frecuentes',
@@ -873,14 +1018,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Compruebe cómo el costo de la deuda separa el rendimiento del inmueble (Cap Rate) del rendimiento de su capital propio (Cash-on-Cash).',
       sections: [
         {
-          title: 'Dos Métricas Complementarias',
+          title: '1. Fórmulas y Denominadores: Rendimiento del Activo vs. Rendimiento del Capital',
           content:
-            '- **Cap Rate (`NOI ÷ Precio`):** Mide el retorno sin deuda del **inmueble**, ideal para comparar precios de venta.\n- **Retorno Cash-on-Cash (`Flujo Neto ÷ Efectivo Invertido`):** Mide el rendimiento en efectivo del primer año sobre **su capital aportado** tras pagar intereses y principal.',
+            'Aunque suelen citarse juntos al analizar una propiedad comercial, el **Cap Rate** y el **Retorno Cash-on-Cash** responden preguntas financieras distintas:\n\n- **Tasa de Capitalización (`Cap Rate = NOI Anual ÷ Precio de Compra`):** Mide el rendimiento **sin deuda del propio inmueble**, ignorando hipoteca, tasas de interés y gastos de cierre. Resulta idóneo para comparar precios de oferta entre propiedades similares.\n- **Retorno Cash-on-Cash (`CoC = Flujo de Caja Antes de Impuestos ÷ Efectivo Total Invertido`):** Mide el rendimiento en efectivo del primer año sobre **el cheque real de capital propio** (`Pago Inicial + Gastos de Cierre + Reservas`) tras pagar capital e intereses de la deuda.\n\nDos inversores que compren el mismo edificio por `$2,800,000` obtienen idéntico Cap Rate de entrada, pero su Cash-on-Cash puede diferir en más de 400 puntos básicos según el LTV, la tasa y el plazo de amortización.',
         },
         {
-          title: 'Misma Operación de $2.8M Bajo Tres Escenarios',
+          title: '2. Una Misma Operación de $2.8M Bajo Cuatro Estructuras de Financiamiento',
           content:
-            'Con precio de **$2,800,000** y **NOI de $227,200** (**Cap Rate = 8.11%**):\n\n| Escenario | Deuda | Servicio Anual | Flujo Neto | Efectivo Total | Cash-on-Cash |\n|---|---|---|---|---|---|\n| **1. Al Contado (0% LTV)** | Sin deuda | $0 | $227,200 | $2,856,000 (incl. 2% cierre) | **7.96%** |\n| **2. Apalancamiento Positivo (75% LTV)** | $2.10M @ 6.50%, 25a | $170,152 | $57,048 | $756,000 | **7.55%** |\n| **3. Choque de Tasas (75% LTV)** | $2.10M @ 8.50%, 25a | $202,917 | $24,283 | $756,000 | **3.21%** |\n\nPara analizar el horizonte completo hasta la venta, revise también la guía [Cash-on-Cash vs. IRR](https://crecalculators.com/es/guides/cash-on-cash-vs-irr/).',
+            'Apliquemos cuatro estructuras reales sobre nuestro caso hipotético de **24 unidades** (`$2,800,000` precio, `$227,200` NOI normalizado, **Cap Rate de entrada = 8.11%**, `2.0%` de cierre y reservas = `$56,000`):\n\n| Estructura Financiera | Préstamo y Condiciones | Constante Anual | Servicio de Deuda | Flujo Neto Anual | Efectivo Invertido | Cap Rate | Cash-on-Cash |\n|---|---|---|---|---|---|---|---|\n| **A. Al Contado (0% LTV)** | $0 deuda | — | $0 | $227,200 | $2,856,000 ($2.80M+$56k) | **8.11%** | **7.96%** (8.11% sin cierre) |\n| **B. 75% LTV Solo Interés (IO)** | $2,100,000 @ 6.50% IO | 6.50% | $136,500 | $90,700 | $756,000 ($700k+$56k) | **8.11%** | **12.00%** (+389 pbs positivos) |\n| **C. 75% LTV Amortizable (25a)** | $2,100,000 @ 6.50% / 25a | 8.10% | $170,152 | $57,048 | $756,000 ($700k+$56k) | **8.11%** | **7.55%** (8.15% sin cierre) |\n| **D. 75% LTV Estrés de Tasa (8.50%)** | $2,100,000 @ 8.50% / 25a | 9.66% | $202,917 | $24,283 | $756,000 | **8.11%** | **3.21%** (Apalancamiento negativo) |\n\nObserve el contraste entre el **Escenario B y el C**: ambos comparten tasa del `6.50%` y principal de `$2,100,000`, pero el periodo solo interés (IO) entrega **12.00% CoC** frente a **7.55% CoC** con amortización a 25 años (pues `$33,652` amortizan capital propio en lugar de distribuirse como efectivo). En el **Escenario D**, una tasa del `8.50%` reduce el Cash-on-Cash al **3.21%**, menos de la mitad del Cap Rate del activo.',
+        },
+        {
+          title: '3. La Regla de la Constante Hipotecaria: Cuándo Ayuda o Perjudica la Deuda',
+          content:
+            'Muchos compradores comparan el **Cap Rate (`8.11%`)** directamente contra la **tasa nominal (`6.50%`)** asumiendo apalancamiento positivo automático. Sin embargo, el efecto sobre el flujo de caja del Año 1 depende de la **Constante Anual del Préstamo (`Servicio Anual ÷ Monto del Préstamo`)**, que incluye capital más intereses:\n\n- **Apalancamiento Positivo:** Ocurre cuando `Cap Rate > Constante del Préstamo` (Escenario B: `8.11% > 6.50%`, elevando el CoC al `12.00%`).\n- **Apalancamiento Neutral:** Ocurre cuando `Cap Rate ≈ Constante del Préstamo` (Escenario C: `8.11% ≈ 8.10%`; al sumar `$56,000` de cierre al denominador, el CoC baja a `7.55%`, aunque la amortización sigue creando patrimonio).\n- **Apalancamiento Negativo:** Ocurre cuando `Cap Rate < Constante del Préstamo` (Escenario D: `8.11% < 9.66%`), un riesgo frecuente cuando suben los rendimientos de referencia en [Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/).',
+        },
+        {
+          title: '4. Lo Que Ninguno de los Dos Indicadores Mide por Sí Solo',
+          content:
+            'Tanto el Cap Rate como el Cash-on-Cash del Año 1 son **fotografías estáticas iniciales**. Ninguno captura:\n\n1. **CapEx Bajo el NOI:** Cambios de techo, calderas o adecuaciones de locales consumen caja real fuera del NOI contable.\n2. **Acumulación de Patrimonio por Amortización:** En el Escenario C, `$33,652` del servicio anual reducen deuda (`4.45%` sobre `$756,000` invertidos) y mejoran su retorno total aunque no aparezcan en el CoC.\n3. **Crecimiento Multianual de Rentas y Cap Rate de Salida:** Para valorar plusvalías, refinanciamientos y venta a 5 años, combine estas métricas con nuestra guía [Cash-on-Cash vs. IRR](https://crecalculators.com/es/guides/cash-on-cash-vs-irr/).',
+        },
+        {
+          title: '5. Guía Práctica de Selección Según Estrategia de Inversión',
+          content:
+            'Inicie siempre con el **Cap Rate** en nuestra [Calculadora de Cap Rate](https://crecalculators.com/es/calculators/cap-rate/) para filtrar precios pedidos frente a comparables de mercado; en compras al contado o contratos triple neto (NNN) estabilizados, el Cap Rate aproxima con precisión el rendimiento libre de deuda.\n\nEn cuanto reciba términos bancarios concretos, evalúe el **Cash-on-Cash** en nuestra [Calculadora Cash-on-Cash](https://crecalculators.com/es/calculators/cash-on-cash/) y en el [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/), verificando que el flujo conserve holgura positiva bajo pruebas de estrés de `+100 pbs` conforme al [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html).',
         },
       ],
       faqTitle: 'Preguntas Frecuentes',
@@ -926,24 +1086,44 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Recorrido completo sobre una propiedad hipotética de 24 apartamentos conectando cada plantilla, ratio crediticio y prueba de estrés.',
       sections: [
         {
-          title: 'Paso 1: Auditar Rent Roll y T-12 para Fijar el NOI Real',
+          title: 'Etapa 1: Selección Inicial, Submercado y Modelo Base de 24 Unidades',
           content:
-            'En nuestro edificio hipotético de **24 unidades a $2,800,000 ($116,667/unidad)**:\n- **Rent Roll:** 24 × $1,166.67/mes = **$336,000 GPI** (ver [Guía de Rent Roll](https://crecalculators.com/es/guides/rent-roll-template/)).\n- **T-12 Normalizado:** Vacancia del 5.0% (−$16,800) = **$319,200 EGI**; menos **$92,000 OpEx** (incluyendo 5% gestión = $15,960) = **$227,200 NOI** (ver [Guía T-12](https://crecalculators.com/es/guides/t12-operating-statement-noi-normalization/)).',
+            'La suscripción multifamiliar institucional sigue una secuencia ascendente estricta: verificar contratos y gastos históricos primero, fijar el precio sin deuda segundo, dimensionar el préstamo bajo múltiples límites bancarios tercero y estresar el flujo del capital propio al final. Evaluar un edificio por el retorno proyectado al Año 3 sin auditar el primer día es la vía más rápida para pagar de más.\n\nEsta guía pilar recorre un caso hipotético completo de **24 apartamentos suburbanos Clase B** (cifras educativas):\n\n- **Precio de Oferta / Adquisición:** `$2,800,000` (`$116,667` por unidad)\n- **Renta Contractual Promedio:** 24 unidades a `$1,166.67/mes` (`$336,000` de Ingreso Bruto Potencial anual)\n- **Deuda Sénior Objetivo:** `75.0%` LTV (`$2,100,000`) al `6.50%` fijo y `25 años` de amortización\n- **Gastos de Cierre y Reservas Iniciales:** `2.0%` del precio (`$56,000`), totalizando `$756,000` de capital propio invertido\n\nAntes de abrir la hoja de cálculo, valide antigüedad física, medición individual de agua/luz y comparables reales de renta en un radio de 1 a 3 millas.',
         },
         {
-          title: 'Paso 2: Validar Precio con Cap Rate y Sensibilidad',
+          title: 'Etapa 2: Auditoría del Rent Roll y Ocupación Económica',
           content:
-            'Cap Rate de entrada = `$227,200 ÷ $2,800,000 = 8.11%`. Verifique la sensibilidad del valor en la [Calculadora de Cap Rate](https://crecalculators.com/es/calculators/cap-rate/) y la [Guía de Cap Rates](https://crecalculators.com/es/guides/cap-rate-benchmarks-by-city/).',
+            'Todo modelo sólido comienza verificando contrato por contrato en lugar de confiar en el resumen del vendedor. Aplique nuestra [Plantilla de Rent Roll Comercial](https://crecalculators.com/es/guides/rent-roll-template/) para conciliar rentas vigentes, vencimientos, concesiones y morosidad contra extractos bancarios:\n\n1. **Confirmar Ingreso Bruto Potencial (GPI):** 24 unidades × `$1,166.67/mes` × 12 = **$336,000** anuales, excluyendo cuotas únicas.\n2. **Identificar Contratos MTM y Unidades Inhabilitadas:** Marque renovaciones mes a mes, avisos de salida y unidades en obra que requieren CapEx antes de generar ingresos.\n3. **Aplicar Piso de Vacancia Normalizada:** Incluso si los últimos 90 días muestran `98%` de ocupación, aplique un **5.0% de vacancia económica y morosidad (`−$16,800`)**, fijando el **Ingreso Bruto Efectivo (EGI) = $319,200**.\n\nMantenga cualquier potencial de subida a rentas de mercado fuera del EGI del primer día.',
         },
         {
-          title: 'Paso 3: Dimensionar Deuda (LTV, DSCR, Debt Yield y BER)',
+          title: 'Etapa 3: Normalización del T-12 y Puente Hacia el NOI Real',
           content:
-            'Bajo parámetros de [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) y el [OCC Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) al **6.50% / 25 años**:\n- **75% LTV:** `$2,100,000` ($170,152 servicio anual).\n- **DSCR:** `1.34x` (supera 1.25x).\n- **Debt Yield:** `10.82%` (en [Calculadora de Debt Yield](https://crecalculators.com/es/calculators/debt-yield/)).\n- **Break-Even Ratio:** `82.13%` (78.0% ocupación de equilibrio).',
+            'A continuación, audite el estado operativo T-12 con nuestra [Guía de Normalización T-12](https://crecalculators.com/es/guides/t12-operating-statement-noi-normalization/) y la [Calculadora de NOI](https://crecalculators.com/es/calculators/noi/), corrigiendo comisiones omitidas e impuestos prediales desactualizados:\n\n| Partida de Suscripción | T-12 Vendedor | Ajuste Analista | Modelo Normalizado Actual | Base por Unidad / % |\n|---|---|---|---|---|\n| **Ingreso Bruto Potencial (GPI)** | $336,000 | $0 | **$336,000** | $14,000/ud/año |\n| **Vacancia y Morosidad** | −$6,720 (2.0%) | −$10,080 | **−$16,800 (5.0%)** | Piso obligatorio 5.0% |\n| **Ingreso Bruto Efectivo (EGI)** | **$329,280** | **−$10,080** | **$319,200** | $13,300/ud/año |\n| Impuestos Prediales Reevaluados | −$32,000 | −$3,000 | −$35,000 | Reevaluación tras compra |\n| Seguros de Propiedad y RC | −$14,500 | −$1,500 | −$16,000 | Cotización vigente al cierre |\n| Reparaciones, Rotación y Servicios | −$29,540 | +$4,500 (techo CapEx) | −$25,040 | $20k R&M + $5,040 servicios |\n| Administración Externa (5.0%) | $0 (Autogestión) | −$15,960 | −$15,960 | 5.0% del EGI |\n| **Total Gastos Operativos** | **−$76,040** | **−$15,960** | **−$92,000** | **Ratio OpEx 28.8% ($3,833/ud)** |\n| **NOI Actual Verificado** | **$253,240** | **−$26,040** | **$227,200** | **Base de valoración y deuda** |\n\nDepurar `$26,040` de inflación contable evita sobrepagar más de `$320,000` a un Cap Rate del 8%. Además, programas como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) deducen `$250–$350/unidad` en reservas de reemplazo (`$6,000/año`) bajo el NOI al calcular el DSCR.',
         },
         {
-          title: 'Paso 4: Retorno sobre Efectivo y Prueba de Estrés',
+          title: 'Etapa 4: Valoración por Cap Rate y Sensibilidad de ±75 pbs',
           content:
-            'Capital total = `$756,000`; flujo neto = `$57,048` (**7.55% CoC**; ver [Cap Rate vs. Cash-on-Cash](https://crecalculators.com/es/guides/cap-rate-vs-cash-on-cash-return/)). Bajo estrés combinado (+100 pbs a 7.50% y 10% vacancia), el NOI cae a `$210,400`, el servicio sube a `$186,226` y el DSCR pasa a **1.13x**. Ejecute el modelo en [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/).',
+            'Con el NOI verificado en **$227,200**, divida entre `$2,800,000` para obtener el **Cap Rate de entrada = 8.11%**. Compare ese rendimiento en la [Calculadora de Cap Rate Multifamiliar](https://crecalculators.com/es/calculators/multifamily-cap-rate/) y en la [Guía de Cap Rates por Ciudad](https://crecalculators.com/es/guides/cap-rate-benchmarks-by-city/).\n\nEvalúe la tabla de sensibilidad de ±75 pbs en nuestra [Calculadora de Cap Rate](https://crecalculators.com/es/calculators/cap-rate/):\n\n- **Cap Rate 7.36% (−75 pbs):** `$227,200 ÷ 0.0736 = $3,086,957` (`+$286,957` / `+10.2%`)\n- **Cap Rate 8.11% (Base Aplicada):** `$227,200 ÷ 0.08114 = $2,800,000` (`$0`)\n- **Cap Rate 8.86% (+75 pbs):** `$227,200 ÷ 0.0886 = $2,564,334` (`−$235,666` / `−8.4%`)\n\nEn horizontes de 5 años, proyecte su Cap Rate de salida al menos **25–50 pbs por encima** del Cap Rate de entrada.',
+        },
+        {
+          title: 'Etapa 5: Dimensionar Deuda Sénior Según LTV, DSCR y Debt Yield',
+          content:
+            'Siguiendo los estándares de [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) (`1.25x` DCR mínimo, `75%–80%` LTV máximo) y el [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), el préstamo máximo equivale al **menor** de tres límites simultáneos al **6.50% / 25 años**:\n\n1. **Límite LTV (75.0%):** `$2,800,000 × 75% = $2,100,000` (cuota mensual **$14,179** / servicio anual **$170,152**, constante `8.10%`). Valide el cuadro en la [Calculadora Hipotecaria Multifamiliar](https://crecalculators.com/es/calculators/apartment-building-mortgage/).\n2. **Límite DSCR (1.25x):** `$227,200 ÷ $170,152 = 1.34x` en la [Calculadora de DSCR](https://crecalculators.com/es/calculators/dscr/), superando el piso de `1.25x`.\n3. **Límite Debt Yield (p. ej. 10.00% CMBS):** `$227,200 ÷ $2,100,000 = 10.82%` en la [Calculadora de Debt Yield](https://crecalculators.com/es/calculators/debt-yield/) (el tope al `10.0%` sería `$2,272,000`).\n\nAquí restringe primero el **75% LTV ($2,100,000)**; sin embargo, si las tasas subieran al `7.75%`, el DSCR `1.25x` recortaría el préstamo máximo a **`$2,032,400` (`72.6%` LTV)**.',
+        },
+        {
+          title: 'Etapa 6: Retorno Cash-on-Cash, Ratio de Equilibrio y Estrés Combinado',
+          content:
+            'Confirmada la deuda de `$2,100,000`, verifique la rentabilidad del capital propio y el margen ante crisis:\n\n- **Efectivo Total Invertido:** `$700,000` (25% inicial) + `$56,000` (`2.0%` cierre y reservas) = **$756,000**.\n- **Flujo Neto y Cash-on-Cash:** `$227,200 − $170,152 = $57,048` → **7.55% Cash-on-Cash** (ver [Cap Rate vs. Cash-on-Cash](https://crecalculators.com/es/guides/cap-rate-vs-cash-on-cash-return/) y [Calculadora Cash-on-Cash](https://crecalculators.com/es/calculators/cash-on-cash/)).\n- **Ratio de Equilibrio (BER):** `($92,000 + $170,152) ÷ $319,200 = 82.13%` (**78.0% de ocupación de equilibrio**) en la [Calculadora de Ratio de Equilibrio](https://crecalculators.com/es/calculators/break-even-ratio/).\n- **Prueba de Estrés Dual (+100 pbs a 7.50% y 10% Vacancia):** El EGI cae a `$302,400` y el NOI a **$210,400**; el servicio sube a **$186,226**, comprimiendo el DSCR a **1.13x** y dejando `$24,174` (`3.20%` CoC) de colchón positivo. Ejecute toda la cadena en el [Deal Analyzer](https://crecalculators.com/es/tools/deal-analyzer/).',
+        },
+        {
+          title: 'Etapa 7: Debida Diligencia Física/Legal y Reglas de Renegociación',
+          content:
+            'Durante el periodo de inspección, utilice nuestra [Lista de Verificación de Suscripción CRE](https://crecalculators.com/es/guides/commercial-real-estate-underwriting-checklist/) para auditar el 100% de los contratos físicos, inspeccionar techos y drenajes, validar zonificación municipal y cerrar pólizas definitivas antes de liberar contingencias.\n\nSi la inspección descubre `$85,000` en reparaciones diferidas de cubierta o caldera, o un ajuste fiscal de `$6,000/año` (`$74,000` de impacto al `8.11%` Cap Rate), aplique una **renegociación dólar por dólar sobre el precio o crédito al cierre** en lugar de inflar supuestos futuros.',
+        },
+        {
+          title: 'Etapa 8: Cuadro de Mando Final Go / No-Go de las 24 Unidades',
+          content:
+            'Antes de presentar la operación ante socios o comité bancario, resuma cada métrica verificada frente a sus umbrales de inversión:\n\n| Indicador | Resultado Verificado (24 Ud.) | Umbral Ilustrativo de Filtro | Estado de Revisión |\n|---|---|---|---|\n| **NOI Actual Normalizado** | $227,200 ($9,467/ud) | Conciliado con T-12 y bancos | **Aprobado** (depurados $26,040) |\n| **Cap Rate de Entrada** | 8.11% (precio $2,800,000) | Diferencial positivo sobre 6.50% | **Aprobado** (+161 pbs de margen) |\n| **Relación LTV** | 75.0% (préstamo $2,100,000) | ≤ 75%–80% límite sénior | **Aprobado** (límite restrictivo) |\n| **DSCR Amortizable (25a)** | 1.34x ($170,152 servicio) | ≥ 1.25x piso bancario | **Aprobado** (+0.09x de colchón) |\n| **Debt Yield** | 10.82% | ≥ 9.5%–10.0% piso habitual | **Aprobado** (+82 pbs sobre 10%) |\n| **Cash-on-Cash Año 1** | 7.55% ($57,048 flujo) | Rendimiento positivo con cierre | **Aprobado** (incluye $56k cierre) |\n| **Ratio de Equilibrio (BER)** | 82.13% (78.0% ocupación) | ≤ 85.0% filtro conservador | **Aprobado** (22% margen vacancia) |\n| **DSCR Estrés Combinado** | 1.13x (+100 pbs, 10% vac.) | ≥ 1.00x piso de solvencia | **Vigilar** (fijar tasa y reservas) |\n\nDado que el caso base supera todos los filtros iniciales pero se comprime a **1.13x DSCR** bajo estrés dual de tasa y vacancia, un comprador disciplinado fija tasa a largo plazo con reservas adecuadas o ajusta ligeramente el precio ofertado.',
         },
       ],
       faqTitle: 'Preguntas Frecuentes',
@@ -990,28 +1170,28 @@ export const enrichmentGuidesByLocale: Record<
         title: 'Modelo de Rent Roll Comercial e Guia de Auditoria',
         description: 'Download gratuito em CSV com exemplo de 12 unidades, definição de campos e sinais de alerta.',
         badge: 'Modelo Grátis',
-        readTime: '7 min de leitura',
+        readTime: '9 min de leitura',
       },
       {
         slug: 't12-operating-statement-noi-normalization',
         title: 'Modelo de T-12 e Normalização do NOI (com Ponte Estabilizada)',
         description: 'Download gratuito em CSV para auditar despesas, remover ajustes do vendedor e projetar NOI estabilizado.',
         badge: 'Modelo Grátis',
-        readTime: '8 min de leitura',
+        readTime: '10 min de leitura',
       },
       {
         slug: 'cap-rate-vs-cash-on-cash-return',
         title: 'Cap Rate vs. Retorno Cash-on-Cash: Quando Usar Cada Um',
         description: 'Compare um mesmo negócio de $2,8M à vista, com alavancagem positiva e sob estresse de juros.',
         badge: 'Métricas-Chave',
-        readTime: '6 min de leitura',
+        readTime: '9 min de leitura',
       },
       {
         slug: 'how-to-underwrite-a-multifamily-deal',
         title: 'Como Analisar um Imóvel Multifamiliar de Ponta a Ponta',
         description: 'Estudo completo de 24 unidades: Rent Roll, T-12, Cap Rate, DSCR, Debt Yield e teste de estresse.',
         badge: 'Guia Pilar',
-        readTime: '12 min de leitura',
+        readTime: '14 min de leitura',
       },
     ],
     rentRollTemplateGuide: {
@@ -1021,14 +1201,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Baixe grátis nosso modelo CSV sem cadastro e aprenda a identificar contratos mês a mês, concessões, loss-to-lease e concentração de vencimentos.',
       sections: [
         {
-          title: 'Colunas Essenciais em um Rent Roll Institucional',
+          title: '1. Colunas Essenciais em um Rent Roll Institucional',
           content:
-            'Um Rent Roll estruturado conecta cada unidade física ao seu fluxo contratual real. Alinhado ao [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), deve registrar:\n\n- **Unidade / Área:** Vincula o inventário físico ao aluguel por unidade ou metro quadrado.\n- **Status de Ocupação:** Separa contratos anuais, mês a mês (MTM), avisos de saída e unidades vagas ou em reforma.\n- **Datas de Início e Término:** Evidencia concentração de renovações.\n- **Aluguel Contratual vs. Mercado e Concessões:** Isola o recebimento líquido real de descontos promocionais.',
+            'Um Rent Roll estruturado conecta cada unidade residencial ou sala comercial ao seu fluxo contratual verificável. Alinhado aos critérios do [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), todo mapa pronto para comitê de crédito deve registrar nove campos principais sem mesclar células nem esconder descontos em observações:\n\n- **Unidade / Sala e Tipologia / Área:** Vincula o inventário físico ao aluguel por unidade ou por pé quadrado para comparar ativos equivalentes.\n- **Status de Ocupação:** Separa contratos anuais vigentes, locatários mês a mês (MTM), unidades com aviso de desocupação, vagas prontas para locação e unidades inoperantes que exigem CapEx.\n- **Datas de Início, Entrada e Término:** Evidencia sazonalidade comercial e concentrações trimestrais de renovação.\n- **Aluguel Contratual vs. Aluguel de Mercado:** Distingue o recebimento exigível hoje da estimativa de mercado, mensurando o potencial real de *loss-to-lease*.\n- **Concessões Recorrentes e Reembolsos (RUBS):** Isola meses gratuitos, descontos iniciais, taxas de garagem e rateio de água ou lixo.\n- **Depósito Caução e Inadimplência Acumulada:** Aponta saldos em aberto ou cauções ausentes que antecedem saídas antecipadas.',
         },
         {
-          title: 'Exemplo Hipotético de 12 Unidades e 4 Sinais de Alerta',
+          title: '2. Exemplo Hipotético Completo de 12 Unidades e Tabela de Auditoria',
           content:
-            'Recorte hipotético compatível com nosso modelo CSV:\n\n| Unidade | Status | Vencimento | Aluguel Contrato | Aluguel Mercado | Verificação |\n|---|---|---|---|---|---|\n| 101 | Ocupada | 2026-12-31 | $1,250 | $1,300 | Contrato anual padrão |\n| 103 | Mês a mês (MTM) | MTM | $1,150 | $1,300 | **Alerta MTM:** maior risco de saída |\n| 104 | Vaga - Reforma | — | $0 | $1,300 | **Inoperante:** orçar CapEx antes |\n| 105 | Ocupada | 2027-04-30 | $1,525 | $1,550 | **Concessão $100/mês:** líquido $1,425 |\n| 107–108 | Ocupada | Jun 2027 | $1,545 méd | $1,550 | **Concentração:** vencem no mesmo trimestre |\n| 111 | Com aviso | 2026-11-30 | $1,675 | $1,725 | **Saída próxima:** projetar vacância |\n\nCruze sempre os valores com o T-12 na Calculadora de NOI e no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/).',
+            'Abaixo está a tabela completa de 12 unidades compatível com nosso modelo CSV gratuito (todos os números são premissas hipotéticas com fins educativos):\n\n| Unidade | Tipo | Status | Vencimento | Aluguel Contrato | Concessão | Aluguel Líquido | Aluguel Mercado | Verificação do Analista |\n|---|---|---|---|---|---|---|---|---|\n| 101 | 1Q/1B | Ocupada | 2026-12-31 | $1,250 | $0 | $1,250 | $1,300 | Contrato anual padrão |\n| 102 | 1Q/1B | Ocupada | 2027-02-28 | $1,275 | $0 | $1,275 | $1,300 | Renovação saudável |\n| 103 | 1Q/1B | Mês a mês (MTM) | MTM | $1,150 | $0 | $1,150 | $1,300 | **Alerta MTM:** maior risco de saída |\n| 104 | 1Q/1B | Vaga - Reforma | — | $0 | $0 | $0 | $1,300 | **Inoperante:** orçar CapEx antes |\n| 105 | 2Q/1B | Ocupada | 2027-04-30 | $1,525 | −$100 | $1,425 | $1,550 | **Concessão recorrente:** usar $1,425 líquidos |\n| 106 | 2Q/1B | Ocupada | 2027-05-31 | $1,550 | $0 | $1,550 | $1,550 | Em linha com o mercado |\n| 107 | 2Q/1B | Ocupada | 2027-06-30 | $1,540 | $0 | $1,540 | $1,550 | **Grupo Q2:** vence junto com 108 |\n| 108 | 2Q/1B | Ocupada | 2027-06-30 | $1,550 | $0 | $1,550 | $1,550 | **Grupo Q2:** concentração de saídas |\n| 109 | 2Q/2B | Vaga - Pronta | — | $0 | $0 | $0 | $1,650 | Pronta para comercializar |\n| 110 | 2Q/2B | Ocupada | 2027-08-31 | $1,650 | $0 | $1,650 | $1,650 | Contrato anual padrão |\n| 111 | 2Q/2B | Com aviso | 2026-11-30 | $1,675 | $0 | $1,675 | $1,725 | **Saída próxima:** tratar como vaga |\n| 112 | 2Q/2B | Ocupada | 2027-09-30 | $1,700 | $0 | $1,700 | $1,725 | Contrato anual padrão |\n| **Total** | **12 Unid.** | **10 Ocup. / 2 Vag.** | — | **$14,865** | **−$100** | **$14,765** | **$17,850** | **Ocupação física: 83,3%** |\n\nAo anualizar esse mapa, note a diferença entre a **Receita Bruta Potencial de Mercado ($17,850/mês = $214,200/ano)** e os **Recebimentos Líquidos Efetivos Vigentes ($14,765/mês = $177,180/ano)**. O vendedor pode anunciar o imóvel sobre $214,200 teóricos, porém o banco dimensiona o crédito no primeiro dia sobre $177,180 reais.',
+        },
+        {
+          title: '3. Conciliação entre Ocupação Física e Ocupação Econômica',
+          content:
+            'Muitos compradores confundem **ocupação física** (unidades ocupadas divididas pelo total de unidades) com **ocupação econômica** (aluguel líquido efetivamente recebido dividido pela Receita Bruta Potencial). No quadro acima, 10 de 12 apartamentos estão ocupados (`83,3%` física), mas a arrecadação econômica equivale a `$14,765 ÷ $17,850 = 82,7%` por causa da concessão de `$100/mês` na unidade 105 e do desconto contratual na unidade 103.\n\nSe a unidade 111 (com aviso) desocupar no fim do mês antes da locação da unidade 109, a ocupação física recua temporariamente para `75,0%`. Para não superestimar receitas, separe quatro deduções entre o potencial bruto e a Receita Bruta Efetiva (EGI): 1) *loss-to-lease* em contratos defasados; 2) vacância física e unidades em obra; 3) concessões amortizadas; e 4) inadimplência conferida com depósitos bancários.',
+        },
+        {
+          title: '4. Cinco Sinais de Alerta e Cruzamento com Pastas de Contratos',
+          content:
+            'Antes de confiar em qualquer Rent Roll, confira cinco pontos críticos diante dos contratos assinados e extratos bancários dos últimos 12 meses:\n\n1. **Concessões Iniciais Ocultas:** Um mês grátis em contrato de 12 meses reduz o aluguel mensal efetivo em **8,33%**, mesmo que a coluna nominal exiba tarifa cheia.\n2. **Excesso de Contratos Mês a Mês (MTM):** Ultrapassar 15%–20% em regime MTM costuma indicar gestão passiva ou inquilinos prestes a sair; não presuma renovação de 100% sem custos de giro.\n3. **Vencimentos Concentrados no Mesmo Trimestre:** Quando 25%–40% dos contratos vencem juntos, saídas simultâneas derrubam o DSCR abaixo do piso bancário.\n4. **Unidades Modelo ou de Cortesia Mal Lançadas:** Confirme se escritórios de administração ou apartamentos de zeladoria não inflam o potencial sem contrapartida de desconto.\n5. **Divergência entre Status e Atraso:** Se a planilha indicar "Ocupada em dia", mas o relatório de cobrança apontar 60+ dias de atraso, reclassifique como vacância econômica.',
+        },
+        {
+          title: '5. Conectar o Rent Roll Auditado ao NOI e ao Deal Analyzer',
+          content:
+            'Após conciliar o Rent Roll com os depósitos bancários, leve apenas o **aluguel líquido efetivo vigente** (mais receitas recorrentes documentadas de garagem ou RUBS) ao demonstrativo T-12. Em seguida, aplique nosso [Guia de Modelo T-12 e Normalização do NOI](https://crecalculators.com/pt/guides/t12-operating-statement-noi-normalization/) para ajustar impostos prediais, seguros e taxa de administração.\n\nPor fim, confira o fluxo apurado na [Calculadora de NOI](https://crecalculators.com/pt/calculators/noi/) e execute as simulações de dívida e estresse no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/).',
         },
       ],
       faqTitle: 'Perguntas Frequentes',
@@ -1074,14 +1269,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Audite os últimos 12 meses linha por linha, descarte adições questionáveis e separe claramente o NOI atual do NOI estabilizado projetado.',
       sections: [
         {
-          title: 'Auditoria de um Demonstrativo T-12',
+          title: '1. Por Que o T-12 Bruto do Vendedor Rara Vez Equivale ao NOI Real',
           content:
-            'Seguindo o [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), ajuste quatro pontos: 1) normalize a vacância para o padrão de mercado (ex.: 5,0%); 2) inclua taxa de administração profissional (4%–8% do EGI) se o vendedor fazia autogestão; 3) projete reavaliação de impostos prediais após a compra; e 4) considere reservas de reposição exigidas abaixo do NOI por programas como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf).',
+            'Um demonstrativo T-12 (*Trailing 12 Months*) exibe 12 meses consecutivos de entradas e saídas reais, revelando a sazonalidade que um resumo comercial costuma ocultar. Contudo, o saldo bruto quase nunca representa a Receita Operacional Líquida (NOI) sustentável após a aquisição.\n\nCom frequência, o proprietário atual autogere o edifício sem contabilizar taxa de administração, recolhe impostos prediais sobre uma avaliação antiga, adia manutenções antes de vender ou reclassifica giros rotineiros de unidades como investimentos de capital. Seguindo o [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), comprador e credor reconstroem cada rubrica até obter o **NOI Atual Normalizado**.',
         },
         {
-          title: 'Ponte Hipotética: T-12 do Vendedor → NOI Atual → NOI Estabilizado',
+          title: '2. Normalização de Receitas Linha a Linha e Piso de Vacância',
           content:
-            '| Rubrica | T-12 Vendedor (Real) | NOI Normalizado Atual | Ano 1 Estabilizado (Projetado) | Premissa |\n|---|---|---|---|---|\n| Receita Bruta Potencial | $336,000 | $336,000 | $346,080 | +3,0% crescimento rotulado |\n| Vacância e Inadimplência | −$6,720 (2,0%) | −$16,800 (5,0%) | −$17,304 (5,0%) | Vacância normalizada 5,0% |\n| **EGI** | **$329,280** | **$319,200** | **$328,776** | GPI menos vacância |\n| Despesas Operacionais (incl. 5% gestão) | −$76,040 | −$92,000 | −$94,760 | +$15,960 gestão; +3,0% inflação |\n| **NOI** | **$253,240** | **$227,200** | **$234,016** | Oferta baseada em $227,200 |\n| Reservas Reposição ($250/unid) | $0 | −$6,000 | −$6,000 | Dedução bancária abaixo do NOI |\n\nQuando não houver histórico contábil, combine com nosso guia [Como Estimar o NOI](https://crecalculators.com/pt/guides/how-to-estimate-noi/).',
+            'Comece pelo topo do T-12 e confira cada linha com o Rent Roll vigente e 12 meses de extratos bancários:\n\n- **Receita Bruta Potencial (GPR) vs. Loss-to-Lease:** Ancore a GPR nos contratos assinados vigentes, mantendo qualquer ganho projetado até valores de mercado em uma coluna separada de Ano 1 Estabilizado.\n- **Piso Normalizado de Vacância e Inadimplência:** Mesmo que o vendedor registre apenas `1%–2%` de vacância recente, bancos institucionais exigem piso prudencial de **5,0% de vacância econômica** em multifamiliares estabilizados.\n- **Concessões e Perdas de Cobrança:** Verifique se o sistema contábil abateu descontos diretamente da receita ou os lançou como despesa, evitando duplicidades ou omissões.\n- **Receitas Acessórias e RUBS:** Mantenha reembolsos recorrentes de água, lavanderia e garagem, mas exclua indenizações de seguro ou multas rescisórias pontuais.',
+        },
+        {
+          title: '3. Reconstrução das Despesas Operacionais: Não Controláveis vs. Controláveis',
+          content:
+            'Definida a Receita Bruta Efetiva (EGI), audite tanto os custos fiscais e contratuais quanto a manutenção corrente:\n\n- **Reavaliação do Imposto Predial (Crítico):** Em muitos condados dos EUA, a venda dispara atualização fiscal para o novo valor de aquisição. Estime o imposto aplicando a alíquota local sobre sua **proposta de $2,800,000** em vez de copiar o carnê antigo.\n- **Seguro Predial e Responsabilidade Civil:** Solicite cotação firme para o fechamento; apólices globais de portfólio do vendedor não se transferem.\n- **Taxa de Administração Imputada:** Se o vendedor lançava `$0` por autogestão, inclua taxa profissional de mercado (**4,0%–6,0% da EGI** em prédios de 20+ unidades, ou até `8%` em ativos menores).\n- **Utilidades, Manutenção e Preparação de Unidades:** Confira picos trimestrais de água, contas sazonais de aquecimento e gastos anuais de pintura ou piso, validando custo por unidade e índice OpEx (% da EGI).',
+        },
+        {
+          title: '4. Auditoria de Ajustes do Vendedor (*Add-Backs*): Aceitar vs. Rejeitar',
+          content:
+            'Corretores costumam apresentar um "T-12 Ajustado" para inflar o NOI. Use a tabela abaixo para separar ajustes legítimos de despesas recorrentes disfarçadas de CapEx:\n\n| Ajuste Proposto pelo Vendedor | Aceitar ou Rejeitar? | Critério de Análise |\n|---|---|---|\n| **Honorários jurídicos ou contábeis da holding vendedora** | **Aceitar (Excluir do OpEx)** | Despesas societárias do vendedor não acompanham o imóvel. |\n| **Troca integral de telhado ou prumada principal** | **Aceitar (Reclassificar como CapEx)** | Reposições estruturais de longo prazo ficam abaixo do NOI. |\n| **Pintura, carpete e eletrodomésticos de giro** | **Rejeitar (Manter no OpEx)** | A rotatividade anual de inquilinos é custo operacional recorrente. |\n| **"Eliminar vaga de manutenção de $18,000"** | **Rejeitar (Manter custo de mercado)** | Prestadores terceirizados substituirão essa mão de obra nas ordens de serviço. |\n| **Franquia única de tempestade severa** | **Parcial / Estressar prêmio** | Exclua o sinistro extraordinário, mas modele o prêmio de seguro renovado mais alto. |',
+        },
+        {
+          title: '5. Ponte Prática: T-12 Vendedor ($253,240) → NOI Normalizado ($227,200) → Ano 1 Estabilizado',
+          content:
+            'A tabela abaixo concilia o **T-12 Real do Vendedor**, o **NOI Normalizado Atual** e uma **Projeção Estabilizada de Ano 1 Rotulada** no nosso modelo hipotético de **24 unidades ($2,800,000)**:\n\n| Rubrica Contábil | T-12 Vendedor (Real) | Ajuste do Analista | NOI Normalizado Atual | Ano 1 Estabilizado (Projetado) | Base / Premissa Explícita |\n|---|---|---|---|---|---|\n| **Receita Bruta Potencial** | $336,000 | $0 | $336,000 | $346,080 | +3,0% crescimento rotulado nas renovações |\n| **Vacância e Inadimplência** | −$6,720 (2,0%) | −$10,080 | −$16,800 (5,0%) | −$17,304 (5,0%) | Piso normalizado de 5,0% |\n| **Receita Bruta Efetiva (EGI)** | **$329,280** | **−$10,080** | **$319,200** | **$328,776** | Receita cobrável verificada |\n| Impostos Prediais | −$32,000 | −$3,000 | −$35,000 | −$36,050 | Reavaliação pós-compra + 3,0% |\n| Seguros do Imóvel | −$14,500 | −$1,500 | −$16,000 | −$16,480 | Cotação vigente no fechamento |\n| Reparos, Giro e Utilidades | −$29,540 | +$4,500 (telhado CapEx) | −$25,040 | −$25,791 | R&M $20k + Utilidades $5,040 |\n| Administração Externa (5,0%) | $0 (Autogestão) | −$15,960 | −$15,960 | −$16,439 | Taxa de mercado de 5,0% |\n| **Total Despesas Operacionais** | **−$76,040 (23,1%)** | **−$15,960** | **−$92,000 (28,8%)** | **−$94,760 (28,8%)** | OpEx normalizado = $3,833/unidade |\n| **NOI (Receita Operacional Líquida)** | **$253,240** | **−$26,040** | **$227,200** | **$234,016** | **Proposta e crédito sobre $227,200** |\n| Reservas de Reposição ($250/unid) | $0 | −$6,000 | −$6,000 | −$6,000 | Reserva abaixo do NOI ([Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) |\n\n**Regra Fundamental:** Dimensione sempre sua oferta e o financiamento inicial sobre o **NOI Normalizado Atual ($227,200)** e lembre que credores como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) abatem `$250–$350/unidade` adicionais abaixo do NOI (`$221,200` de fluxo líquido após reservas) ao validar o DSCR. Sem histórico contábil prévio, combine com nosso guia [Como Estimar o NOI](https://crecalculators.com/pt/guides/how-to-estimate-noi/), valide números na [Calculadora de NOI](https://crecalculators.com/pt/calculators/noi/) e simule no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/).',
         },
       ],
       faqTitle: 'Perguntas Frequentes',
@@ -1127,14 +1337,29 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Veja como o custo do financiamento separa o retorno do ativo (Cap Rate) do retorno sobre o capital próprio investido (Cash-on-Cash).',
       sections: [
         {
-          title: 'Duas Métricas Complementares',
+          title: '1. Fórmulas e Denominadores: Retorno do Imóvel vs. Retorno do Capital',
           content:
-            '- **Cap Rate (`NOI ÷ Preço`):** Mede o retorno desalavancado do **imóvel**, ideal para comparar preços de oferta.\n- **Retorno sobre Caixa (`Fluxo Líquido ÷ Caixa Investido`):** Mede o retorno em caixa no 1º ano sobre **o capital desembolsado** após o serviço da dívida.',
+            'Embora apareçam juntos na maioria das planilhas imobiliárias, **Cap Rate** e **Retorno Cash-on-Cash** medem fatias distintas do investimento:\n\n- **Taxa de Capitalização (`Cap Rate = NOI Anual ÷ Preço de Compra`):** Mede o retorno **desalavancado do imóvel em si**, ignorando dívida, juros e custos de fechamento. É ideal para comparar preços pedidos entre imóveis semelhantes.\n- **Retorno sobre Caixa (`CoC = Fluxo de Caixa Antes dos Impostos ÷ Caixa Total Investido`):** Mede o retorno em caixa no 1º ano sobre **o cheque real de capital próprio** (`Entrada + Custos de Fechamento + Reservas`) após pagar principal e juros da hipoteca.\n\nDois compradores adquirindo o mesmo edifício por `$2,800,000` terão idêntico Cap Rate de entrada, mas o Cash-on-Cash pode variar mais de 400 pontos-base conforme LTV, juros e prazo.',
         },
         {
-          title: 'Mesmo Negócio de $2,8M em Três Cenários',
+          title: '2. Mesmo Negócio de $2,8M sob Quatro Estruturas de Financiamento',
           content:
-            'Com preço de **$2,800,000** e **NOI de $227,200** (**Cap Rate = 8,11%**):\n\n| Cenário | Dívida | Serviço Anual | Fluxo Líquido | Caixa Total | Cash-on-Cash |\n|---|---|---|---|---|---|\n| **1. À Vista (0% LTV)** | Sem dívida | $0 | $227,200 | $2,856,000 (incl. 2% custos) | **7,96%** |\n| **2. Alavancagem Positiva (75% LTV)** | $2,10M @ 6,50%, 25a | $170,152 | $57,048 | $756,000 | **7,55%** |\n| **3. Choque de Juros (75% LTV)** | $2,10M @ 8,50%, 25a | $202,917 | $24,283 | $756,000 | **3,21%** |\n\nPara analisar todo o horizonte até a venda, consulte também o guia [Cash-on-Cash vs. IRR](https://crecalculators.com/pt/guides/cash-on-cash-vs-irr/).',
+            'Aplicando quatro estruturas realistas ao nosso modelo hipotético de **24 unidades** (`$2,800,000` preço, `$227,200` NOI normalizado, **Cap Rate de entrada = 8,11%**, `2,0%` de fechamento e reservas = `$56,000`):\n\n| Estrutura Financeira | Dívida e Condições | Constante Anual | Serviço da Dívida | Fluxo Líquido Anual | Caixa Investido | Cap Rate | Cash-on-Cash |\n|---|---|---|---|---|---|---|---|\n| **A. À Vista (0% LTV)** | $0 dívida | — | $0 | $227,200 | $2,856,000 ($2,80M+$56k) | **8,11%** | **7,96%** (8,11% sem custos) |\n| **B. 75% LTV Só Juros (IO)** | $2,100,000 @ 6,50% IO | 6,50% | $136,500 | $90,700 | $756,000 ($700k+$56k) | **8,11%** | **12,00%** (+389 bps positivos) |\n| **C. 75% LTV Amortizável (25a)** | $2,100,000 @ 6,50% / 25a | 8,10% | $170,152 | $57,048 | $756,000 ($700k+$56k) | **8,11%** | **7,55%** (8,15% sem custos) |\n| **D. 75% LTV Choque de Juros (8,50%)** | $2,100,000 @ 8,50% / 25a | 9,66% | $202,917 | $24,283 | $756,000 | **8,11%** | **3,21%** (Alavancagem negativa) |\n\nNote o contraste entre o **Cenário B e o C**: ambos trazem taxa de `6,50%` e principal de `$2,100,000`, mas a carência de principal (IO) entrega **12,00% CoC** contra **7,55% CoC** com amortização em 25 anos (pois `$33,652` abatem saldo devedor em vez de virar caixa distribuível). Já no **Cenário D**, juros de `8,50%` derrubam o Cash-on-Cash para **3,21%** — menos da metade do Cap Rate do ativo.',
+        },
+        {
+          title: '3. A Lei da Constante Hipotecária: Quando a Dívida Ajuda ou Atrapalha',
+          content:
+            'Muitos iniciantes comparam o **Cap Rate (`8,11%`)** diretamente contra a **taxa nominal (`6,50%`)**, presumindo alavancagem positiva automática. Na prática, o efeito no caixa do 1º ano depende da **Constante Anual da Dívida (`Serviço Anual ÷ Valor do Empréstimo`)**, que soma juros e amortização:\n\n- **Alavancagem Positiva:** Ocorre quando `Cap Rate > Constante da Dívida` (Cenário B: `8,11% > 6,50%`, elevando o CoC para `12,00%`).\n- **Alavancagem Neutra:** Ocorre quando `Cap Rate ≈ Constante da Dívida` (Cenário C: `8,11% ≈ 8,10%`; somando `$56,000` de fechamento ao denominador, o CoC recua para `7,55%`, embora a amortização siga gerando patrimônio).\n- **Alavancagem Negativa:** Ocorre quando `Cap Rate < Constante da Dívida` (Cenário D: `8,11% < 9,66%`), risco frequente quando sobem as taxas de referência do Tesouro em [Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/).',
+        },
+        {
+          title: '4. O Que Nenhuma das Duas Métricas Captura Isoladamente',
+          content:
+            'Tanto o Cap Rate quanto o Cash-on-Cash do 1º ano são **retratos estáticos iniciais**. Nenhum dos dois mede:\n\n1. **CapEx Abaixo do NOI:** Trocas de telhado, equipamentos centrais ou benfeitorias para inquilinos consomem caixa real fora do NOI contábil.\n2. **Acúmulo de Patrimônio pela Amortização:** No Cenário C, `$33,652` do serviço anual reduzem o principal (`4,45%` sobre `$756,000` investidos) sem aparecer no CoC.\n3. **Crescimento Plurianual e Cap Rate de Saída:** Para avaliar valorização, refinanciamento e venda em 5 anos, combine essas métricas com nosso guia [Cash-on-Cash vs. IRR](https://crecalculators.com/pt/guides/cash-on-cash-vs-irr/).',
+        },
+        {
+          title: '5. Roteiro Prático de Triagem Conforme a Estratégia',
+          content:
+            'Comece sempre pelo **Cap Rate** na nossa [Calculadora de Cap Rate](https://crecalculators.com/pt/calculators/cap-rate/) para filtrar preços pedidos frente a comparáveis do submercado; em aquisições à vista ou contratos *triple-net* (NNN) estabilizados, o Cap Rate aproxima bem o retorno sem dívida.\n\nAssim que receber termos bancários reais, avalie o **Cash-on-Cash** na [Calculadora Cash-on-Cash](https://crecalculators.com/pt/calculators/cash-on-cash/) e no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/), confirmando folga positiva sob teste de estresse de `+100 bps` conforme o [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html).',
         },
       ],
       faqTitle: 'Perguntas Frequentes',
@@ -1180,24 +1405,44 @@ export const enrichmentGuidesByLocale: Record<
       subtitle: 'Roteiro completo sobre um edifício hipotético de 24 apartamentos conectando cada planilha, índice de crédito e teste de estresse.',
       sections: [
         {
-          title: 'Etapa 1: Auditar Rent Roll e T-12 para Definir o NOI Real',
+          title: 'Etapa 1: Triagem Inicial, Submercado e Modelo Base de 24 Unidades',
           content:
-            'No nosso edifício hipotético de **24 unidades a $2,800,000 ($116,667/unidade)**:\n- **Rent Roll:** 24 × $1,166,67/mês = **$336,000 GPI** (veja [Guia de Rent Roll](https://crecalculators.com/pt/guides/rent-roll-template/)).\n- **T-12 Normalizado:** Vacância de 5,0% (−$16,800) = **$319,200 EGI**; menos **$92,000 OpEx** (incluindo 5% gestão = $15,960) = **$227,200 NOI** (veja [Guia T-12](https://crecalculators.com/pt/guides/t12-operating-statement-noi-normalization/)).',
+            'A análise institucional multifamiliar segue uma ordem ascendente rigorosa: conferir contratos e despesas históricas primeiro, definir o preço sem dívida em seguida, dimensionar o financiamento pelos múltiplos limites bancários e estressar o fluxo de caixa do acionista por último. Avaliar um prédio pelo retorno projetado do Ano 3 sem auditar o primeiro dia é a forma mais rápida de pagar caro.\n\nEste guia pilar percorre um caso hipotético completo de **24 apartamentos suburbanos Classe B** (números educativos):\n\n- **Preço Pedido / Aquisição:** `$2,800,000` (`$116,667` por unidade)\n- **Aluguel Contratual Médio:** 24 unidades a `$1,166,67/mês` (`$336,000` de Receita Bruta Potencial anual)\n- **Dívida Sênior Alvo:** `75,0%` LTV (`$2,100,000`) a `6,50%` fixo e `25 anos` de amortização\n- **Custos de Fechamento e Reservas Iniciais:** `2,0%` do preço (`$56,000`), somando `$756,000` de capital próprio investido\n\nAntes de abrir a planilha, valide idade construtiva, medição individual de água/luz e comparáveis reais de locação em um raio de 1 a 3 milhas.',
         },
         {
-          title: 'Etapa 2: Validar Preço com Cap Rate e Sensibilidade',
+          title: 'Etapa 2: Auditoria do Rent Roll e Ocupação Econômica',
           content:
-            'Cap Rate de entrada = `$227,200 ÷ $2,800,000 = 8,11%`. Teste a sensibilidade na [Calculadora de Cap Rate](https://crecalculators.com/pt/calculators/cap-rate/) e no [Guia de Padrões de Cap Rate](https://crecalculators.com/pt/guides/cap-rate-benchmarks-by-city/).',
+            'Todo modelo confiável começa pela conferência unidade a unidade em vez de aceitar o resumo do vendedor. Aplique nosso [Modelo de Rent Roll Comercial](https://crecalculators.com/pt/guides/rent-roll-template/) para conciliar aluguéis vigentes, vencimentos, concessões e inadimplência com extratos bancários:\n\n1. **Apurar Receita Bruta Potencial (GPI):** 24 unidades × `$1,166,67/mês` × 12 = **$336,000** anuais, excluindo taxas eventuais.\n2. **Mapear Contratos MTM e Unidades Inoperantes:** Destaque renovações mês a mês, avisos de saída e unidades em reforma que demandam CapEx antes de gerar receita.\n3. **Aplicar Piso de Vacância Normalizada:** Mesmo se os últimos 90 dias apontarem `98%` de ocupação, adote **5,0% de vacância econômica e perdas (`−$16,800`)**, fixando a **Receita Bruta Efetiva (EGI) = $319,200**.\n\nDeixe qualquer ganho teórico de aluguel de mercado fora da EGI do primeiro dia.',
         },
         {
-          title: 'Etapa 3: Dimensionar Dívida (LTV, DSCR, Debt Yield e BER)',
+          title: 'Etapa 3: Normalização do T-12 e Ponte para o NOI Real',
           content:
-            'Pelos parâmetros de [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) e do [OCC Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html) a **6,50% / 25 anos**:\n- **75% LTV:** `$2,100,000` ($170,152 serviço anual).\n- **DSCR:** `1,34x` (acima de 1,25x).\n- **Debt Yield:** `10,82%` (na [Calculadora de Debt Yield](https://crecalculators.com/pt/calculators/debt-yield/)).\n- **Break-Even Ratio:** `82,13%` (78,0% ocupação de equilíbrio).',
+            'Em seguida, audite o demonstrativo T-12 com nosso [Guia de Normalização T-12](https://crecalculators.com/pt/guides/t12-operating-statement-noi-normalization/) e a [Calculadora de NOI](https://crecalculators.com/pt/calculators/noi/), corrigindo taxas omitidas e impostos prediais defasados:\n\n| Rubrica de Análise | T-12 Vendedor | Ajuste Analista | Modelo Normalizado Atual | Base por Unidade / % |\n|---|---|---|---|---|\n| **Receita Bruta Potencial (GPI)** | $336,000 | $0 | **$336,000** | $14,000/unid/ano |\n| **Vacância e Inadimplência** | −$6,720 (2,0%) | −$10,080 | **−$16,800 (5,0%)** | Piso obrigatório 5,0% |\n| **Receita Bruta Efetiva (EGI)** | **$329,280** | **−$10,080** | **$319,200** | $13,300/unid/ano |\n| Impostos Prediais Reavaliados | −$32,000 | −$3,000 | −$35,000 | Reavaliação pós-compra |\n| Seguros Predial e RC | −$14,500 | −$1,500 | −$16,000 | Cotação vigente no fechamento |\n| Reparos, Giro e Utilidades | −$29,540 | +$4,500 (telhado CapEx) | −$25,040 | $20k R&M + $5,040 utilidades |\n| Administração Externa (5,0%) | $0 (Autogestão) | −$15,960 | −$15,960 | 5,0% da EGI |\n| **Total Despesas Operacionais** | **−$76,040** | **−$15,960** | **−$92,000** | **Índice OpEx 28,8% ($3,833/unid)** |\n| **NOI Atual Verificado** | **$253,240** | **−$26,040** | **$227,200** | **Base de avaliação e dívida** |\n\nRemover `$26,040` de inflação contábil evita pagar mais de `$320,000` acima do valor justo a um Cap Rate de 8%. Além disso, programas como [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) deduzem `$250–$350/unidade` em reservas de reposição (`$6,000/ano`) abaixo do NOI ao apurar o DSCR.',
         },
         {
-          title: 'Etapa 4: Retorno sobre Caixa e Teste de Estresse',
+          title: 'Etapa 4: Avaliação por Cap Rate e Sensibilidade de ±75 bps',
           content:
-            'Capital total = `$756,000`; fluxo líquido = `$57,048` (**7,55% CoC**; veja [Cap Rate vs. Cash-on-Cash](https://crecalculators.com/pt/guides/cap-rate-vs-cash-on-cash-return/)). Sob estresse combinado (+100 bps para 7,50% e 10% vacância), o NOI cai para `$210,400`, o serviço sobe para `$186,226` e o DSCR recua para **1,13x**. Rode no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/).',
+            'Com o NOI verificado em **$227,200**, divida por `$2,800,000` para obter o **Cap Rate de entrada = 8,11%**. Compare esse retorno na [Calculadora de Cap Rate Multifamiliar](https://crecalculators.com/pt/calculators/multifamily-cap-rate/) e no [Guia de Padrões de Cap Rate](https://crecalculators.com/pt/guides/cap-rate-benchmarks-by-city/).\n\nAnalise a tabela de sensibilidade de ±75 bps na nossa [Calculadora de Cap Rate](https://crecalculators.com/pt/calculators/cap-rate/):\n\n- **Cap Rate 7,36% (−75 bps):** `$227,200 ÷ 0,0736 = $3,086,957` (`+$286,957` / `+10,2%`)\n- **Cap Rate 8,11% (Base Aplicada):** `$227,200 ÷ 0,08114 = $2,800,000` (`$0`)\n- **Cap Rate 8,86% (+75 bps):** `$227,200 ÷ 0,0886 = $2,564,334` (`−$235,666` / `−8,4%`)\n\nEm horizontes de 5 anos, projete o Cap Rate de saída ao menos **25–50 bps acima** do Cap Rate de entrada.',
+        },
+        {
+          title: 'Etapa 5: Dimensionar Dívida Sênior por LTV, DSCR e Debt Yield',
+          content:
+            'Seguindo os padrões de [Freddie Mac Optigo®](https://mf.freddiemac.com/docs/product/fixed_rate.pdf) (`1,25x` DCR mínimo, `75%–80%` LTV máximo) e o [OCC Commercial Real Estate Lending Handbook](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/index-commercial-real-estate-lending.html), o financiamento máximo corresponde ao **menor** de três limites simultâneos a **6,50% / 25 anos**:\n\n1. **Limite LTV (75,0%):** `$2,800,000 × 75% = $2,100,000` (parcela mensal **$14,179** / serviço anual **$170,152**, constante `8,10%`). Confira o cronograma na [Calculadora de Financiamento Multifamiliar](https://crecalculators.com/pt/calculators/apartment-building-mortgage/).\n2. **Limite DSCR (1,25x):** `$227,200 ÷ $170,152 = 1,34x` na [Calculadora de DSCR](https://crecalculators.com/pt/calculators/dscr/), superando o piso de `1,25x`.\n3. **Limite Debt Yield (ex.: 10,00% CMBS):** `$227,200 ÷ $2,100,000 = 10,82%` na [Calculadora de Debt Yield](https://crecalculators.com/pt/calculators/debt-yield/) (teto a `10,0%` seria `$2,272,000`).\n\nAqui restringe primeiro o **75% LTV ($2,100,000)**; contudo, se os juros subirem para `7,75%`, o DSCR `1,25x` reduziria o crédito máximo para **`$2,032,400` (`72,6%` LTV)**.',
+        },
+        {
+          title: 'Etapa 6: Retorno Cash-on-Cash, Ponto de Equilíbrio e Estresse Combinado',
+          content:
+            'Confirmada a dívida de `$2,100,000`, valide o retorno do capital próprio e a margem de segurança:\n\n- **Caixa Total Investido:** `$700,000` (25% entrada) + `$56,000` (`2,0%` fechamento e reservas) = **$756,000**.\n- **Fluxo Líquido e Cash-on-Cash:** `$227,200 − $170,152 = $57,048` → **7,55% Cash-on-Cash** (veja [Cap Rate vs. Cash-on-Cash](https://crecalculators.com/pt/guides/cap-rate-vs-cash-on-cash-return/) e [Calculadora Cash-on-Cash](https://crecalculators.com/pt/calculators/cash-on-cash/)).\n- **Índice de Equilíbrio (BER):** `($92,000 + $170,152) ÷ $319,200 = 82,13%` (**78,0% de ocupação de equilíbrio**) na [Calculadora de Índice de Equilíbrio](https://crecalculators.com/pt/calculators/break-even-ratio/).\n- **Teste de Estresse Duplo (+100 bps para 7,50% e 10% Vacância):** A EGI cai para `$302,400` e o NOI para **$210,400**; o serviço sobe para **$186,226**, comprimindo o DSCR para **1,13x** e preservando `$24,174` (`3,20%` CoC) de folga positiva. Rode toda a cadeia no [Deal Analyzer](https://crecalculators.com/pt/tools/deal-analyzer/).',
+        },
+        {
+          title: 'Etapa 7: Diligência Física/Jurídica e Regras de Renegociação',
+          content:
+            'Durante o período de inspeção, utilize nossa [Lista de Verificação de Análise CRE](https://crecalculators.com/pt/guides/commercial-real-estate-underwriting-checklist/) para auditar 100% dos contratos físicos, inspecionar telhado e esgoto, validar zoneamento municipal e fechar apólices definitivas antes de liberar contingências.\n\nCaso a vistoria aponte `$85,000` em reparos diferidos de cobertura ou caldeira, ou reajuste fiscal de `$6,000/ano` (`$74,000` de impacto ao Cap Rate de `8,11%`), aplique **renegociação dólar por dólar no preço ou crédito no fechamento** em vez de forçar premissas futuras.',
+        },
+        {
+          title: 'Etapa 8: Painel Final Go / No-Go das 24 Unidades',
+          content:
+            'Antes de apresentar a operação a sócios ou ao comitê bancário, consolide cada métrica verificada diante dos seus pisos de aprovação:\n\n| Indicador | Resultado Verificado (24 Unid.) | Piso Ilustrativo de Triagem | Status de Revisão |\n|---|---|---|---|\n| **NOI Atual Normalizado** | $227,200 ($9,467/unid) | Conciliado com T-12 e bancos | **Aprovado** (removidos $26,040) |\n| **Cap Rate de Entrada** | 8,11% (preço $2,800,000) | Spread positivo sobre 6,50% | **Aprovado** (+161 bps de margem) |\n| **Relação LTV** | 75,0% (empréstimo $2,100,000) | ≤ 75%–80% teto sênior | **Aprovado** (limite restritivo) |\n| **DSCR Amortizável (25a)** | 1,34x ($170,152 serviço) | ≥ 1,25x piso bancário | **Aprovado** (+0,09x de folga) |\n| **Debt Yield** | 10,82% | ≥ 9,5%–10,0% piso típico | **Aprovado** (+82 bps sobre 10%) |\n| **Cash-on-Cash Ano 1** | 7,55% ($57,048 fluxo) | Retorno positivo pós-custos | **Aprovado** (inclui $56k fechamento) |\n| **Índice de Equilíbrio (BER)** | 82,13% (78,0% ocupação) | ≤ 85,0% filtro conservador | **Aprovado** (22% margem vacância) |\n| **DSCR Estresse Combinado** | 1,13x (+100 bps, 10% vac.) | ≥ 1,00x piso de solvência | **Atenção** (travar juros e reservas) |\n\nComo o cenário base passa em todos os filtros iniciais, mas recua para **1,13x de DSCR** sob choque simultâneo de juros e vacância, o comprador disciplinado trava taxa fixa de longo prazo com reservas adequadas ou reduz levemente o preço ofertado.',
         },
       ],
       faqTitle: 'Perguntas Frequentes',

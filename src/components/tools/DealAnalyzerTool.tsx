@@ -932,12 +932,12 @@ export function DealAnalyzerTool({ locale }: Props) {
           <div aria-live="polite" className="lg:col-span-5 space-y-6">
             {/* Deal Health Banner */}
             <div className={`p-5 rounded-2xl border ${baseBadge.bg} space-y-2 transition-all`}>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   {t.ruleEvaluation}
                 </span>
-                <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap ${baseBadge.badge}`}>
-                  <BaseIcon className="w-3.5 h-3.5" />
+                <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap shrink-0 ${baseBadge.badge}`}>
+                  <BaseIcon className="w-3.5 h-3.5 shrink-0" />
                   {baseBadge.label}
                 </span>
               </div>
@@ -1090,12 +1090,12 @@ export function DealAnalyzerTool({ locale }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Base Case Card */}
             <div className="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-700 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
                 <div>
                   <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">{t.baseUnderwritingCase}</span>
                   <h4 className="text-base font-bold text-white">{t.initialParameters}</h4>
                 </div>
-                <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${baseBadge.badge}`}>
+                <span className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap shrink-0 ${baseBadge.badge}`}>
                   {baseBadge.label}
                 </span>
               </div>
@@ -1141,12 +1141,12 @@ export function DealAnalyzerTool({ locale }: Props) {
             {/* Stress Test Case Card */}
             <div className="bg-slate-800/80 rounded-xl p-5 border border-amber-500/40 space-y-4 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/10 rounded-bl-full pointer-events-none" />
-              <div className="flex items-center justify-between border-b border-slate-700 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
                 <div>
                   <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">{t.stressedScenario}</span>
                   <h4 className="text-base font-bold text-white">{t.stressedParameters}</h4>
                 </div>
-                <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${stressBadge.badge}`}>
+                <span className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap shrink-0 ${stressBadge.badge}`}>
                   {stressBadge.label}
                 </span>
               </div>

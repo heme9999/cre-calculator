@@ -91,12 +91,12 @@ export function DealAnalyzerPreview({ locale }: Props) {
             : 'bg-rose-50/90 border-rose-200/80 text-rose-950 shadow-[0_1px_2px_rgba(244,63,94,0.05)]'
         }`}
       >
-        <div className="flex items-center justify-between text-xs font-bold mb-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-1">
           <span className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
             {t.preview.diagnosticLabel}
           </span>
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs whitespace-nowrap shrink-0 ${
               current.healthStatus === 'green'
                 ? 'bg-emerald-600 text-white'
                 : current.healthStatus === 'yellow'
@@ -105,9 +105,9 @@ export function DealAnalyzerPreview({ locale }: Props) {
             }`}
           >
             {current.healthStatus === 'green' ? (
-              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+              <ShieldCheck className="w-3 h-3 shrink-0" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+              <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
             )}
             <span>{current.healthTitle}</span>
           </span>
