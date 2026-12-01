@@ -1,5 +1,6 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
+import { adsenseGuidesByLocale } from './adsenseGuides';
 import { LocaleContent } from './types';
 import { esNewGuides } from './newGuides';
 
@@ -656,6 +657,18 @@ export const esContent: LocaleContent = {
         question: '¿Por qué el sector de oficinas tiene Cap Rates más elevados que otros tipos de activos?',
         answer: 'El trabajo remoto e híbrido desde 2020 creó una fuerte bifurcación entre edificios Clase A trofeo con contratos corporativos largos y edificios suburbanos antiguos con alta vacancia, largos plazos de recolocación y elevados costos de adecuación de inquilinos (TI/CapEx).',
       },
+      {
+        question: '¿Con quién deben trabajar los inversionistas para comparar Cap Rates iniciales frente a transacciones comparables recientes?',
+        answer: 'Conviene contrastar los Cap Rates iniciales con corredores locales de inversión comercial, tasadores MAI y registros públicos de transmisiones y avalúo predial del condado, además de estudios publicados como [The Boulder Group Net Lease Reports](https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/).',
+      },
+      {
+        question: '¿Qué metodologías comparan mejor los Cap Rates y rendimientos entre distintas clases de activos?',
+        answer: 'La práctica institucional combina el NOI normalizado de los últimos 12 meses (T-12) dividido entre el precio de compra (Cap Rate inicial) frente al diferencial sobre el [Tesoro de EE. UU. a 10 años en Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/), junto con Yield on Cost para renovaciones y Debt Yield para crédito.',
+      },
+      {
+        question: '¿Cómo se comparan los Cap Rates del Sunbelt y el Medio Oeste frente a las ciudades costeras principales?',
+        answer: 'Las ciudades puerta de enlace costeras (Nivel 1) suelen cotizar con Cap Rates más comprimidos por su liquidez institucional, mientras que mercados Nivel 2 y 3 como Phoenix, Austin, Las Vegas, Atlanta, Indianapolis, Columbus, Kansas City, Philadelphia y Stockton suelen ofrecer rendimientos iniciales ilustrativos de 50 a 150+ pb más amplios.',
+      },
     ],
     dataSourcesTitle: 'Fuentes Primarias Verificadas y Referencias',
     methodologyTitle: 'Metodología y Alcance de los Datos',
@@ -872,6 +885,8 @@ export const esContent: LocaleContent = {
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.es.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.es.capRateVsCashOnCashGuide,
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.es.multifamilyUnderwritingGuide,
+  dscrTemplateStressGuide: adsenseGuidesByLocale.es.dscrTemplateStressGuide,
+  multifamilyTeardownGuide: adsenseGuidesByLocale.es.multifamilyTeardownGuide,
   guidesHub: {
     metaTitle: 'Guías de Inversión y Debida Diligencia Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologías profesionales de análisis de inversiones, puntos de referencia de Cap Rate y optimización de préstamos comerciales.',
@@ -942,6 +957,7 @@ export const esContent: LocaleContent = {
         readTime: '11 min de lectura',
       },
       ...enrichmentGuidesByLocale.es.hubItems,
+      ...adsenseGuidesByLocale.es.hubItems,
     ],
   },
 };

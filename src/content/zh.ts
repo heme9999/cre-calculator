@@ -1,5 +1,6 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
+import { adsenseGuidesByLocale } from './adsenseGuides';
 import { LocaleContent } from './types';
 import { zhNewGuides } from './newGuides';
 
@@ -736,6 +737,18 @@ export const zhContent: LocaleContent = {
         question: '为什么办公楼（Office）的区间比其他物业类型宽得多？',
         answer: '2020 年以来远程办公趋势造成了办公市场显著分化：拥有长期高信用租约的核心甲级写字楼仍能维持较低 Cap Rate，而老旧郊区办公楼因高空置率与高额装修免租补贴，交易 Cap Rate 大幅走阔。',
       },
+      {
+        question: '投资者应与谁合作，将进场 Cap Rate 与近期可比成交案例进行对标？',
+        answer: '投资者应向当地商业地产投资经纪人、持有 MAI 资质的评估师索取过去 3–6 个月的实际成交案例，并结合县级交易与税务评估记录，同时参考如 [The Boulder Group 净租赁研报](https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/) 等公开行业报告。',
+      },
+      {
+        question: '跨资产类别对比 Cap Rate 与收益率时，最规范的基准方法论是什么？',
+        answer: '机构标准做法是将经过 T-12 正常化调整后的年 NOI 除以收购总价计算进场 Cap Rate，再对照 [美联储 H.15 10 年期美国国债收益率](https://www.federalreserve.gov/releases/h15/) 计算风险利差，并结合增值改造的 Yield on Cost 与银行审贷的 Debt Yield 综合比较。',
+      },
+      {
+        question: '阳光地带与中西部都会区的 Cap Rate 与东西海岸核心门户城市有何差异？',
+        answer: '东西海岸一线门户城市因机构流动性高，Cap Rate 通常更紧；而凤凰城（Phoenix）、奥斯汀（Austin）、拉斯维加斯（Las Vegas）、亚特兰大（Atlanta）、印第安纳波利斯（Indianapolis）、哥伦布（Columbus）、堪萨斯城（Kansas City）、费城（Philadelphia）及斯托克顿（Stockton）等二三级都会区，通常存在约 50–150+ 个基点的示意收益率溢价。',
+      },
     ],
     dataSourcesTitle: '已核验一手来源与参考出处',
     methodologyTitle: '方法论与数据边界说明',
@@ -1010,6 +1023,8 @@ export const zhContent: LocaleContent = {
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.zh.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.zh.capRateVsCashOnCashGuide,
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.zh.multifamilyUnderwritingGuide,
+  dscrTemplateStressGuide: adsenseGuidesByLocale.zh.dscrTemplateStressGuide,
+  multifamilyTeardownGuide: adsenseGuidesByLocale.zh.multifamilyTeardownGuide,
   guidesHub: {
     metaTitle: '商业地产投资指南与实操框架 | CRE Tools',
     metaDescription: '全面的商业地产尽调、NOI重新估算、1031 Exchange流程、全美Cap Rate基准及DSCR华人贷款指南。',
@@ -1080,6 +1095,7 @@ export const zhContent: LocaleContent = {
         readTime: '11 分钟阅读',
       },
       ...enrichmentGuidesByLocale.zh.hubItems,
+      ...adsenseGuidesByLocale.zh.hubItems,
     ],
   },
 };

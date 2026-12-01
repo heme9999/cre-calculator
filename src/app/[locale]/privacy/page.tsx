@@ -30,6 +30,7 @@ const PRIVACY_COPY: Record<
     sec3Desc: string;
     sec4Title: string;
     sec4Desc: string;
+    extraSections: { id?: string; title: string; body: string }[];
   }
 > = {
   en: {
@@ -54,6 +55,34 @@ const PRIVACY_COPY: Record<
     sec4Title: '4. Advertising & Google AdSense Cookies',
     sec4Desc:
       'We partner with Google AdSense to serve advertisements when you visit our website. Google, as a third-party vendor, uses cookies (including the DoubleClick cookie) to serve ads based on your prior visits to our website or other websites on the internet. You may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or by visiting the Digital Advertising Alliance consumer choice portal at www.aboutads.info/choices.',
+    extraSections: [
+      {
+        id: 'cookie-choices',
+        title: '5. Interest-Based Advertising (IBA) & Consent Management (CMP)',
+        body:
+          'Third-party vendors, including Google, use cookies, web beacons, and similar identifiers to serve ads based on your prior visits to crecalculators.com or other websites. Google’s use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to visitors. Visitors located in the European Economic Area (EEA), the United Kingdom, and Switzerland are presented with a Google-certified Consent Management Platform (CMP) banner upon arrival so you can grant, customize, or refuse consent before personalized advertising cookies are set. Specifically, cookies and storage on this site fall into three categories: (a) strictly necessary localStorage keys for your language and saved deal scenarios; (b) Cloudflare network security cookies used strictly for bot mitigation and CDN routing; and (c) Google AdSense advertising cookies used for ad delivery, frequency capping, aggregated reporting, and—where consented—interest-based personalization. You can review or withdraw your consent at any time using the "Privacy & Cookie Settings" link in our site footer, adjust browser-level cookie blocking in Chrome, Safari, Edge, or Firefox, visit https://adssettings.google.com or https://www.aboutads.info/choices, or read Google’s partner disclosures at https://policies.google.com/technologies/partner-sites.',
+      },
+      {
+        title: '6. EEA, UK & Swiss Data Subject Rights (GDPR)',
+        body:
+          'Under the General Data Protection Regulation (GDPR) and UK GDPR, visitors in the EEA, UK, and Switzerland have the right to request access to, rectification of, erasure of, or restriction of processing concerning personal data, as well as the right to data portability and the right to object to processing. Because our financial calculators run 100% locally in your browser, we do not store your property underwriting inputs on our servers. Our legal basis for essential security and CDN delivery is legitimate interest, while advertising cookies rely strictly on your opt-in consent collected via our CMP.',
+      },
+      {
+        title: '7. U.S. State Privacy Rights (CCPA / CPRA)',
+        body:
+          'Residents of California and other applicable U.S. states have the right under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA) to know what categories of personal information are collected, request deletion of personal information, and opt out of the "sale" or "sharing" of personal information for cross-context behavioral advertising. We do not sell user lists or financial inputs. To opt out of third-party ad-tech cookie sharing, use the "Privacy & Cookie Settings" button in our footer or enable Global Privacy Control (GPC) in your browser.',
+      },
+      {
+        title: '8. Data Retention & Children’s Privacy',
+        body:
+          'Browser localStorage entries (such as saved calculator scenarios or language preferences) remain exclusively on your own device until you clear your browser data. Voluntary emails sent to our support inbox are retained only as long as necessary to resolve your inquiry and maintain audit records, typically no longer than 24 months. crecalculators.com is a professional commercial real estate modeling resource intended for adults (18+) and is not directed to children under 13 (or under 16 in the EEA); we do not knowingly collect personal information from minors.',
+      },
+      {
+        title: '9. Privacy Inquiries, Policy Updates & Data Controller Contact',
+        body:
+          'If you have questions about this Privacy Policy, third-party advertising cookie disclosures, or wish to exercise your statutory privacy rights under GDPR, UK GDPR, or CCPA/CPRA, please contact independent site operator Peter directly by email at mayday0064@gmail.com or via our /en/contact/ page. Please include your browser type and request details so we can assist promptly. We respond to verified privacy requests within 30 calendar days, and any material updates to this policy will be reflected on this page with an updated effective date.',
+      },
+    ],
   },
   zh: {
     metaTitle: '隐私政策 | CRE Calculators',
@@ -77,6 +106,34 @@ const PRIVACY_COPY: Record<
     sec4Title: '4. 广告服务与 Google AdSense Cookie 政策',
     sec4Desc:
       '我们与 Google AdSense 合作展示广告。Google 作为第三方供应商，使用 Cookie（包括 DoubleClick Cookie）根据您之前对本网站或互联网其他网站的访问记录向您投递广告。您可以随时访问 Google 广告设置中心（https://adssettings.google.com）或访问数字广告联盟退出页面 www.aboutads.info/choices 选择停用个性化广告。',
+    extraSections: [
+      {
+        id: 'cookie-choices',
+        title: '5. 基于兴趣的个性化广告（IBA）与同意管理平台（CMP）',
+        body:
+          '包括 Google 在内的第三方供应商会使用 Cookie、网络信标及类似标识符，根据您此前访问 crecalculators.com 或其他网站的记录向您展示广告。对于来自欧洲经济区（EEA）、英国与瑞士的访客，本站通过经 Google 认证的同意管理平台（CMP）弹窗征求您的明确同意；在您授予同意前，不会启用个性化广告跟踪 Cookie。您可随时点击页脚的「隐私与 Cookie 设置」撤回或修改偏好，也可访问 https://adssettings.google.com、https://www.aboutads.info/choices 或查阅 https://policies.google.com/technologies/partner-sites。',
+      },
+      {
+        title: '6. 欧盟、英国与瑞士访客权利（GDPR）',
+        body:
+          '根据《通用数据保护条例》（GDPR / UK GDPR），相关地区用户享有访问、更正、删除、限制处理、数据可携及反对处理的权利。由于本站所有地产财务计算均 100% 在您的浏览器本地执行，我们的服务器不存储您的物业测算参数。基础网络安全防护基于合法利益原则，广告类 Cookie 则严格以您在 CMP 中的授权同意为法律基础。',
+      },
+      {
+        title: '7. 美国各州隐私权利（CCPA / CPRA）',
+        body:
+          '加利福尼亚州及其他适用州居民依据 CCPA/CPRA 享有知情权、删除权，以及拒绝为跨情境行为广告目的“出售”或“共享”个人信息的权利。本站绝不出售任何用户名单或财务测算数据；如需退出第三方广告 Cookie 共享，请使用页脚「隐私与 Cookie 设置」或在浏览器中开启全局隐私控制（GPC）。',
+      },
+      {
+        title: '8. 数据保留期限与未成年人保护',
+        body:
+          '保存在浏览器 localStorage 中的偏好设置与本地测算记录仅留存于您的个人设备，直至您手动清除浏览器缓存。您主动发送至联系邮箱的反馈邮件仅在解决咨询所需期限内保留（通常不超过 24 个月）。本站面向年满 18 周岁的商业地产从业者与投资者，不面向 13 周岁（或欧洲经济区 16 周岁）以下未成年人提供服务，亦不会故意收集未成年人信息。',
+      },
+      {
+        title: '9. 隐私事务联系方式',
+        body:
+          '如您对本隐私政策、Cookie 使用或个人数据权利有任何疑问，请直接发送邮件至独立维护者 Peter 的核验邮箱 mayday0064@gmail.com，或通过 /zh/contact/ 页面提交。我们将在收到核实请求后的 30 个自然日内予以答复。',
+      },
+    ],
   },
   es: {
     metaTitle: 'Política de Privacidad | CRE Calculators',
@@ -100,6 +157,34 @@ const PRIVACY_COPY: Record<
     sec4Title: '4. Publicidad y Cookies de Google AdSense',
     sec4Desc:
       'Nos asociamos con Google AdSense para publicar anuncios cuando visita nuestro sitio web. Google, como proveedor externo, utiliza cookies (incluida la cookie de DoubleClick) para publicar anuncios basados en sus visitas previas a este u otros sitios web de Internet. Puede inhabilitar la publicidad personalizada accediendo a la Configuración de anuncios de Google (https://adssettings.google.com) o visitando el portal de la Digital Advertising Alliance en www.aboutads.info/choices.',
+    extraSections: [
+      {
+        id: 'cookie-choices',
+        title: '5. Publicidad Basada en Intereses (IBA) y Gestión de Consentimiento (CMP)',
+        body:
+          'Proveedores externos, incluido Google, utilizan cookies y balizas web para mostrar anuncios según sus visitas anteriores a crecalculators.com u otros sitios. Para visitantes del Espacio Económico Europeo (EEE), Reino Unido y Suiza, mostramos un banner de Plataforma de Gestión de Consentimiento (CMP) certificada por Google antes de activar cookies publicitarias personalizadas. Puede revisar o revocar su consentimiento en cualquier momento desde el enlace "Preferencias de Privacidad y Cookies" en el pie de página, en https://adssettings.google.com, en https://www.aboutads.info/choices o consultar https://policies.google.com/technologies/partner-sites.',
+      },
+      {
+        title: '6. Derechos de los Usuarios en el EEE, Reino Unido y Suiza (RGPD / GDPR)',
+        body:
+          'Conforme al RGPD, los usuarios del EEE, Reino Unido y Suiza tienen derecho a solicitar acceso, rectificación, supresión o limitación del tratamiento, así como portabilidad y oposición. Dado que nuestras calculadoras se ejecutan al 100% en su navegador, no almacenamos sus cifras inmobiliarias en servidores. La seguridad CDN se basa en interés legítimo y las cookies publicitarias dependen estrictamente de su consentimiento mediante la CMP.',
+      },
+      {
+        title: '7. Derechos de Privacidad Estatales en EE. UU. (CCPA / CPRA)',
+        body:
+          'Los residentes de California y otros estados aplicables tienen derecho bajo CCPA/CPRA a conocer qué categorías de datos se recopilan, solicitar su eliminación y oponerse a la venta o intercambio para publicidad conductual entre contextos. No vendemos listas de usuarios ni datos financieros; puede gestionar sus preferencias en el pie de página o mediante Global Privacy Control (GPC).',
+      },
+      {
+        title: '8. Conservación de Datos y Privacidad de Menores',
+        body:
+          'Las entradas de localStorage permanecen únicamente en su dispositivo hasta que borre los datos del navegador. Los correos enviados voluntariamente a soporte se conservan solo el tiempo necesario para atender su consulta (habitualmente no más de 24 meses). crecalculators.com está dirigido a adultos (18+) y no a menores de 13 años (o menores de 16 en el EEE).',
+      },
+      {
+        title: '9. Contacto sobre Privacidad',
+        body:
+          'Si tiene consultas sobre esta Política de Privacidad o desea ejercer sus derechos, escriba directamente al operador independiente Peter a mayday0064@gmail.com o mediante /es/contact/. Respondemos a solicitudes verificadas dentro de los 30 días naturales.',
+      },
+    ],
   },
   pt: {
     metaTitle: 'Política de Privacidade | CRE Calculators',
@@ -123,6 +208,34 @@ const PRIVACY_COPY: Record<
     sec4Title: '4. Publicidade e Cookies do Google AdSense',
     sec4Desc:
       'Utilizamos o Google AdSense para exibir anúncios quando você visita nosso site. O Google, como fornecedor terceiro, utiliza cookies (incluindo o cookie DoubleClick) para veicular anúncios com base em visitas anteriores a este ou a outros sites na internet. Você pode optar por desativar a publicidade personalizada visitando as Configurações de Anúncios do Google (https://adssettings.google.com) ou através do portal da Digital Advertising Alliance em www.aboutads.info/choices.',
+    extraSections: [
+      {
+        id: 'cookie-choices',
+        title: '5. Publicidade Baseada em Interesses (IBA) e Gestão de Consentimento (CMP)',
+        body:
+          'Fornecedores terceiros, incluindo o Google, utilizam cookies e identificadores semelhantes para veicular anúncios com base em visitas anteriores ao crecalculators.com ou a outros sites. Para visitantes do Espaço Econômico Europeu (EEE), Reino Unido e Suíça, exibimos um banner de Plataforma de Gestão de Consentimento (CMP) certificada pelo Google antes de definir cookies de publicidade personalizada. Você pode revisar ou revogar seu consentimento a qualquer momento pelo link "Preferências de Privacidade e Cookies" no rodapé, em https://adssettings.google.com, em https://www.aboutads.info/choices ou consultar https://policies.google.com/technologies/partner-sites.',
+      },
+      {
+        title: '6. Direitos dos Titulares no EEE, Reino Unido e Suíça (GDPR)',
+        body:
+          'Nos termos do GDPR e UK GDPR, visitantes dessas regiões têm direito de acesso, retificação, exclusão, restrição, portabilidade e oposição ao tratamento. Como nossas calculadoras executam 100% localmente no navegador, não armazenamos seus dados imobiliários em servidores. A proteção de rede baseia-se em interesse legítimo, enquanto os cookies publicitários dependem exclusivamente do seu consentimento opt-in via CMP.',
+      },
+      {
+        title: '7. Direitos de Privacidade nos EUA (CCPA / CPRA)',
+        body:
+          'Residentes da Califórnia e outros estados aplicáveis têm direito, sob a CCPA/CPRA, de saber quais categorias de dados são coletadas, solicitar exclusão e optar por não compartilhar dados para publicidade comportamental. Não vendemos listas de usuários nem dados financeiros; utilize o link no rodapé ou o sinal Global Privacy Control (GPC) do seu navegador.',
+      },
+      {
+        title: '8. Retenção de Dados e Privacidade de Menores',
+        body:
+          'Os registros de localStorage permanecem exclusivamente no seu dispositivo até você limpar os dados do navegador. E-mails enviados voluntariamente ao suporte são mantidos apenas pelo prazo necessário para resolver sua solicitação (normalmente até 24 meses). O crecalculators.com destina-se a adultos (18+) e não é voltado a menores de 13 anos (ou menores de 16 no EEE).',
+      },
+      {
+        title: '9. Contato sobre Privacidade',
+        body:
+          'Para dúvidas sobre esta Política de Privacidade ou exercício de direitos, entre em contato diretamente com o operador independente Peter pelo e-mail mayday0064@gmail.com ou pela página /pt/contact/. Respondemos a solicitações verificadas em até 30 dias corridos.',
+      },
+    ],
   },
 };
 
@@ -191,6 +304,17 @@ export default async function PrivacyPage({ params }: PageProps) {
           <h2 className="text-base font-bold text-slate-900">{copy.sec4Title}</h2>
           <p className="text-slate-600">{copy.sec4Desc}</p>
         </section>
+
+        {copy.extraSections.map((sec) => (
+          <section
+            key={sec.title}
+            id={sec.id}
+            className="bg-white rounded-2xl p-6 border border-slate-200 space-y-3"
+          >
+            <h2 className="text-base font-bold text-slate-900">{sec.title}</h2>
+            <p className="text-slate-600">{sec.body}</p>
+          </section>
+        ))}
       </div>
     </article>
   );

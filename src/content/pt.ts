@@ -1,5 +1,6 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
+import { adsenseGuidesByLocale } from './adsenseGuides';
 import { LocaleContent } from './types';
 import { ptNewGuides } from './newGuides';
 
@@ -656,6 +657,18 @@ export const ptContent: LocaleContent = {
         question: 'Por que edifícios de escritórios possuem Cap Rates mais altos do que outros tipos de imóveis?',
         answer: 'A consolidação do trabalho remoto e híbrido desde 2020 criou forte bifurcação entre edifícios Classe A de primeira linha com contratos corporativos longos e imóveis suburbanos antigos com alta vacância e elevados custos de adequação (TI/CapEx).',
       },
+      {
+        question: 'Com quem os investidores devem trabalhar para comparar Cap Rates iniciais com transações comparáveis recentes?',
+        answer: 'Os investidores devem validar os Cap Rates iniciais com corretores locais de investimento comercial, avaliadores credenciados e registros tributários e de escrituras do condado, além de relatórios publicados como [The Boulder Group Net Lease Reports](https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/).',
+      },
+      {
+        question: 'Quais metodologias comparam melhor Cap Rates e retornos entre diferentes classes de ativos?',
+        answer: 'O padrão institucional combina o NOI normalizado dos últimos 12 meses (T-12) dividido pelo preço de aquisição (Cap Rate inicial) com o prêmio sobre o [Tesouro dos EUA de 10 anos no Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/), além de Yield on Cost para reformas e Debt Yield para crédito.',
+      },
+      {
+        question: 'Como os Cap Rates do Sunbelt e do Meio-Oeste se comparam às cidades costeiras de entrada?',
+        answer: 'Metrópoles costeiras de entrada (Nível 1) tendem a operar com Cap Rates mais comprimidos pela liquidez institucional, enquanto praças de Nível 2 e 3 como Phoenix, Austin, Las Vegas, Atlanta, Indianapolis, Columbus, Kansas City, Philadelphia e Stockton costumam apresentar retornos iniciais ilustrativos de 50 a 150+ bps maiores.',
+      },
     ],
     dataSourcesTitle: 'Fontes Primárias Verificadas e Referências',
     methodologyTitle: 'Metodologia e Escopo das Informações',
@@ -872,6 +885,8 @@ export const ptContent: LocaleContent = {
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.pt.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.pt.capRateVsCashOnCashGuide,
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.pt.multifamilyUnderwritingGuide,
+  dscrTemplateStressGuide: adsenseGuidesByLocale.pt.dscrTemplateStressGuide,
+  multifamilyTeardownGuide: adsenseGuidesByLocale.pt.multifamilyTeardownGuide,
   guidesHub: {
     metaTitle: 'Guias de Investimento Imobiliário Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologias profissionais de análise de risco, parâmetros de Cap Rate e estruturação de empréstimos comerciais.',
@@ -942,6 +957,7 @@ export const ptContent: LocaleContent = {
         readTime: '11 min de leitura',
       },
       ...enrichmentGuidesByLocale.pt.hubItems,
+      ...adsenseGuidesByLocale.pt.hubItems,
     ],
   },
 };

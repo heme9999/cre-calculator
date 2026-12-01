@@ -60,6 +60,7 @@ export interface UiTranslations {
     contactUs: string;
     privacy: string;
     terms: string;
+    cookieSettings: string;
     disclaimer: string;
   };
   capRateCalc: {
@@ -214,6 +215,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       contactUs: 'Contact Us',
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
+      cookieSettings: 'Privacy & Cookie Settings',
       disclaimer: 'Disclaimer: The tools and information on this site are provided for financial estimation purposes only and do not constitute legal, tax, or professional investment advice. Always consult a qualified CPA or licensed real estate attorney before executing transactions.',
     },
     capRateCalc: {
@@ -366,6 +368,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       contactUs: '联系我们',
       privacy: '隐私政策',
       terms: '服务条款',
+      cookieSettings: '隐私与 Cookie 设置',
       disclaimer: '免责声明：本站所有计算器与示例仅供财务估算与参考，不构成任何法律、税务或专业投资建议。商业地产投资具有风险，决策前请咨询注册会计师（CPA）及专业执业律师。',
     },
     capRateCalc: {
@@ -518,6 +521,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       contactUs: 'Contacto',
       privacy: 'Política de Privacidad',
       terms: 'Términos de Uso',
+      cookieSettings: 'Preferencias de Privacidad y Cookies',
       disclaimer: 'Descargo de responsabilidad: Todas las calculadoras y ejemplos en este sitio se ofrecen únicamente con fines de estimación financiera y no constituyen asesoramiento legal, fiscal o de inversión profesional. Siempre consulte a un contador público certificado (CPA) o abogado calificado antes de tomar decisiones.',
     },
     capRateCalc: {
@@ -670,6 +674,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       contactUs: 'Contato',
       privacy: 'Política de Privacidade',
       terms: 'Termos de Uso',
+      cookieSettings: 'Preferências de Privacidade e Cookies',
       disclaimer: 'Aviso Legal: Todas as calculadoras e exemplos neste site são fornecidos apenas para fins de estimativa financeira e não constituem consultoria jurídica, tributária ou de investimento profissional. Sempre consulte um contador certificado (CPA) ou advogado antes de fechar negócios.',
     },
     capRateCalc: {

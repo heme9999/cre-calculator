@@ -207,5 +207,7 @@ export interface LocaleContent {
   t12NoiNormalizationGuide: ArticleGuideContent;
   capRateVsCashOnCashGuide: ArticleGuideContent;
   multifamilyUnderwritingGuide: ArticleGuideContent;
+  dscrTemplateStressGuide: ArticleGuideContent;
+  multifamilyTeardownGuide: ArticleGuideContent;
   guidesHub: GuidesHubPageContent;
 }

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getContent } from '@/content';
 import { Building2, ShieldAlert } from 'lucide-react';
 import { getUiTranslations } from '@/lib/translations';
+import { resolveLocale } from '@/lib/constants';
+import { PrivacyConsentButton } from '@/components/common/PrivacyConsentButton';
 
 interface FooterProps {
   locale: string;
@@ -177,6 +179,9 @@ export function Footer({ locale }: FooterProps) {
                 <Link href={`/${locale}/terms/`} className="hover:text-emerald-400 transition-colors">
                   {t.footer.terms}
                 </Link>
+              </li>
+              <li>
+                <PrivacyConsentButton locale={resolveLocale(locale)} label={t.footer.cookieSettings} />
               </li>
             </ul>
           </div>

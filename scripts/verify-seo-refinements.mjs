@@ -124,6 +124,8 @@ const MULTILINGUAL_CORE_PATHS = new Set([
   '/guides/t12-operating-statement-noi-normalization/',
   '/guides/cap-rate-vs-cash-on-cash-return/',
   '/guides/how-to-underwrite-a-multifamily-deal/',
+  '/guides/dscr-calculator-excel-template-and-lender-stress-test/',
+  '/guides/multifamily-deal-teardown-2-8m-base-vs-stress/',
   '/calculators/multifamily-cap-rate/',
   '/calculators/industrial-cap-rate/',
   '/calculators/self-storage-cap-rate/',

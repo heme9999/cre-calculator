@@ -1,5 +1,6 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
+import { adsenseGuidesByLocale } from './adsenseGuides';
 import { LocaleContent } from './types';
 import { enNewGuides } from './newGuides';
 
@@ -734,6 +735,18 @@ export const enContent: LocaleContent = {
         question: "Why is office so much wider than other property types?",
         answer: "Remote and hybrid work shifts since 2020 created sharp bifurcation between prime Class A office properties with long-term credit leases and older suburban buildings facing high vacancy, lease-up downtime, and heavy tenant improvement capital costs.",
       },
+      {
+        question: "Who should investors work with to benchmark going-in cap rates against recent comparable transactions?",
+        answer: "Investors should cross-check going-in cap rates with local commercial investment-sales brokers, MAI-designated appraisers, and recent county property transfer and tax assessment records, alongside published national research such as [The Boulder Group Net Lease Reports](https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/).",
+      },
+      {
+        question: "Which benchmark methodologies best compare cap rates and yields across asset classes today?",
+        answer: "Standard institutional comparison pairs trailing 12-month (T-12) normalized NOI divided by unadjusted purchase price (going-in cap rate) with a spread over the [10-Year U.S. Treasury yield on Federal Reserve H.15](https://www.federalreserve.gov/releases/h15/), plus Yield on Cost for value-add deals and Debt Yield for lender sizing.",
+      },
+      {
+        question: "How do cap rates in Sunbelt and Midwest metros compare with coastal gateway cities?",
+        answer: "Coastal gateway cities (Tier 1) typically trade at tighter cap rates due to institutional liquidity, whereas Tier 2 Sunbelt and Midwest metros such as Phoenix, Austin, Las Vegas, Atlanta, Indianapolis, Columbus, Kansas City, Philadelphia, and Stockton generally offer 50 to 150+ bps wider illustrative going-in yields depending on asset class and submarket.",
+      },
     ],
     dataSourcesTitle: 'Verified Primary Sources & References',
     methodologyTitle: 'Methodology & Data Limitations',
@@ -950,6 +963,8 @@ export const enContent: LocaleContent = {
   t12NoiNormalizationGuide: enrichmentGuidesByLocale.en.t12NoiNormalizationGuide,
   capRateVsCashOnCashGuide: enrichmentGuidesByLocale.en.capRateVsCashOnCashGuide,
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.en.multifamilyUnderwritingGuide,
+  dscrTemplateStressGuide: adsenseGuidesByLocale.en.dscrTemplateStressGuide,
+  multifamilyTeardownGuide: adsenseGuidesByLocale.en.multifamilyTeardownGuide,
   guidesHub: {
     metaTitle: "Commercial Real Estate Guides & Frameworks | CRE Tools",
     metaDescription: "Practical, step-by-step guides on commercial real estate underwriting, NOI estimation, 1031 exchanges, and market cap rate benchmarks.",
@@ -1020,6 +1035,7 @@ export const enContent: LocaleContent = {
         readTime: "11 min read",
       },
       ...enrichmentGuidesByLocale.en.hubItems,
+      ...adsenseGuidesByLocale.en.hubItems,
     ],
   },
 };

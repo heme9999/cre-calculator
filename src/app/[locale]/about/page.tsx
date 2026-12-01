@@ -126,12 +126,12 @@ export default async function AboutPage({ params }: PageProps) {
           </h2>
           <p>
             {isZh
-              ? '全站 14 个专项计算器与综合尽调工具 Deal Analyzer 均 100% 在您的浏览器本地通过前端 JavaScript 运行。使用全站工具无需注册账号、无需登录、也没有付费墙。您输入的买价、租金明细、运营费用与贷款条件不会上传至任何后台数据库；可选的“链接分享”（URL Hash 编码）与 CSV / PDF 导出功能也完全在您的本地设备中生成。'
+              ? '全站 16 个专项计算器与综合尽调工具 Deal Analyzer 均 100% 在您的浏览器本地通过前端 JavaScript 运行。使用全站工具无需注册账号、无需登录、也没有付费墙。您输入的买价、租金明细、运营费用与贷款条件不会上传至任何后台数据库；可选的“链接分享”（URL Hash 编码）与 CSV / PDF 导出功能也完全在您的本地设备中生成。'
               : isEs
-              ? 'Las 14 calculadoras especializadas y la herramienta Deal Analyzer se ejecutan al 100% en su navegador mediante JavaScript local. No requieren cuentas, registros ni muros de pago. Sus precios de compra, rentas, gastos y condiciones de deuda nunca se envían a una base de datos remota; las funciones opcionales para compartir enlaces (mediante hash en la URL) y exportar en CSV o PDF también se procesan localmente.'
+              ? 'Las 16 calculadoras especializadas y la herramienta Deal Analyzer se ejecutan al 100% en su navegador mediante JavaScript local. No requieren cuentas, registros ni muros de pago. Sus precios de compra, rentas, gastos y condiciones de deuda nunca se envían a una base de datos remota; las funciones opcionales para compartir enlaces (mediante hash en la URL) y exportar en CSV o PDF también se procesan localmente.'
               : isPt
-              ? 'Todas as 14 calculadoras especializadas e a ferramenta Deal Analyzer rodam 100% no seu navegador via JavaScript local. Não há cadastro, login ou paywall. Seus valores de compra, receitas, despesas e parâmetros de financiamento nunca são enviados para bancos de dados remotos; os recursos opcionais de compartilhamento por link (hash na URL) e exportação em CSV ou PDF também são gerados localmente.'
-              : 'All 14 specialized calculators and the Deal Analyzer suite execute 100% client-side in your browser using JavaScript. There are no user accounts, logins, or paywalls. Purchase prices, rent rolls, expense assumptions, and loan terms stay on your device and are never transmitted to a server database. Optional share links (encoded in the URL hash) and CSV or PDF exports are likewise generated locally in your browser.'}
+              ? 'Todas as 16 calculadoras especializadas e a ferramenta Deal Analyzer rodam 100% no seu navegador via JavaScript local. Não há cadastro, login ou paywall. Seus valores de compra, receitas, despesas e parâmetros de financiamento nunca são enviados para bancos de dados remotos; os recursos opcionais de compartilhamento por link (hash na URL) e exportação em CSV ou PDF também são gerados localmente.'
+              : 'All 16 specialized calculators and the Deal Analyzer suite execute 100% client-side in your browser using JavaScript. There are no user accounts, logins, or paywalls. Purchase prices, rent rolls, expense assumptions, and loan terms stay on your device and are never transmitted to a server database. Optional share links (encoded in the URL hash) and CSV or PDF exports are likewise generated locally in your browser.'}
           </p>
         </section>
 
@@ -209,12 +209,12 @@ export default async function AboutPage({ params }: PageProps) {
           </h2>
           <p className="text-amber-900 text-xs sm:text-sm leading-relaxed">
             {isZh
-              ? '除“买房 vs 租房”多期持有对比与贷款摊销气球贷明细外，本站核心计算器主要聚焦单年度稳态筛选指标（Cap Rate、NOI、Cash-on-Cash、DSCR、BER），并不提供多年期现金流折现（IRR / DCF）建模。本站纯属独立计算工具，不是房地产经纪公司、放贷机构、税务师或投资顾问；页面任何测算结果均不构成税务、法律或投资建议。'
+              ? '除独立的 5 年期 IRR 计算器、“买房 vs 租房”多期持有对比与贷款摊销气球贷明细外，本站其余核心计算器主要聚焦单年度稳态与增值改造筛选指标（Cap Rate、NOI、Cash-on-Cash、DSCR、Debt Yield、Yield on Cost 与 BER），定位为轻量级承销初筛而非多层次机构级复杂 DCF 建模软件。本站纯属独立计算工具，不是房地产经纪公司、放贷机构、税务师或投资顾问；页面任何测算结果均不构成税务、法律或投资建议。'
               : isEs
-              ? 'Salvo la comparativa plurianual de compra frente a arrendamiento y las tablas de amortización, nuestras herramientas se centran en métricas estabilizadas de primer año (Cap Rate, NOI, flujo de caja sobre efectivo, DSCR y BER) y no realizan proyecciones DCF plurianuales ni cálculo de TIR (IRR). Este sitio no es una correduría, prestamista ni firma de asesoría fiscal, legal o de inversión.'
+              ? 'Además de la calculadora independiente de TIR (IRR a 5 años), la comparativa plurianual de compra frente a arrendamiento y las tablas de amortización, el resto de nuestras herramientas se centran en métricas estabilizadas de primer año y Yield on Cost (Cap Rate, NOI, flujo de caja sobre efectivo, DSCR, Debt Yield y BER) como filtro preliminar en lugar de software institucional DCF complejo. Este sitio no es una correduría, prestamista ni firma de asesoría fiscal, legal o de inversión.'
               : isPt
-              ? 'Com exceção da comparação plurianual entre comprar e alugar e das tabelas de amortização, nossas ferramentas focam em métricas estabilizadas de primeiro ano (Cap Rate, NOI, retorno sobre caixa, DSCR e BER) e não realizam modelagem DCF plurianual nem cálculo de TIR (IRR). Este site não é corretora, instituição financeira nem consultoria tributária, jurídica ou de investimentos.'
-              : 'Except for multi-year Buy-vs-Lease comparisons and amortization/balloon schedules, our calculators focus on stabilized Year-1 screening metrics (Cap Rate, NOI, Cash-on-Cash, DSCR, and Break-Even Ratio) rather than multi-year DCF or IRR modeling. This site is a calculation tool — not a brokerage, lender, CPA, or advisory service — and nothing here is tax, legal, or investment advice.'}
+              ? 'Além da calculadora independente de TIR (IRR em 5 anos), da comparação plurianual entre comprar e alugar e das tabelas de amortização, nossas demais ferramentas concentram-se em métricas estabilizadas de primeiro ano e Yield on Cost (Cap Rate, NOI, retorno sobre caixa, DSCR, Debt Yield e BER) para triagem preliminar, e não como software institucional complexo de fluxo de caixa descontado. Este site não é corretora, instituição financeira nem consultoria tributária, jurídica ou de investimentos.'
+              : 'Alongside our standalone 5-Year IRR Calculator, multi-year Buy-vs-Lease comparisons, and amortization/balloon schedules, our remaining calculators focus on stabilized Year-1 and value-add Yield-on-Cost screening metrics (Cap Rate, NOI, Cash-on-Cash, DSCR, Debt Yield, and Break-Even Ratio) rather than complex multi-tranche institutional DCF software. This site is a calculation tool — not a brokerage, lender, CPA, or advisory service — and nothing here is tax, legal, or investment advice.'}
           </p>
         </section>
 
@@ -226,12 +226,12 @@ export default async function AboutPage({ params }: PageProps) {
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
               {isZh
-                ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎通过联系页面向我们反馈。'
+                ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎发送邮件至 mayday0064@gmail.com 或通过联系页面向我们反馈。'
                 : isEs
-                ? 'Si encuentra algún error en fórmulas, cifras o enlaces, sus comentarios son bienvenidos en nuestra página de contacto.'
+                ? 'Si encuentra algún error en fórmulas, cifras o enlaces, puede escribir a mayday0064@gmail.com o enviarnos sus comentarios en nuestra página de contacto.'
                 : isPt
-                ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, seu feedback é bem-vindo na página de contato.'
-                : 'If you spot an error in any formula, worked example, or source link, corrections and suggestions are welcome on the Contact page.'}
+                ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, escreva para mayday0064@gmail.com ou envie sua mensagem na página de contato.'
+                : 'If you spot an error in any formula, worked example, or source link, write to mayday0064@gmail.com or submit corrections on the Contact page.'}
             </p>
           </div>
           <Link

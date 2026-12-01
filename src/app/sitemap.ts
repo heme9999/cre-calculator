@@ -15,7 +15,9 @@ function getLastModified(url: string): Date {
     url.includes('/guides/rent-roll-template/') ||
     url.includes('/guides/t12-operating-statement-noi-normalization/') ||
     url.includes('/guides/cap-rate-vs-cash-on-cash-return/') ||
-    url.includes('/guides/how-to-underwrite-a-multifamily-deal/')
+    url.includes('/guides/how-to-underwrite-a-multifamily-deal/') ||
+    url.includes('/guides/dscr-calculator-excel-template-and-lender-stress-test/') ||
+    url.includes('/guides/multifamily-deal-teardown-2-8m-base-vs-stress/')
   ) {
     return new Date('2026-12-01T05:00:00.000Z');
   }
@@ -118,6 +120,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/guides/t12-operating-statement-noi-normalization/`,
     `${SITE_URL}/en/guides/cap-rate-vs-cash-on-cash-return/`,
     `${SITE_URL}/en/guides/how-to-underwrite-a-multifamily-deal/`,
+    `${SITE_URL}/en/guides/dscr-calculator-excel-template-and-lender-stress-test/`,
+    `${SITE_URL}/en/guides/multifamily-deal-teardown-2-8m-base-vs-stress/`,
     `${SITE_URL}/en/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/en/calculators/industrial-cap-rate/`,
     `${SITE_URL}/en/calculators/self-storage-cap-rate/`,
@@ -166,6 +170,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/guides/t12-operating-statement-noi-normalization/`,
     `${SITE_URL}/zh/guides/cap-rate-vs-cash-on-cash-return/`,
     `${SITE_URL}/zh/guides/how-to-underwrite-a-multifamily-deal/`,
+    `${SITE_URL}/zh/guides/dscr-calculator-excel-template-and-lender-stress-test/`,
+    `${SITE_URL}/zh/guides/multifamily-deal-teardown-2-8m-base-vs-stress/`,
     `${SITE_URL}/zh/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/zh/calculators/industrial-cap-rate/`,
     `${SITE_URL}/zh/calculators/self-storage-cap-rate/`,
@@ -214,6 +220,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/guides/t12-operating-statement-noi-normalization/`,
     `${SITE_URL}/es/guides/cap-rate-vs-cash-on-cash-return/`,
     `${SITE_URL}/es/guides/how-to-underwrite-a-multifamily-deal/`,
+    `${SITE_URL}/es/guides/dscr-calculator-excel-template-and-lender-stress-test/`,
+    `${SITE_URL}/es/guides/multifamily-deal-teardown-2-8m-base-vs-stress/`,
     `${SITE_URL}/es/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/es/calculators/industrial-cap-rate/`,
     `${SITE_URL}/es/calculators/self-storage-cap-rate/`,
@@ -262,6 +270,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/guides/t12-operating-statement-noi-normalization/`,
     `${SITE_URL}/pt/guides/cap-rate-vs-cash-on-cash-return/`,
     `${SITE_URL}/pt/guides/how-to-underwrite-a-multifamily-deal/`,
+    `${SITE_URL}/pt/guides/dscr-calculator-excel-template-and-lender-stress-test/`,
+    `${SITE_URL}/pt/guides/multifamily-deal-teardown-2-8m-base-vs-stress/`,
     `${SITE_URL}/pt/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/pt/calculators/industrial-cap-rate/`,
     `${SITE_URL}/pt/calculators/self-storage-cap-rate/`,
