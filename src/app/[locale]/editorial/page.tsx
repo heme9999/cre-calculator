@@ -44,7 +44,7 @@ const EDITORIAL_COPY: Record<
   }
 > = {
   en: {
-    metaTitle: 'Calculation Methodology & Underwriting Standards | CRE Methodologies',
+    metaTitle: 'Calculation Methodology & CRE Standards | CRE Calculators',
     metaDescription:
       'Explore our transparent underwriting formulas, variable definitions, and educational reference sources.',
     badge: 'Calculation Methodology',
@@ -114,7 +114,7 @@ const EDITORIAL_COPY: Record<
     ctaLabel: '体验 Deal Analyzer 综合尽调工具',
   },
   es: {
-    metaTitle: 'Metodología de Cálculo y Estándares de Evaluación | CRE Methodologies',
+    metaTitle: 'Metodología de Cálculo y Estándares CRE | CRE Calculators',
     metaDescription:
       'Conozca nuestras fórmulas transparentes de evaluación inmobiliaria comercial, definiciones de variables y fuentes de referencia.',
     badge: 'Metodología de Cálculo',
@@ -149,7 +149,7 @@ const EDITORIAL_COPY: Record<
     ctaLabel: 'Abrir Herramienta Deal Analyzer',
   },
   pt: {
-    metaTitle: 'Metodologia de Cálculo e Padrões de Avaliação | CRE Methodologies',
+    metaTitle: 'Metodologia de Cálculo e Padrões CRE | CRE Calculators',
     metaDescription:
       'Conheça nossas fórmulas transparentes de análise imobiliária comercial, definições de variáveis e fontes de referência.',
     badge: 'Metodologia de Cálculo',

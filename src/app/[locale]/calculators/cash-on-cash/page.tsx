@@ -503,7 +503,7 @@ export default async function CashOnCashPage({ params }: PageProps) {
             {content.relatedCalculators.map((rel) => (
               <Link
                 key={rel.slug}
-                href={`/${locale}/calculators/${rel.slug}/`}
+                href={rel.slug === 'deal-analyzer' ? `/${locale}/tools/deal-analyzer/` : `/${locale}/calculators/${rel.slug}/`}
                 className="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-4 flex items-center justify-between transition-all group"
               >
                 <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400">

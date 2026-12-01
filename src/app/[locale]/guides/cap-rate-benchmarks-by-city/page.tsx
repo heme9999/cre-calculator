@@ -44,7 +44,9 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
     content.h1,
     content.metaDescription,
     `${SITE_URL}/${locale}/guides/cap-rate-benchmarks-by-city/`,
-    locale
+    locale,
+    '2026-07-31',
+    '2026-12-01'
   );
 
   const plainFaqs = content.faqs.map((f) => ({
@@ -66,6 +68,23 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
           <span>/</span>
           <span className="text-slate-900 font-semibold">{content.h1}</span>
         </nav>
+        <div className="flex flex-wrap items-center gap-2 pt-1 pb-1">
+          <Link
+            href={`/${locale}/about/`}
+            className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition-colors"
+          >
+            {isZh ? '作者：Peter (独立开发者)' : isEs ? 'Autor: Peter (Desarrollador)' : isPt ? 'Autor: Peter (Desenvolvedor)' : 'By Peter (Independent Developer)'}
+          </Link>
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-200">
+            {isZh
+              ? '发布：2026-07-31 · 更新：2026-12-01'
+              : isEs
+              ? 'Publicado: 2026-07-31 · Actualizado: 2026-12-01'
+              : isPt
+              ? 'Publicado: 2026-07-31 · Atualizado: 2026-12-01'
+              : 'Published: 2026-07-31 · Updated: 2026-12-01'}
+          </span>
+        </div>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
           {content.h1}
         </h1>
@@ -92,6 +111,87 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
               {content.disclaimer}
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Published Primary Benchmark Summary (With Source & Statistical Period) */}
+      <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+            <Database className="w-3.5 h-3.5" />
+            <span>
+              {isZh
+                ? '已核验一手公开数据摘要'
+                : isEs
+                ? 'Resumen de Datos Primarios Verificados'
+                : isPt
+                ? 'Resumo de Dados Primários Verificados'
+                : 'Published Primary Data Summary (With Source & Period)'}
+            </span>
+          </div>
+          <h2 className="text-xl font-bold text-slate-900">
+            {isZh
+              ? '公开可溯源指标与统计周期'
+              : isEs
+              ? 'Indicadores Publicados por Tipo de Activo y Período'
+              : isPt
+              ? 'Indicadores Publicados por Tipo de Ativo e Período'
+              : 'Published Cap Rate & Spread Anchors by Property Type'}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {isZh
+              ? '仅列出公开新闻稿及官方统计明确发布的指标与周期；受第三方版权条款限制，本页不转载闭源付费调研原表，亦不作季度更新承诺。'
+              : isEs
+              ? 'Solo se publican cifras de comunicados públicos y fuentes oficiales con su período exacto; por términos de derechos de autor de terceros, no reproducimos tablas propietarias ni prometemos actualizaciones trimestrales.'
+              : isPt
+              ? 'Apenas números de comunicados públicos e fontes oficiais com período exato são exibidos; por direitos autorais de terceiros, não republicamos tabelas proprietárias nem prometemos atualizações trimestrais.'
+              : 'Only publicly released headline figures and official benchmarks with exact statistical periods are cited below. Due to third-party survey copyright restrictions, proprietary broker survey tables are not republished and no fixed quarterly update schedule is promised.'}
+          </p>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-xs sm:text-sm text-left">
+            <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <tr>
+                <th className="py-2.5 px-4 font-bold">{isZh ? '类别 / 指标' : isEs ? 'Categoría / Métrica' : isPt ? 'Categoria / Métrica' : 'Sector / Benchmark'}</th>
+                <th className="py-2.5 px-4 font-bold">{isZh ? '公开数值' : isEs ? 'Valor Publicado' : isPt ? 'Valor Publicado' : 'Published Figure'}</th>
+                <th className="py-2.5 px-4 font-bold">{isZh ? '统计周期' : isEs ? 'Período' : isPt ? 'Período' : 'Statistical Period'}</th>
+                <th className="py-2.5 px-4 font-bold">{isZh ? '一手来源' : isEs ? 'Fuente Primaria' : isPt ? 'Fonte Primária' : 'Primary Source'}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">Single-Tenant Net Lease (STNL) — Overall / Retail / Industrial / Office</td>
+                <td className="py-2.5 px-4 font-mono">6.92% / 6.69% / 7.28% / 8.00%</td>
+                <td className="py-2.5 px-4">Q3 2026 (Oct 7, 2026)</td>
+                <td className="py-2.5 px-4">
+                  <a href="https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
+                    The Boulder Group Q3 2026 Report
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">10-Year U.S. Treasury Constant Maturity (Spread Anchor)</td>
+                <td className="py-2.5 px-4 font-mono">{isZh ? '官方每日公布' : isEs ? 'Publicación diaria oficial' : isPt ? 'Publicação diária oficial' : 'Daily official release'}</td>
+                <td className="py-2.5 px-4">H.15 Selected Interest Rates</td>
+                <td className="py-2.5 px-4">
+                  <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
+                    Federal Reserve Board H.15
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">Conventional Multifamily Senior Debt Floor</td>
+                <td className="py-2.5 px-4 font-mono">1.25x min DCR · 75%–80% LTV</td>
+                <td className="py-2.5 px-4">Apr 2026 Term Sheet</td>
+                <td className="py-2.5 px-4">
+                  <a href="https://mf.freddiemac.com/docs/product/fixed_rate.pdf" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
+                    Freddie Mac Optigo® Fixed-Rate
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -516,7 +616,7 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
           {content.relatedCalculators.map((rel) => (
             <Link
               key={rel.slug}
-              href={`/${locale}/calculators/${rel.slug}/`}
+              href={rel.slug === 'deal-analyzer' ? `/${locale}/tools/deal-analyzer/` : `/${locale}/calculators/${rel.slug}/`}
               className="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-4 flex items-center justify-between transition-all group"
             >
               <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400">

@@ -515,6 +515,79 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
             )}
           </div>
 
+          {noi > 0 && (mode === 'forward' ? calculatedCapRate : targetCapRate) > 0 && (
+            <div className="mt-6 pt-5 border-t border-slate-200/80 space-y-2.5" data-testid="cap-rate-sensitivity-table">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  {isZh
+                    ? '不同 Cap Rate 下的隐含物业价值敏感性表'
+                    : isEs
+                    ? 'Tabla de Sensibilidad: Valor Implícito por Cap Rate'
+                    : isPt
+                    ? 'Tabela de Sensibilidade: Valor Implícito por Cap Rate'
+                    : 'Implied Property Value Sensitivity by Cap Rate'}
+                </h4>
+                <span className="text-[11px] text-slate-500">
+                  {isZh
+                    ? '纯算术推导（NOI ÷ Cap Rate），非估值预测'
+                    : isEs
+                    ? 'Derivación aritmética pura de su NOI — no es tasación ni pronóstico'
+                    : isPt
+                    ? 'Derivação aritmética pura do seu NOI — não é avaliação nem previsão'
+                    : 'Pure arithmetic derivation from your NOI — not an appraisal or forecast'}
+                </span>
+              </div>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2 px-3 font-bold">Cap Rate</th>
+                      <th className="py-2 px-3 font-bold">
+                        {isZh ? '隐含价值 (NOI ÷ Cap Rate)' : isEs ? 'Valor Implícito' : isPt ? 'Valor Implícito' : 'Implied Value'}
+                      </th>
+                      <th className="py-2 px-3 font-bold">
+                        {isZh ? '较当前价格差额' : isEs ? 'Δ vs. Precio Actual' : isPt ? 'Δ vs. Preço Atual' : 'Δ vs. Current Price'}
+                      </th>
+                      <th className="py-2 px-3 font-bold text-right">Δ %</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 tabular-nums">
+                    {[-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75]
+                      .map((delta) => {
+                        const baseCap = mode === 'forward' ? calculatedCapRate : targetCapRate;
+                        const rowCap = Number((baseCap + delta).toFixed(2));
+                        if (rowCap < 0.25) return null;
+                        const impliedVal = noi / (rowCap / 100);
+                        const refPrice = purchasePrice > 0 ? purchasePrice : noi / (baseCap / 100);
+                        const diff = impliedVal - refPrice;
+                        const diffPct = refPrice > 0 ? (diff / refPrice) * 100 : 0;
+                        const isBase = delta === 0;
+                        return (
+                          <tr key={delta} className={isBase ? 'bg-emerald-50/80 font-bold text-emerald-950' : 'text-slate-700'}>
+                            <td className="py-2 px-3">
+                              {formatPercent(rowCap)}
+                              {isBase && (
+                                <span className="ml-1.5 text-[10px] font-bold uppercase text-emerald-700">
+                                  ({isZh ? '当前' : isEs ? 'Actual' : isPt ? 'Atual' : 'Applied'})
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2 px-3">{formatCurrency(impliedVal)}</td>
+                            <td className={`py-2 px-3 ${diff > 0.5 ? 'text-emerald-700' : diff < -0.5 ? 'text-rose-600' : 'text-slate-600'}`}>
+                              {Math.abs(diff) < 1 ? '$0' : `${diff > 0 ? '+' : '-'}${formatCurrency(Math.abs(diff))}`}
+                            </td>
+                            <td className={`py-2 px-3 text-right ${diffPct > 0.05 ? 'text-emerald-700' : diffPct < -0.05 ? 'text-rose-600' : 'text-slate-600'}`}>
+                              {Math.abs(diffPct) < 0.05 ? '0.0%' : `${diffPct > 0 ? '+' : ''}${diffPct.toFixed(1)}%`}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           <div className="mt-6 pt-4 border-t border-slate-200/80 text-xs flex flex-wrap items-center justify-between gap-2">
             <span className="text-slate-500">
               {t.capRateCalc.nextStepLabel}

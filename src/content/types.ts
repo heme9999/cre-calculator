@@ -68,6 +68,7 @@ export interface NavContent {
   apartmentBuildingMortgage: string;
   freeRentalProperty: string;
   dscr: string;
+  debtYield: string;
   exchange1031: string;
   leaseVsBuy: string;
   breakEvenRatio: string;
@@ -184,6 +185,7 @@ export interface LocaleContent {
   apartmentBuildingMortgage: CalculatorPageContent;
   freeRentalPropertyCalculator: CalculatorPageContent;
   dscr: CalculatorPageContent;
+  debtYield: CalculatorPageContent;
   exchange1031: CalculatorPageContent;
   leaseVsBuy: CalculatorPageContent;
   breakEvenRatio: CalculatorPageContent;
@@ -197,5 +199,9 @@ export interface LocaleContent {
   cashOnCashVsIrrGuide: ArticleGuideContent;
   buyVsLeaseGuide: ArticleGuideContent;
   creUnderwritingChecklistGuide: ArticleGuideContent;
+  rentRollTemplateGuide: ArticleGuideContent;
+  t12NoiNormalizationGuide: ArticleGuideContent;
+  capRateVsCashOnCashGuide: ArticleGuideContent;
+  multifamilyUnderwritingGuide: ArticleGuideContent;
   guidesHub: GuidesHubPageContent;
 }

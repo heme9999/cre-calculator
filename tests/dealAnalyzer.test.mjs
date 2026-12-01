@@ -281,7 +281,7 @@ try {
 
     await t.test('Cap Rate Benchmarks Guide accurately states Market Tier and removes unsupported citations', () => {
       assert.ok(!enContent.includes("metaTitle: 'US Cap Rate Benchmarks by City"));
-      assert.ok(enContent.includes("metaTitle: 'US Cap Rate Benchmarks by Market Tier & Property Type (Illustrative Guide)'"));
+      assert.ok(enContent.includes("metaTitle: 'US Cap Rate Benchmarks by Property Type & Market Tier'"));
       assert.ok(zhContent.includes("metaTitle: '全美 Cap Rate 示意区间指南 — 市场层级与物业类型 (教学参考)'"));
 
       // Must not claim unsupported mid-year update or multiple public reports

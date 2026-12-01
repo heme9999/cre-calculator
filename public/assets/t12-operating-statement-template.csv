@@ -1,0 +1,14 @@
+﻿Line Item,Category,Seller T-12 Actual ($),Underwriting Adjustment ($),Normalized In-Place ($),Stabilized Year-1 Bridge ($),Assumption / Note
+[HYPOTHETICAL EXAMPLE - 24-UNIT MULTIFAMILY],,,,,,
+Gross Potential Rent (GPR),Income,336000,0,336000,346080,"Stabilized assumes +3.0% rent growth (labeled projection)"
+Vacancy & Credit Loss,Income,-6720,-10080,-16800,-17304,"Seller 2.0% adjusted to 5.0% market vacancy"
+Effective Gross Income (EGI),Income,329280,-10080,319200,328776,GPI minus normalized vacancy
+Property Taxes,Expense,35000,0,35000,36050,"Check county reassessment upon sale"
+Insurance,Expense,16000,0,16000,16480,"+3.0% annual renewal assumption"
+Repairs & Maintenance,Expense,20000,0,20000,20600,"Recurring R&M (excludes one-time CapEx)"
+Property Management (5% EGI),Expense,0,15960,15960,16439,"Normalized from $0 self-managed seller line"
+Utilities & Turnover,Expense,5040,0,5040,5191,"Common area utilities & unit turns"
+Total Operating Expenses,Expense,76040,15960,92000,94760,"28.8% normalized OpEx ratio"
+Net Operating Income (NOI),Summary,253240,-26040,227200,234016,"In-place $227,200 vs seller $253,240"
+Replacement Reserves ($250/unit),Below-NOI,0,6000,6000,6000,"Lender sizing deduction below NOI"
+Underwritten Cash Flow Before Debt,Summary,253240,-32040,221200,228016,"NOI minus replacement reserves"

@@ -541,6 +541,96 @@ export default async function CapRatePage({ params }: PageProps) {
           </div>
         </section>
 
+        {/* Step-by-Step Cap Rate, Worked Example 2 (NNN), and What Is a Good Cap Rate (§9.1 & §9.7) */}
+        <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-6">
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">
+              {isZh
+                ? '如何分步计算 Cap Rate（从总租金到净营业收入 NOI）'
+                : locale === 'es'
+                ? 'Cómo Calcular el Cap Rate Paso a Paso (De Renta Bruta a NOI)'
+                : locale === 'pt'
+                ? 'Como Calcular o Cap Rate Passo a Passo (Da Receita Bruta ao NOI)'
+                : 'How to Calculate Cap Rate Step by Step (From Gross Rent to NOI)'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {isZh
+                ? '第一步：汇总毛租金与车位/杂项收入得到潜在总收入（GPI），扣除真实市场空置与坏账损失后得出有效毛收入（EGI）。第二步：扣除房产税、保险、管理费、日常维修与公用事业等运营开支（不含贷款本息与大额资本性支出），算出净营业收入（NOI）。第三步：用 NOI 除以物业购买价或当前市场估值，即可得出无杠杆进场 Cap Rate；反向则可用 NOI ÷ 目标 Cap Rate 倒推最高可出价。'
+                : locale === 'es'
+                ? 'Paso 1: Sume las rentas contractuales y otros ingresos para obtener el Ingreso Potencial Bruto (GPI) y reste la vacancia de mercado para obtener el Ingreso Bruto Efectivo (EGI). Paso 2: Reste los gastos operativos recurrentes (impuestos prediales, seguros, administración, mantenimiento y suministros, excluyendo servicio de deuda hipotecaria y CapEx) para obtener el NOI. Paso 3: Divida el NOI entre el precio de compra o valor de mercado para obtener el Cap Rate de entrada.'
+                : locale === 'pt'
+                ? 'Passo 1: Some os aluguéis contratuais e receitas acessórias para obter a Receita Bruta Potencial (GPI) e deduza a vacância de mercado para chegar à Receita Bruta Efetiva (EGI). Passo 2: Subtraia as despesas operacionais rotineiras (impostos prediais, seguro, administração, manutenção e utilidades, excluindo serviço da dívida e CapEx) para apurar o NOI. Passo 3: Divida o NOI pelo preço de aquisição ou valor de mercado para obter o Cap Rate.'
+                : 'Step 1: Total contracted rent and ancillary income to establish Gross Potential Income (GPI), then subtract a realistic market vacancy and credit loss allowance to reach Effective Gross Income (EGI). Step 2: Deduct recurring operating expenses—property taxes, insurance, management, routine repairs, and utilities (excluding mortgage debt service, depreciation, and major CapEx)—to isolate Net Operating Income (NOI). Step 3: Divide annual NOI by purchase price (or market value) for going-in Cap Rate, or divide NOI by your target Cap Rate to back into maximum offer price.'}
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2">
+            <h3 className="text-base font-bold text-slate-900">
+              {isZh
+                ? '演算案例 2：单租户净租赁（NNN）工业物流仓库（$2,200,000）'
+                : locale === 'es'
+                ? 'Caso Práctico 2: Bodega Industrial bajo Contrato Neto (NNN) ($2,200,000)'
+                : locale === 'pt'
+                ? 'Exemplo Prático 2: Galpão Industrial em Contrato Net (NNN) ($2,200,000)'
+                : 'Worked Example 2: Single-Tenant Net Lease (NNN) Industrial Warehouse ($2,200,000)'}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {isZh
+                ? '假设评估一处售价 $2,200,000 的单租户 NNN 工业仓库，租约由企业租户承担房产税、保险与日常维护（Triple-Net），年净租金（即 NOI）为 $148,500：Cap Rate = $148,500 ÷ $2,200,000 = 6.75%。相比需要房东承担 35%–45% 运营支出的毛租约多户住宅，NNN 物业的 NOI 对费用通胀敏感度更低，其市场定价可参考 '
+                : locale === 'es'
+                ? 'Considere una nave industrial monoinquilino bajo contrato Triple-Net (NNN) ofertada en $2,200,000, donde el inquilino asume impuestos, seguros y mantenimiento, dejando un alquiler neto anual (NOI) de $148,500: Cap Rate = $148,500 ÷ $2,200,000 = 6.75%. A diferencia de activos con contratos brutos, el NOI NNN está protegido frente a aumentos de gastos operativos; consulte las referencias de '
+                : locale === 'pt'
+                ? 'Considere um galpão logístico monousuário em contrato Triple-Net (NNN) ofertado por $2,200,000, no qual o locatário paga impostos, seguro e manutenção, gerando aluguel líquido anual (NOI) de $148,500: Cap Rate = $148,500 ÷ $2,200,000 = 6,75%. Em comparação com imóveis de contrato bruto, o NOI NNN tem menor exposição à inflação de custos; veja os dados de referência de '
+                : 'Consider a single-tenant Triple-Net (NNN) industrial warehouse listed at $2,200,000 where the tenant reimburses property taxes, insurance, and routine maintenance directly, leaving $148,500 in net annual rent (NOI): Cap Rate = $148,500 ÷ $2,200,000 = 6.75%. Unlike gross-lease assets with 35%–45% owner operating expense ratios, NNN cash flow has minimal expense leakage; compare this against published STNL averages in '}
+              <a
+                href="https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 hover:underline font-semibold"
+              >
+                The Boulder Group Q3 2026 Net Lease Research Report
+              </a>
+              {isZh ? '（全美 STNL 均值 6.92%、工业 7.28%）。' : locale === 'es' ? ' (promedio nacional STNL de 6.92% e industrial de 7.28%).' : locale === 'pt' ? ' (média nacional STNL de 6,92% e industrial de 7,28%).' : ' (national STNL average 6.92%, Industrial 7.28%).'}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-base font-bold text-slate-900">
+              {isZh
+                ? '多少算“好的” Cap Rate？取决于利差、流动性与风险结构'
+                : locale === 'es'
+                ? '¿Qué es un “buen” Cap Rate? Depende del diferencial, liquidez y riesgo'
+                : locale === 'pt'
+                ? 'O que é um “bom” Cap Rate? Depende do spread, liquidez e risco'
+                : 'What Is a Good Cap Rate? Spread, Liquidity, and Asset Risk'}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {isZh
+                ? '商业地产不存在放之四海而皆准的“好” Cap Rate。机构买家通常以无风险利率（见 '
+                : locale === 'es'
+                ? 'No existe un único Cap Rate “bueno” universal. Los compradores institucionales evalúan el rendimiento como un diferencial de riesgo sobre la tasa libre de riesgo (consulte '
+                : locale === 'pt'
+                ? 'Não existe um único Cap Rate “bom” universal. Investidores institucionais avaliam o retorno como prêmio sobre a taxa livre de risco (veja '
+                : 'There is no single “good” cap rate across all commercial deals. Institutional investors benchmark going-in cap rates as a risk spread over the risk-free 10-Year U.S. Treasury yield (published daily in '}
+              <a
+                href="https://www.federalreserve.gov/releases/h15/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 hover:underline font-semibold"
+              >
+                Federal Reserve Board H.15
+              </a>
+              {isZh
+                ? ' 10 年期美国国债收益率）为锚点叠加风险溢价：核心地段高流动性多户住宅可接受较窄利差，而老旧办公楼、三级市场或短期租约资产需要更高的 Cap Rate 补偿再招租与资本支出风险。'
+                : locale === 'es'
+                ? ' rendimiento del Tesoro de EE.UU. a 10 años): activos multifamiliares prime aceptan diferenciales menores por liquidez y crecimiento de rentas, mientras que oficinas antiguas o mercados terciarios exigen Cap Rates más altos.'
+                : locale === 'pt'
+                ? ' rendimento do Tesouro dos EUA de 10 anos): ativos multifamiliares prime aceitam spreads menores pela liquidez, enquanto escritórios antigos ou mercados terciários exigem Cap Rates maiores.'
+                : '): gateway multifamily assets trade at tighter spreads due to liquidity and rent growth expectations, whereas older suburban offices or tertiary submarkets require wider cap rates to compensate for rollover downtime and CapEx.'}
+            </p>
+          </div>
+        </section>
+
         {/* Pitfalls & Limitations */}
         <section className="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 md:p-8 space-y-3">
           <h2 className="text-lg font-bold text-amber-950 flex items-center gap-2">
@@ -650,7 +740,7 @@ export default async function CapRatePage({ params }: PageProps) {
             {content.relatedCalculators.map((rel) => (
               <Link
                 key={rel.slug}
-                href={`/${locale}/calculators/${rel.slug}/`}
+                href={rel.slug === 'deal-analyzer' ? `/${locale}/tools/deal-analyzer/` : `/${locale}/calculators/${rel.slug}/`}
                 className="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-4 flex items-center justify-between transition-all group"
               >
                 <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400">

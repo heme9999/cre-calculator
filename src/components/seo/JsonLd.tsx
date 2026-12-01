@@ -29,18 +29,29 @@ export function getCalculatorJsonLd(
 ) {
   return {
     '@context': 'https://schema.org',
-    '@type': ['SoftwareApplication', 'WebApplication'],
+    '@type': 'SoftwareApplication',
     name,
     description,
     url,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'All',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web browser',
     inLanguage: resolveSchemaLanguage(locale),
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
+  };
+}
+
+export function getOrganizationJsonLd(locale: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'CRE Calculators',
+    url: `${SITE_URL}/${locale}/`,
+    description:
+      'Free commercial real estate calculators for cap rate, NOI, cash-on-cash return, loan payments, DSCR and complete deal underwriting. All calculations run client-side in the browser.',
   };
 }
 
@@ -129,7 +140,7 @@ export function getArticleJsonLd(
   url: string,
   locale: string,
   datePublished: string = '2026-07-31',
-  dateModified?: string
+  dateModified: string = '2026-11-29'
 ) {
   const isZh = locale === 'zh';
   const articleSchema: Record<string, unknown> = {
@@ -143,8 +154,8 @@ export function getArticleJsonLd(
       '@id': url,
     },
     author: {
-      '@type': 'Organization',
-      name: 'CRE Calculators',
+      '@type': 'Person',
+      name: 'Peter',
       url: `${SITE_URL}/${locale}/about/`,
     },
     publisher: {
@@ -153,15 +164,12 @@ export function getArticleJsonLd(
       url: `${SITE_URL}/`,
     },
     datePublished,
+    dateModified,
     image: [
       `${SITE_URL}/og/cre-guides${isZh ? '-zh' : ''}.png`,
     ],
     inLanguage: resolveSchemaLanguage(locale),
   };
-
-  if (dateModified) {
-    articleSchema.dateModified = dateModified;
-  }
 
   return articleSchema;
 }

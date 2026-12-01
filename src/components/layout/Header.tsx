@@ -43,6 +43,7 @@ export function Header({ locale }: HeaderProps) {
     { href: `/${locale}/calculators/apartment-building-mortgage/`, label: nav.apartmentBuildingMortgage },
     { href: `/${locale}/calculators/free-rental-property-calculator/`, label: nav.freeRentalProperty },
     { href: `/${locale}/calculators/dscr/`, label: nav.dscr },
+    { href: `/${locale}/calculators/debt-yield/`, label: nav.debtYield },
     { href: `/${locale}/calculators/1031-exchange/`, label: nav.exchange1031 },
     { href: `/${locale}/calculators/lease-vs-buy/`, label: nav.leaseVsBuy },
     { href: `/${locale}/calculators/break-even-ratio/`, label: nav.breakEvenRatio },

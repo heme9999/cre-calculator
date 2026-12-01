@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: PageProps) {
           {isZh
             ? '关于 crecalculators.com'
             : isEs
-            ? 'Sobre crecalculators.com'
+            ? 'Acerca de crecalculators.com'
             : isPt
             ? 'Sobre crecalculators.com'
             : 'About crecalculators.com'}

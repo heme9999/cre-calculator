@@ -1,3 +1,4 @@
+import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { LocaleContent } from './types';
 import { esNewGuides } from './newGuides';
 
@@ -14,6 +15,7 @@ export const esContent: LocaleContent = {
     apartmentBuildingMortgage: 'Hipoteca Multifamiliar',
     freeRentalProperty: 'Propiedad en Alquiler',
     dscr: 'Cobertura de Deuda (DSCR)',
+    debtYield: 'Debt Yield',
     exchange1031: 'Intercambio 1031',
     leaseVsBuy: 'Alquilar vs Comprar',
     breakEvenRatio: 'Punto de Equilibrio (BER)',
@@ -128,7 +130,7 @@ export const esContent: LocaleContent = {
     },
   },
   dealAnalyzer: {
-    metaTitle: 'Deal Analyzer | Suite Integral de Debida Diligencia Comercial',
+    metaTitle: 'Deal Analyzer — Calculadora Integral de Inversión CRE',
     metaDescription: 'Analice inversiones en bienes raíces comerciales: Cap Rate, NOI, DSCR, Cash-on-Cash y pruebas de estrés con exportación en PDF.',
     h1: 'Deal Analyzer: Suite Integral de Debida Diligencia Comercial',
     subtitle: 'Ingrese las variables de adquisición de la propiedad una sola vez para modelar simultáneamente rendimiento, apalancamiento, servicio de deuda y resiliencia ante caídas de mercado.',
@@ -160,7 +162,7 @@ export const esContent: LocaleContent = {
   },
   capRate: {
     metaTitle: 'Calculadora de Cap Rate | Tasa de Capitalización Comercial',
-    metaDescription: 'Calcule la tasa de capitalización de bienes raíces comerciales. Conozca el rendimiento de su inversión, compare con el mercado y determine el precio máximo de compra.',
+    metaDescription: 'Calculadora gratuita de Cap Rate comercial: mida el rendimiento de su inversión y estime el precio máximo de compra al instante.',
     h1: 'Calculadora de Cap Rate (Tasa de Capitalización)',
     subtitle: 'Evalúe el rendimiento no apalancado de propiedades comerciales o determine el precio máximo de compra en función de su objetivo de rentabilidad.',
     whatIsTitle: '¿Qué es el Cap Rate y por qué es fundamental?',
@@ -230,7 +232,7 @@ export const esContent: LocaleContent = {
     ],
   },
   cashOnCash: {
-    metaTitle: 'Calculadora de Retorno sobre Efectivo (Cash-on-Cash) | Rendimiento de Capital',
+    metaTitle: 'Calculadora Cash-on-Cash | Retorno sobre Efectivo CRE',
     metaDescription: 'Calcule el retorno de efectivo sobre efectivo (CoC) para evaluar el apalancamiento financiero de su inversión inmobiliaria.',
     h1: 'Calculadora de Retorno sobre Efectivo (Cash-on-Cash)',
     subtitle: 'Mida la rentabilidad anual neta generada por cada dólar de capital efectivamente invertido de su bolsillo.',
@@ -312,8 +314,8 @@ export const esContent: LocaleContent = {
     ],
   },
   apartmentBuildingMortgage: {
-    metaTitle: 'Calculadora de Hipoteca de Edificios Multifamiliares — Suscripción y Límite de Crédito',
-    metaDescription: 'Calcule préstamos comerciales para edificios de apartamentos (5+ unidades) bajo normas de Agencia (Fannie/Freddie), bancos comerciales y HUD 223(f). Doble verificación por LTV y DSCR.',
+    metaTitle: 'Calculadora de Hipoteca Multifamiliar — LTV y DSCR',
+    metaDescription: 'Calculadora gratuita de hipoteca multifamiliar (5+ unidades): dimensione préstamos por LTV y DSCR en Banca, Agencia y HUD 223(f).',
     h1: 'Calculadora de Hipoteca de Edificios de Apartamentos',
     subtitle: 'Dimensione préstamos hipotecarios comerciales para inmuebles multifamiliares en programas de Agencia (Fannie Mae / Freddie Mac), bancos y HUD 223(f). Verifique restricciones por LTV y DSCR, pagos mensuales y rentabilidad.',
     whatIsTitle: 'Cómo se dimensiona una hipoteca comercial multifamiliar',
@@ -356,8 +358,8 @@ export const esContent: LocaleContent = {
     ],
   },
   freeRentalPropertyCalculator: {
-    metaTitle: 'Calculadora Gratuita de Inmuebles en Alquiler — Flujo de Caja y Rendimiento',
-    metaDescription: 'Analice el flujo de caja, NOI, Cap Rate, DSCR y retorno Cash-on-Cash para propiedades residenciales y comerciales multifamiliares. 100% gratuita y sin registro.',
+    metaTitle: 'Calculadora Gratuita de Alquiler — Flujo de Caja CRE',
+    metaDescription: 'Calculadora gratuita de alquiler: analice flujo de caja, NOI, Cap Rate y DSCR al instante y sin registro.',
     h1: 'Calculadora Gratuita de Inmuebles en Alquiler',
     subtitle: 'Análisis profesional de flujo de caja y suscripción para propiedades en alquiler. Calcule ingresos, gastos operativos, cobertura hipotecaria (DSCR) y retorno sobre capital sin barreras de pago.',
     whatIsTitle: 'Cómo Evaluar el Flujo de Caja y Rentabilidad de Inmuebles en Alquiler',
@@ -564,7 +566,7 @@ export const esContent: LocaleContent = {
     ],
   },
   capRateBenchmarksGuide: {
-    metaTitle: 'Guía de Cap Rates en EE.UU. por Mercado y Activo (Referencia Ilustrativa)',
+    metaTitle: 'Guía de Cap Rates en EE.UU. por Mercado y Activo',
     metaDescription: 'Guía educativa de rangos ilustrativos de tasas de capitalización en mercados primarios, secundarios y terciarios de EE.UU. por tipo de propiedad comercial.',
     h1: 'Puntos de Referencia de Cap Rate en EE.UU. por Mercado y Tipo de Activo',
     subtitle: 'Rangos ilustrativos de tasas de capitalización en clases de activos principales y niveles de mercados metropolitanos para modelado y evaluación.',
@@ -666,7 +668,7 @@ export const esContent: LocaleContent = {
   },
   howToEstimateNoiGuide: {
     metaTitle: 'Cómo Estimar el NOI sin Cuentas Históricas — Guía CRE',
-    metaDescription: 'Aprenda a estimar el Ingreso Operativo Neto (NOI) de una propiedad comercial cuando el vendedor no proporciona balances o al evaluar obras nuevas u operaciones fuera de mercado.',
+    metaDescription: 'Aprenda a estimar el NOI comercial sin balances del vendedor mediante rentas comparables, vacancia y ratios de gastos.',
     h1: 'Cómo Estimar el NOI (Incluso sin Estados Financieros Históricos)',
     subtitle: 'Un marco práctico para reconstruir el ingreso operativo neto cuando las cifras del vendedor son incompletas, infladas o inexistentes.',
     sections: [
@@ -724,8 +726,8 @@ export const esContent: LocaleContent = {
     ],
   },
   exchange1031ProcessGuide: {
-    metaTitle: 'Proceso de Intercambio 1031: Guía Paso a Paso de las Reglas de 45 y 180 Días',
-    metaDescription: 'Guía detallada del proceso de intercambio 1031: estructuración de la venta, contratación del intermediario calificado y cumplimiento de los plazos de 45 y 180 días.',
+    metaTitle: 'Proceso de Intercambio 1031: Reglas de 45 y 180 Días',
+    metaDescription: 'Guía del intercambio 1031: contratación del intermediario calificado y cumplimiento de los plazos de 45 y 180 días del IRS.',
     h1: 'El Proceso Completo de Intercambio 1031, Paso a Paso',
     subtitle: 'Cómo estructurar un intercambio 1031 correctamente: desde la contratación del intermediario calificado hasta los plazos de 45 y 180 días.',
     sections: [
@@ -784,9 +786,9 @@ export const esContent: LocaleContent = {
     ],
   },
   howToUnderwriteDealGuide: {
-    metaTitle: 'Cómo Evaluar una Inversión Inmobiliaria Comercial, Paso a Paso',
-    metaDescription: 'Guía práctica para evaluar una operación inmobiliaria comercial: análisis financiero, ratios fundamentales, financiación, pruebas de estrés y debida diligencia.',
-    h1: 'Cómo Evaluar una Inversión Inmobiliaria Comercial, Paso a Paso',
+    metaTitle: 'Cómo Evaluar una Inversión Comercial, Paso a Paso',
+    metaDescription: 'Guía para evaluar inmuebles comerciales: análisis financiero, ratios clave, financiación, pruebas de estrés y debida diligencia.',
+    h1: 'Cómo Evaluar una Inversión Comercial, Paso a Paso',
     subtitle: 'Un marco riguroso para pasar de la información inicial de venta a una oferta justificada o rechazar la operación a tiempo.',
     sections: [
       {
@@ -858,6 +860,11 @@ export const esContent: LocaleContent = {
       { title: 'Calculadora de Punto de Equilibrio (BER)', slug: 'break-even-ratio' },
     ],
   },
+  debtYield: debtYieldByLocale.es,
+  rentRollTemplateGuide: enrichmentGuidesByLocale.es.rentRollTemplateGuide,
+  t12NoiNormalizationGuide: enrichmentGuidesByLocale.es.t12NoiNormalizationGuide,
+  capRateVsCashOnCashGuide: enrichmentGuidesByLocale.es.capRateVsCashOnCashGuide,
+  multifamilyUnderwritingGuide: enrichmentGuidesByLocale.es.multifamilyUnderwritingGuide,
   guidesHub: {
     metaTitle: 'Guías de Inversión y Debida Diligencia Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologías profesionales de análisis de inversiones, puntos de referencia de Cap Rate y optimización de préstamos comerciales.',
@@ -887,7 +894,7 @@ export const esContent: LocaleContent = {
       },
       {
         slug: 'how-to-underwrite-a-deal',
-        title: 'Cómo Evaluar una Inversión Inmobiliaria Comercial, Paso a Paso',
+        title: 'Cómo Evaluar una Inversión Comercial, Paso a Paso',
         description: 'Un método riguroso para pasar del folleto de venta a una oferta justificada o rechazar la operación a tiempo.',
         badge: 'Debida Diligencia',
         readTime: '10 min de lectura',
@@ -927,6 +934,7 @@ export const esContent: LocaleContent = {
         badge: 'Debida Diligencia',
         readTime: '11 min de lectura',
       },
+      ...enrichmentGuidesByLocale.es.hubItems,
     ],
   },
 };

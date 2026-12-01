@@ -1,3 +1,4 @@
+import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { LocaleContent } from './types';
 import { enNewGuides } from './newGuides';
 
@@ -14,6 +15,7 @@ export const enContent: LocaleContent = {
     apartmentBuildingMortgage: 'Apartment Mortgage',
     freeRentalProperty: 'Rental Property',
     dscr: 'DSCR',
+    debtYield: 'Debt Yield',
     exchange1031: '1031 Exchange',
     leaseVsBuy: 'Lease vs Buy',
     breakEvenRatio: 'Break-Even Ratio',
@@ -176,7 +178,7 @@ export const enContent: LocaleContent = {
     },
   },
   dealAnalyzer: {
-    metaTitle: 'Commercial Real Estate Investment Calculator',
+    metaTitle: 'Deal Analyzer — Commercial Real Estate Investment Calculator',
     metaDescription: 'Free commercial real estate investment calculator & deal analyzer. No signup required. Underwrite deals, stress test scenarios, and export to PDF/CSV.',
     h1: 'Commercial Real Estate Investment Calculator & Deal Analyzer',
     subtitle: 'Evaluate commercial property ROI, debt coverage, and cash flow yields from a single set of assumptions.',
@@ -260,8 +262,8 @@ export const enContent: LocaleContent = {
     ],
   },
   noi: {
-    metaTitle: 'NOI Calculator — Net Operating Income for Commercial Property',
-    metaDescription: 'Calculate net operating income (NOI) for any commercial property. Enter gross income, vacancy loss, and operating expenses to get your annual and monthly NOI.',
+    metaTitle: 'NOI Calculator — Commercial Net Operating Income Tool',
+    metaDescription: 'Free NOI calculator for commercial real estate: enter gross income, vacancy, and operating expenses for instant annual and monthly NOI.',
     h1: 'NOI Calculator (Net Operating Income)',
     subtitle: "Find your property's net operating income — the number every other CRE metric is built on.",
     whatIsTitle: 'What Is NOI and Why It Matters',
@@ -303,7 +305,7 @@ export const enContent: LocaleContent = {
   },
   cashOnCash: {
     metaTitle: 'Cash on Cash Return Calculator | CRE ROI Calculator',
-    metaDescription: 'Free cash on cash return calculator for commercial real estate. Discover your leveraged real estate return by measuring pre-tax cash flow against total cash invested.',
+    metaDescription: 'Free cash-on-cash return calculator for commercial real estate. Measure leveraged pre-tax yield on cash invested with instant results.',
     h1: 'Cash on Cash Return Calculator',
     subtitle: 'Evaluate your leveraged commercial property ROI on actual equity invested.',
     whatIsTitle: 'What Is Cash-on-Cash Return?',
@@ -340,8 +342,8 @@ export const enContent: LocaleContent = {
     ],
   },
   loanPayment: {
-    metaTitle: 'Commercial Loan Payment Calculator — Equal Installment vs Equal Principal & Balloon Payoff',
-    metaDescription: 'Compare Equal Installment (fixed monthly payment) and Equal Principal (declining payment) repayment methods for commercial loans. Calculate monthly payments, interest costs, balloon payoff, and amortization.',
+    metaTitle: 'Commercial Loan Payment Calculator — Balloon & Amortization',
+    metaDescription: 'Free commercial loan payment calculator: monthly payment, amortization schedule, balloon payoff and refinance comparison. No signup.',
     h1: 'Commercial Real Estate Loan Payment Calculator',
     subtitle: 'Switch between Equal Installment and Equal Principal repayment methods to calculate monthly debt service, interest costs, and balloon payoff amounts.',
     whatIsTitle: 'Commercial Loan Repayment Methods & Balloon Payoffs',
@@ -384,8 +386,8 @@ export const enContent: LocaleContent = {
     ],
   },
   apartmentBuildingMortgage: {
-    metaTitle: 'Apartment Building Mortgage Calculator — Multifamily Commercial Loan Sizing',
-    metaDescription: 'Size apartment building mortgages across Agency (Fannie Mae / Freddie Mac), Commercial Bank, and HUD 223(f) programs. Dual-test maximum loan by LTV and DSCR, monthly payments, cash flow, and debt yield.',
+    metaTitle: 'Apartment Building Mortgage Calculator — Multifamily Sizing',
+    metaDescription: 'Free apartment building mortgage calculator: size multifamily loans by LTV and DSCR across Agency, Bank, and HUD 223(f). No signup.',
     h1: 'Apartment Building Mortgage Calculator',
     subtitle: 'Size multifamily commercial mortgages across Agency (Fannie Mae / Freddie Mac), Commercial Bank, and HUD 223(f) debt programs. Dual-test maximum loan amounts by LTV and DSCR, evaluate debt service, and project post-financing cash flow.',
     whatIsTitle: 'How Apartment Building Commercial Mortgages Are Sized',
@@ -428,8 +430,8 @@ export const enContent: LocaleContent = {
     ],
   },
   freeRentalPropertyCalculator: {
-    metaTitle: 'Free Rental Property Calculator — Cash Flow & Investment Analysis',
-    metaDescription: 'Analyze commercial multifamily and residential rental property cash flow, cap rate, NOI, DSCR, and cash-on-cash returns. 100% free tool with zero sign-up or paywalls.',
+    metaTitle: 'Free Rental Property Calculator — Cash Flow & ROI',
+    metaDescription: 'Free rental property calculator: analyze cash flow, cap rate, NOI, DSCR, and cash-on-cash return with instant results. No signup.',
     h1: 'Free Rental Property Calculator',
     subtitle: 'Free, professional-grade rental property cash flow and underwriting analysis. Model gross rental revenue, operational expenses, debt coverage (DSCR), cap rate, and leveraged cash-on-cash returns with no paywalls or required sign-up.',
     whatIsTitle: 'How to Underwrite Rental Property Cash Flow & Returns',
@@ -560,8 +562,8 @@ export const enContent: LocaleContent = {
     ],
   },
   leaseVsBuy: {
-    metaTitle: 'Lease vs Buy Calculator — Commercial Real Estate Analysis Tool',
-    metaDescription: 'Compare the full lifecycle cost of leasing versus buying commercial property over a 5 to 15 year holding period, accounting for rent escalations, mortgage paydown, and equity appreciation.',
+    metaTitle: 'Lease vs Buy Calculator — Commercial Property Analysis',
+    metaDescription: 'Free commercial lease vs buy calculator: compare 5–15 year rent escalations, mortgage paydown, and equity appreciation. Instant results.',
     h1: 'Lease vs Buy Calculator',
     subtitle: 'Evaluate full lifecycle costs, cash outlays, and asset appreciation between leasing and buying commercial property.',
     whatIsTitle: 'What Is a Lease vs Buy Analysis and Why It Matters',
@@ -598,7 +600,7 @@ export const enContent: LocaleContent = {
     ],
   },
   breakEvenRatio: {
-    metaTitle: 'Break-Even Ratio Calculator — Commercial Real Estate Risk Metric',
+    metaTitle: 'Break-Even Ratio Calculator — CRE Risk & Occupancy',
     metaDescription: 'Calculate commercial real estate Break-Even Ratio using EGI and estimate Break-Even Occupancy using GPI, operating expenses, and annual debt service.',
     h1: 'Break-Even Ratio Calculator',
     subtitle: 'Assess your property\'s burden ratio and estimate the break-even occupancy needed to cover operating expenses and debt service.',
@@ -636,7 +638,7 @@ export const enContent: LocaleContent = {
     ],
   },
   capRateBenchmarksGuide: {
-    metaTitle: 'US Cap Rate Benchmarks by Market Tier & Property Type (Illustrative Guide)',
+    metaTitle: 'US Cap Rate Benchmarks by Property Type & Market Tier',
     metaDescription: 'Educational guide to illustrative commercial real estate capitalization rate ranges across US gateway, secondary, and tertiary markets by property type.',
     h1: 'US Cap Rate Benchmarks by Market Tier & Property Type',
     subtitle: 'Illustrative capitalization rate ranges across primary asset classes and metropolitan market tiers for educational underwriting reference.',
@@ -737,8 +739,8 @@ export const enContent: LocaleContent = {
     ],
   },
   howToEstimateNoiGuide: {
-    metaTitle: 'How to Estimate NOI Without Historical Financials — CRE Guide',
-    metaDescription: "Learn how to estimate a commercial property's Net Operating Income when the seller won't share financials, or when you're underwriting new construction or an off-market deal.",
+    metaTitle: 'How to Estimate NOI Without Historical Financials',
+    metaDescription: "Learn how to estimate commercial property NOI without seller financials using market rent comps, vacancy, and expense ratios.",
     h1: 'How to Estimate NOI (Even Without Historical Financials)',
     subtitle: "A practical framework for reconstructing NOI when a seller's numbers are incomplete, inflated, or nonexistent.",
     sections: [
@@ -796,8 +798,8 @@ export const enContent: LocaleContent = {
     ],
   },
   exchange1031ProcessGuide: {
-    metaTitle: "1031 Exchange Process: Step-by-Step Guide to the 45/180-Day Rules",
-    metaDescription: "A step-by-step walkthrough of the 1031 exchange process — how to structure the sale, hire a qualified intermediary, and hit the 45-day identification and 180-day closing deadlines.",
+    metaTitle: "1031 Exchange Process: 45-Day & 180-Day Rules Guide",
+    metaDescription: "Step-by-step 1031 exchange guide: structure your sale, hire a qualified intermediary, and meet the 45-day and 180-day IRS deadlines.",
     h1: "The Complete 1031 Exchange Process, Step by Step",
     subtitle: "How to structure a 1031 exchange correctly — from hiring a qualified intermediary through the 45-day and 180-day deadlines.",
     sections: [
@@ -930,8 +932,13 @@ export const enContent: LocaleContent = {
       { title: "Break-Even Ratio Calculator", slug: "break-even-ratio" },
     ],
   },
+  debtYield: debtYieldByLocale.en,
+  rentRollTemplateGuide: enrichmentGuidesByLocale.en.rentRollTemplateGuide,
+  t12NoiNormalizationGuide: enrichmentGuidesByLocale.en.t12NoiNormalizationGuide,
+  capRateVsCashOnCashGuide: enrichmentGuidesByLocale.en.capRateVsCashOnCashGuide,
+  multifamilyUnderwritingGuide: enrichmentGuidesByLocale.en.multifamilyUnderwritingGuide,
   guidesHub: {
-    metaTitle: "Commercial Real Estate Investment Guides & Frameworks | CRE Tools",
+    metaTitle: "Commercial Real Estate Guides & Frameworks | CRE Tools",
     metaDescription: "Practical, step-by-step guides on commercial real estate underwriting, NOI estimation, 1031 exchanges, and market cap rate benchmarks.",
     h1: "Commercial Real Estate Guides & Analysis Frameworks",
     subtitle: "In-depth, practical guides for CRE investors, brokers, and underwriters.",
@@ -999,6 +1006,7 @@ export const enContent: LocaleContent = {
         badge: "Due Diligence",
         readTime: "11 min read",
       },
+      ...enrichmentGuidesByLocale.en.hubItems,
     ],
   },
 };

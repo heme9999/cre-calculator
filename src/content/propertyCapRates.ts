@@ -73,9 +73,9 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'multifamily-cap-rate': {
       slug: 'multifamily-cap-rate',
       propertyTypeName: 'Multifamily (5+ Units)',
-      metaTitle: 'Multifamily Cap Rate Calculator | Apartment Underwriting Scenarios',
+      metaTitle: 'Multifamily Cap Rate Calculator — Apartment Valuation',
       metaDescription:
-        'Calculate capitalization rates for 5+ unit apartment buildings using illustrative underwriting ranges, expense ratio structures, and step-by-step NOI examples.',
+        'Free multifamily cap rate calculator for 5+ unit apartments with expense ratios and step-by-step NOI examples. No signup.',
       h1: 'Multifamily Cap Rate Calculator & Underwriting Scenarios',
       subtitle:
         'Evaluate 5+ unit apartment acquisitions using the universal Cap Rate formula (NOI ÷ Purchase Price) alongside illustrative Class A, B, and C modeling assumptions.',
@@ -152,9 +152,9 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'industrial-cap-rate': {
       slug: 'industrial-cap-rate',
       propertyTypeName: 'Industrial & Warehouse',
-      metaTitle: 'Industrial & Warehouse Cap Rate Calculator | CRE Underwriting',
+      metaTitle: 'Industrial & Warehouse Cap Rate Calculator — CRE Tool',
       metaDescription:
-        'Calculate capitalization rates for industrial warehouses, distribution centers, and flex properties using illustrative modeling ranges and NNN lease examples.',
+        'Free industrial & warehouse cap rate calculator with NNN lease examples and modeling ranges. Instant results.',
       h1: 'Industrial & Warehouse Cap Rate Calculator & Modeling Guide',
       subtitle:
         'Underwrite distribution centers, shallow-bay warehouses, and flex industrial facilities using the universal Cap Rate formula and illustrative NNN lease assumptions.',
@@ -222,7 +222,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'self-storage-cap-rate': {
       slug: 'self-storage-cap-rate',
       propertyTypeName: 'Self-Storage Facility',
-      metaTitle: 'Self-Storage Cap Rate Calculator | Facility Underwriting Guide',
+      metaTitle: 'Self-Storage Cap Rate Calculator — Facility Valuation',
       metaDescription:
         'Calculate self-storage capitalization rates using illustrative underwriting scenarios, economic vs. physical occupancy checks, and NOI modeling.',
       h1: 'Self-Storage Cap Rate Calculator & Underwriting Guide',
@@ -651,7 +651,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'multifamily-cap-rate': {
       slug: 'multifamily-cap-rate',
       propertyTypeName: 'Multifamiliar (5+ Unidades)',
-      metaTitle: 'Calculadora de Cap Rate Multifamiliar | Escenarios de Evaluación',
+      metaTitle: 'Calculadora de Cap Rate Multifamiliar — Evaluación',
       metaDescription:
         'Calcule la tasa de capitalización para edificios de apartamentos de 5+ unidades con rangos ilustrativos de modelado, gastos operativos y ejemplos de NOI.',
       h1: 'Calculadora de Cap Rate Multifamiliar y Escenarios de Evaluación',
@@ -730,7 +730,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'industrial-cap-rate': {
       slug: 'industrial-cap-rate',
       propertyTypeName: 'Industrial y Logística',
-      metaTitle: 'Calculadora de Cap Rate Industrial y Bodegas | Evaluación CRE',
+      metaTitle: 'Calculadora de Cap Rate Industrial y Bodegas | CRE',
       metaDescription:
         'Calcule tasas de capitalización para naves industriales, centros de distribución y bodegas mediante escenarios ilustrativos y contratos NNN.',
       h1: 'Calculadora de Cap Rate Industrial y Guía de Modelado Financiero',
@@ -800,7 +800,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'self-storage-cap-rate': {
       slug: 'self-storage-cap-rate',
       propertyTypeName: 'Autoalmacenamiento (Self-Storage)',
-      metaTitle: 'Calculadora de Cap Rate para Self-Storage | Evaluación Comercial',
+      metaTitle: 'Calculadora de Cap Rate Self-Storage — Evaluación',
       metaDescription:
         'Calcule tasas de capitalización para instalaciones de autoalmacenamiento (Self-Storage) evaluando ocupación económica vs. física y escenarios de NOI.',
       h1: 'Calculadora de Cap Rate para Self-Storage y Guía de Evaluación',
@@ -870,7 +870,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'nnn-lease-cap-rate': {
       slug: 'nnn-lease-cap-rate',
       propertyTypeName: 'Arrendamiento Neto (NNN)',
-      metaTitle: 'Calculadora de Cap Rate para Contratos NNN | Valoración Comercial',
+      metaTitle: 'Calculadora de Cap Rate NNN — Valoración Comercial',
       metaDescription:
         'Calcule tasas de capitalización para propiedades de inquilino único con contrato Triple Neto (NNN) y estime el precio máximo según la renta anual.',
       h1: 'Calculadora de Cap Rate NNN y Guía de Valoración de Inquilino Único',
@@ -1161,7 +1161,7 @@ export const propertyCapRatesContent: Record<string, Record<PropertyCapRateSlug,
     'nnn-lease-cap-rate': {
       slug: 'nnn-lease-cap-rate',
       propertyTypeName: 'Contrato Net Lease (NNN)',
-      metaTitle: 'Calculadora de Cap Rate para Contratos NNN | Avaliação Comercial',
+      metaTitle: 'Calculadora de Cap Rate NNN — Avaliação Comercial',
       metaDescription:
         'Calcule taxas de capitalização para imóveis de inquilino único com contrato Triple Net (NNN) e estime o preço máximo a partir do aluguel líquido anual.',
       h1: 'Calculadora de Cap Rate NNN e Guia de Avaliação de Inquilino Único',

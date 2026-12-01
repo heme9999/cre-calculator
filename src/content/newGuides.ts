@@ -10,8 +10,8 @@ export interface NewGuidesBundle {
 
 export const enNewGuides: NewGuidesBundle = {
   dscrCompleteGuide: {
-    metaTitle: "The Complete Guide to DSCR (Debt Service Coverage Ratio) | CRE Tools",
-    metaDescription: "Master the Debt Service Coverage Ratio (DSCR): how lenders calculate it, acceptable thresholds by property type, worked examples, and strategies to improve deal coverage.",
+    metaTitle: "Complete Guide to DSCR (Debt Service Coverage Ratio)",
+    metaDescription: "Master DSCR in commercial real estate: formula, lender thresholds by property type, worked examples, and ways to boost coverage.",
     h1: "The Complete Guide to DSCR (Debt Service Coverage Ratio)",
     subtitle: "If you are buying your first commercial property, one number will decide whether a lender says yes: the debt service coverage ratio, or DSCR. It is the first test most commercial lenders run, and it often matters more than the purchase price, the down payment, or even your credit. This guide explains what DSCR is, how to calculate it, what lenders actually look for, and how to improve it \u2014 with real numbers at every step.",
     disclaimer: "The figures and examples in this guide are estimates for educational purposes only and are not tax, legal, or lending advice; loan terms, thresholds, and requirements vary by lender, property, and market, so confirm the terms that apply to your deal with your lender and your own advisors before making any investment decision.",
@@ -74,7 +74,7 @@ export const enNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
-    metaTitle: "Loan Amortization & Balloon Loans: Schedules, Calculations & Refinance | CRE Tools",
+    metaTitle: "Loan Amortization & Balloon Loans: Schedule & Refinance",
     metaDescription: "Understand commercial loan amortization schedules, balloon payments, prepayment penalties, and refinance timing with step-by-step arithmetic.",
     h1: "Loan Amortization and Balloon Loans: How to Read the Table, Plan for the Balloon, and Time a Refinance",
     subtitle: "If you are buying your first commercial property, the loan paperwork will throw two different clocks at you: the loan term and the amortization period. They sound like the same thing. They are not \u2014 and the gap between them is where the balloon payment lives. This guide explains how amortization works, how to read the table your lender sends you, what happens when a balloon comes due, and when to start planning a refinance. Every number below comes from one worked example, so you can follow the math and run your own figures through our [loan payments calculator](https://crecalculators.com/en/calculators/loan-payment/).",
@@ -142,7 +142,7 @@ export const enNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Apartment Building Mortgage Calculator", "slug": "apartment-building-mortgage"}, {"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   cashOnCashVsIrrGuide: {
-    metaTitle: "Cash-on-Cash Return vs IRR: Metric Comparison & Investment Traps | CRE Tools",
+    metaTitle: "Cash-on-Cash Return vs IRR: CRE Comparison & Traps",
     metaDescription: "Compare cash-on-cash yield with multi-year IRR. Learn what each metric reveals, what it conceals, and how to avoid leverage and exit traps.",
     h1: "Cash-on-Cash Return vs IRR: What Each One Tells You (and What Each One Hides)",
     subtitle: "Two properties can look identical on one return measure and completely different on the other. Cash-on-cash return and IRR answer different questions, and first-time investors get into trouble when they use one to answer the other's question.\n\nBoth are useful; neither is the whole story. This guide explains each one, works the same property through both, and shows the traps that make each number look better than it is.",
@@ -205,8 +205,8 @@ export const enNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
   },
   buyVsLeaseGuide: {
-    metaTitle: "Buy vs Lease: Decision Framework & Financial Analysis for CRE | CRE Tools",
-    metaDescription: "Compare buying versus leasing commercial real estate across 5-year and 10-year horizons with full arithmetic, tax impacts, and capital flexibility analysis.",
+    metaTitle: "Buy vs Lease CRE: 5–10 Year Financial Decision Guide",
+    metaDescription: "Compare buying vs leasing commercial property over 5–10 years with step-by-step math, tax impact, and capital flexibility.",
     h1: "Buy vs Lease: A Decision Framework for Commercial Property",
     subtitle: "If your business needs space, sooner or later you face the same question: buy the building or sign a lease? Most people try to answer it by comparing the monthly mortgage payment to the monthly rent. That comparison is misleading. A mortgage payment builds equity and ends; rent rises every year and never comes back. The honest question is not \"which is cheaper this month?\" but \"which costs less over the time I will actually stay \u2014 and what else could the money do?\"\n\nThis guide walks through a full buy-versus-lease comparison with the arithmetic shown step by step, so you can see exactly where the answer flips. You can run the same math with your own numbers in our [buy vs lease calculator](https://crecalculators.com/en/calculators/lease-vs-buy/).",
     sections: [
@@ -276,8 +276,8 @@ export const enNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Buy vs Lease Calculator", "slug": "lease-vs-buy"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   creUnderwritingChecklistGuide: {
-    metaTitle: "Commercial Real Estate Underwriting Checklist: 7 Gates Before You Buy | CRE Tools",
-    metaDescription: "A rigorous 7-gate commercial real estate underwriting checklist. Verify income, audit expenses, check cap rates, debt coverage, cash returns, and stress limits.",
+    metaTitle: "Commercial Real Estate Underwriting Checklist: 7 Gates",
+    metaDescription: "A 7-gate commercial real estate underwriting checklist: verify income, expenses, cap rate, DSCR, cash return, and stress limits.",
     h1: "Commercial Real Estate Underwriting Checklist: Verify the Deal Before You Buy",
     subtitle: "Underwriting is not about finding reasons to buy. It is about finding the reason to walk away before your money is committed. Our companion guide, [How to Underwrite a Commercial Real Estate Deal](https://crecalculators.com/en/guides/how-to-underwrite-a-deal/), walks through the six-step framework: build the NOI, price the deal, test the debt, and check the cash. This checklist is the other half of that job. It turns each step into a verification: a document to check, a number to compute, and a bar the number must clear. Work the gates in order. A fail at any gate stops the deal \u2014 you renegotiate the price, restructure the loan, or walk away. You do not average a fail away with passes elsewhere.",
     sections: [
@@ -690,7 +690,7 @@ export const zhNewGuides: NewGuidesBundle = {
 
 export const esNewGuides: NewGuidesBundle = {
   dscrCompleteGuide: {
-    metaTitle: "Gu\u00eda Completa de DSCR (Cobertura de Servicio de Deuda) | CRE Tools",
+    metaTitle: "Guía Completa de DSCR — Cobertura de Servicio de Deuda",
     metaDescription: "Domine el ratio DSCR en bienes ra\u00edces comerciales: criterios bancarios, requerimientos por tipo de activo, ejemplos pr\u00e1cticos y c\u00f3mo mejorar la cobertura.",
     h1: "La Gu\u00eda Completa de DSCR (Ratio de Cobertura del Servicio de la Deuda)",
     subtitle: "Al adquirir un inmueble comercial, un indicador determina la aprobaci\u00f3n del cr\u00e9dito: el DSCR. Descubra qu\u00e9 es, c\u00f3mo calcularlo y qu\u00e9 exigen los prestamistas.",
@@ -754,8 +754,8 @@ export const esNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
-    metaTitle: "Amortizaci\u00f3n de Pr\u00e9stamos Comerciales y Cr\u00e9ditos Balloon | CRE Tools",
-    metaDescription: "Comprenda tablas de amortizaci\u00f3n en bienes ra\u00edces comerciales, plazos vs amortizaci\u00f3n, pagos balloon y momentos \u00f3ptimos de refinanciamiento.",
+    metaTitle: "Amortización Comercial y Créditos Balloon: Guía CRE",
+    metaDescription: "Comprenda tablas de amortizaci\u00f3n comercial, plazos frente a amortizaci\u00f3n, pagos balloon y cu\u00e1ndo refinanciar.",
     h1: "Amortizaci\u00f3n de Pr\u00e9stamos Comerciales y Cr\u00e9ditos Balloon",
     subtitle: "Comprenda la discrepancia entre el plazo del pr\u00e9stamo y el per\u00edodo de amortizaci\u00f3n, c\u00f3mo interpretar la tabla y cu\u00e1ndo planificar un refinanciamiento.",
     disclaimer: "The figures and examples in this guide are estimates for education only, based on the assumptions stated in the text. They are not tax, legal, or lending advice, and actual loan terms \u2014 including rates, amortization periods, prepayment penalties, and refinance requirements \u2014 vary by lender, program, property, and market conditions. Confirm all terms with your lender and your own advisors before making a decision.",
@@ -822,7 +822,7 @@ export const esNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Apartment Building Mortgage Calculator", "slug": "apartment-building-mortgage"}, {"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   cashOnCashVsIrrGuide: {
-    metaTitle: "Cash-on-Cash vs TIR (IRR): Comparaci\u00f3n y Trampas de Retorno | CRE Tools",
+    metaTitle: "Cash-on-Cash vs TIR (IRR): Comparación y Trampas CRE",
     metaDescription: "Compare el rendimiento en efectivo del primer a\u00f1o (CoC) con la tasa interna de retorno (TIR): cu\u00e1ndo usar cada una y qu\u00e9 trampas evitar.",
     h1: "Retorno Cash-on-Cash vs IRR (TIR): Qu\u00e9 Revela y Qu\u00e9 Oculta Cada M\u00e9trica",
     subtitle: "Dos inmuebles pueden lucir id\u00e9nticos bajo una m\u00e9trica y completamente diferentes bajo la otra. Aprenda a interpretarlas conjuntamente.",
@@ -885,7 +885,7 @@ export const esNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
   },
   buyVsLeaseGuide: {
-    metaTitle: "Comprar vs Alquilar Inmuebles Comerciales: Marco de Decisi\u00f3n | CRE Tools",
+    metaTitle: "Comprar vs Arrendar Inmuebles Comerciales: Marco CRE",
     metaDescription: "Modelo financiero para decidir entre comprar o arrendar espacio comercial: an\u00e1lisis a 5 y 10 a\u00f1os, deducciones fiscales y flexibilidad de capital.",
     h1: "Comprar vs Alquilar: Marco de Decisi\u00f3n para Bienes Ra\u00edces Comerciales",
     subtitle: "Eval\u00fae los factores financieros determinantes: horizonte de permanencia, costos de entrada y salida, acumulaci\u00f3n de patrimonio y costo de oportunidad.",
@@ -956,8 +956,8 @@ export const esNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Buy vs Lease Calculator", "slug": "lease-vs-buy"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   creUnderwritingChecklistGuide: {
-    metaTitle: "Checklist de Evaluaci\u00f3n Inmobiliaria Comercial: 7 Filtros Cr\u00edticos | CRE Tools",
-    metaDescription: "Gu\u00eda rigurosa de due diligence en 7 puertas: verificaci\u00f3n de ingresos, auditor\u00eda de gastos, control de Cap Rate, DSCR, CoC y punto de equilibrio.",
+    metaTitle: "Checklist de Evaluación Inmobiliaria Comercial: 7 Filtros",
+    metaDescription: "Gu\u00eda de debida diligencia en 7 pasos: verifique ingresos, gastos, Cap Rate, DSCR, retorno sobre efectivo y punto de equilibrio.",
     h1: "Checklist de Evaluaci\u00f3n de Bienes Ra\u00edces Comerciales: 7 Puertas Antes de Comprar",
     subtitle: "La evaluaci\u00f3n rigurosa busca la raz\u00f3n para rechazar una mala compra antes de arriesgar su capital. Verifique este checklist paso a paso.",
     sections: [
@@ -1030,7 +1030,7 @@ export const esNewGuides: NewGuidesBundle = {
 
 export const ptNewGuides: NewGuidesBundle = {
   dscrCompleteGuide: {
-    metaTitle: "Guia Completo de DSCR (\u00cdndice de Cobertura do Servi\u00e7o da D\u00edvida) | CRE Tools",
+    metaTitle: "Guia Completo de DSCR — Cobertura do Serviço da Dívida",
     metaDescription: "Entenda o \u00edndice DSCR no setor imobili\u00e1rio comercial: crit\u00e9rios banc\u00e1rios, exig\u00eancias por tipo de im\u00f3vel, c\u00e1lculos e estrat\u00e9gias de cobertura.",
     h1: "O Guia Completo de DSCR (\u00cdndice de Cobertura do Servi\u00e7o da D\u00edvida)",
     subtitle: "Ao adquirir um im\u00f3vel comercial, o DSCR define se a institui\u00e7\u00e3o financeira aprovar\u00e1 o cr\u00e9dito. Veja como calcular e o que os credores exigem.",
@@ -1094,7 +1094,7 @@ export const ptNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "DSCR Calculator", "slug": "dscr"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   loanAmortizationGuide: {
-    metaTitle: "Amortiza\u00e7\u00e3o de Empr\u00e9stimos Comerciais e Financiamento Balloon | CRE Tools",
+    metaTitle: "Amortização Comercial e Empréstimo Balloon: Guia CRE",
     metaDescription: "Compreenda tabelas de amortiza\u00e7\u00e3o imobili\u00e1ria comercial, prazos de pagamento, parcelas balloon e estrat\u00e9gias de refinanciamento.",
     h1: "Amortiza\u00e7\u00e3o de Empr\u00e9stimos Comerciais e Financiamentos Balloon",
     subtitle: "Entenda a diferen\u00e7a entre prazo contratual e per\u00edodo de amortiza\u00e7\u00e3o, como ler o cronograma de parcelas e o momento de refinanciar.",
@@ -1162,7 +1162,7 @@ export const ptNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "Apartment Building Mortgage Calculator", "slug": "apartment-building-mortgage"}, {"title": "DSCR Calculator", "slug": "dscr"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   cashOnCashVsIrrGuide: {
-    metaTitle: "Cash-on-Cash vs TIR (IRR): Diferen\u00e7as e Armadilhas de Retorno | CRE Tools",
+    metaTitle: "Cash-on-Cash vs TIR (IRR): Diferenças e Armadilhas",
     metaDescription: "Compare o retorno de caixa do primeiro ano (CoC) com a taxa interna de retorno (TIR): saiba quando usar cada m\u00e9trica e o que evitar.",
     h1: "Retorno Cash-on-Cash vs IRR (TIR): O Que Cada M\u00e9trica Revela e Oculta",
     subtitle: "Dois im\u00f3veis podem parecer id\u00eanticos sob um indicador e completamente distintos sob outro. Compreenda as respostas de cada c\u00e1lculo.",
@@ -1225,7 +1225,7 @@ export const ptNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Cash-on-Cash Calculator", "slug": "cash-on-cash"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}, {"title": "Cap Rate Calculator", "slug": "cap-rate"}, {"title": "Break-Even Ratio Calculator", "slug": "break-even-ratio"}],
   },
   buyVsLeaseGuide: {
-    metaTitle: "Comprar vs Alugar Im\u00f3veis Comerciais: Modelo de Decis\u00e3o | CRE Tools",
+    metaTitle: "Comprar vs Alugar Imóveis Comerciais: Modelo CRE",
     metaDescription: "Estrutura financeira para decidir entre compra ou loca\u00e7\u00e3o de im\u00f3veis comerciais: horizontes de 5 e 10 anos, tributos e flexibilidade.",
     h1: "Comprar vs Alugar: O Modelo de Decis\u00e3o para Im\u00f3veis Comerciais",
     subtitle: "Ao decidir a sede da sua empresa, descubra por que a compara\u00e7\u00e3o entre aluguel e presta\u00e7\u00e3o pode induzir a erro e como calcular o custo total.",
@@ -1296,7 +1296,7 @@ export const ptNewGuides: NewGuidesBundle = {
     relatedCalculators: [{"title": "Buy vs Lease Calculator", "slug": "lease-vs-buy"}, {"title": "Loan Payment Calculator", "slug": "loan-payment"}, {"title": "NOI Calculator", "slug": "noi"}, {"title": "Deal Analyzer", "slug": "deal-analyzer"}],
   },
   creUnderwritingChecklistGuide: {
-    metaTitle: "Checklist de Avalia\u00e7\u00e3o Imobili\u00e1ria Comercial: 7 Port\u00f5es de An\u00e1lise | CRE Tools",
+    metaTitle: "Checklist de Avaliação Imobiliária Comercial: 7 Portões",
     metaDescription: "Checklist rigoroso de due diligence em 7 etapas: valida\u00e7\u00e3o de receita, auditoria de despesas, confer\u00eancia de Cap Rate, DSCR e estresse.",
     h1: "Checklist de Avalia\u00e7\u00e3o Imobili\u00e1ria Comercial: 7 Port\u00f5es Antes de Comprar",
     subtitle: "A an\u00e1lise criteriosa existe para encontrar motivos concretos para desistir de um mau neg\u00f3cio antes de travar seu capital. Confira os 7 port\u00f5es.",

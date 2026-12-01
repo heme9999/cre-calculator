@@ -53,7 +53,7 @@ export function CapRateVisualGauge({ capRate, purchasePrice, noi, locale }: Prop
             <span className={`text-2xl font-black ${!isValid ? 'text-slate-400' : isNegative ? 'text-rose-600' : 'text-emerald-600'}`}>
               {isValid ? formatPercent(capRate) : '—'}
             </span>
-            <span className="text-xs font-bold text-slate-700">
+            <span className="text-xs font-bold text-slate-700 whitespace-nowrap">
               • {isValid ? getIndicativeTier(capRate) : (isZh ? '等待有效输入' : isEs ? 'Esperando datos válidos' : isPt ? 'Aguardando dados válidos' : 'Awaiting valid inputs')}
             </span>
           </div>

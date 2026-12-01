@@ -1,3 +1,4 @@
+import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { LocaleContent } from './types';
 import { zhNewGuides } from './newGuides';
 
@@ -14,6 +15,7 @@ export const zhContent: LocaleContent = {
     apartmentBuildingMortgage: '公寓楼房贷 (Apartment Mortgage)',
     freeRentalProperty: '出租物业现金流 (Rental Property)',
     dscr: '偿债覆盖率 (DSCR)',
+    debtYield: 'Debt Yield (债务收益率)',
     exchange1031: '1031 Exchange (递延税)',
     leaseVsBuy: 'Lease vs Buy (租买对比)',
     breakEvenRatio: 'Break-Even Ratio (收支平衡比)',
@@ -990,6 +992,11 @@ export const zhContent: LocaleContent = {
       { title: '现金回报率 (Cash-on-Cash) 计算器', slug: 'cash-on-cash' },
     ],
   },
+  debtYield: debtYieldByLocale.zh,
+  rentRollTemplateGuide: enrichmentGuidesByLocale.zh.rentRollTemplateGuide,
+  t12NoiNormalizationGuide: enrichmentGuidesByLocale.zh.t12NoiNormalizationGuide,
+  capRateVsCashOnCashGuide: enrichmentGuidesByLocale.zh.capRateVsCashOnCashGuide,
+  multifamilyUnderwritingGuide: enrichmentGuidesByLocale.zh.multifamilyUnderwritingGuide,
   guidesHub: {
     metaTitle: '商业地产投资指南与实操框架 | CRE Tools',
     metaDescription: '全面的商业地产尽调、NOI重新估算、1031 Exchange流程、全美Cap Rate基准及DSCR华人贷款指南。',
@@ -1023,13 +1030,6 @@ export const zhContent: LocaleContent = {
         description: '一套实用框架，帮你从"这里有个挂牌"走到"这是我的报价"——或者"这是我放弃的理由"。',
         badge: '交易尽调',
         readTime: '10 分钟阅读',
-      },
-      {
-        slug: 'dscr-loan-guide-chinese-investors',
-        title: 'DSCR贷款指南：没有美国信用记录，也能贷款买商业地产',
-        description: '不看你的 W-2 收入、不看美国信用分数，DSCR 贷款按物业本身的租金收入放贷——华人投资者进入美国商业地产市场的实用路径。',
-        badge: '融资贷款',
-        readTime: '8 分钟阅读',
       },
       {
         slug: 'dscr-complete-guide',
@@ -1066,6 +1066,7 @@ export const zhContent: LocaleContent = {
         badge: '交易尽调',
         readTime: '11 分钟阅读',
       },
+      ...enrichmentGuidesByLocale.zh.hubItems,
     ],
   },
 };

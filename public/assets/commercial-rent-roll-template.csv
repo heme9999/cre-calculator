@@ -1,0 +1,17 @@
+﻿Unit,Tenant / Status,Floorplan,Sq Ft,Lease Start,Lease End,Contract Rent ($/mo),Market Rent ($/mo),Loss-to-Lease ($/mo),Concessions ($/mo),Notes
+[HYPOTHETICAL EXAMPLE - 12-UNIT MULTIFAMILY],,,,,,,,,,
+101,Occupied - Lease,1BR / 1BA,680,2026-01-01,2026-12-31,1250,1300,50,0,Standard annual lease
+102,Occupied - Lease,1BR / 1BA,680,2026-03-01,2027-02-28,1280,1300,20,0,Renewed in Q1
+103,Occupied - MTM,1BR / 1BA,680,2024-06-01,MTM,1150,1300,150,0,Flag: Month-to-month below market
+104,Vacant - Down,1BR / 1BA,680,,,0,1300,0,0,Flag: Needs turn CapEx
+105,Occupied - Lease,2BR / 1BA,920,2026-05-01,2027-04-30,1525,1550,25,100,Flag: $100/mo concession active
+106,Occupied - Lease,2BR / 1BA,920,2026-06-01,2027-05-31,1550,1550,0,0,At market
+107,Occupied - Lease,2BR / 1BA,920,2026-06-15,2027-06-14,1550,1550,0,0,Rollover concentration Q2 2027
+108,Occupied - Lease,2BR / 1BA,920,2026-06-20,2027-06-19,1540,1550,10,0,Rollover concentration Q2 2027
+109,Occupied - Lease,2BR / 2BA,1050,2026-02-01,2027-01-31,1700,1725,25,0,Standard lease
+110,Occupied - Lease,2BR / 2BA,1050,2026-04-01,2027-03-31,1725,1725,0,0,At market
+111,Occupied - Notice,2BR / 2BA,1050,2025-12-01,2026-11-30,1675,1725,50,0,Flag: Notice to vacate
+112,Vacant - Ready,2BR / 2BA,1050,,,0,1725,0,0,Marketed at $1725/mo
+[BLANK TEMPLATE ROWS BELOW],,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,

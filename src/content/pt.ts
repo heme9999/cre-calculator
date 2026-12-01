@@ -1,3 +1,4 @@
+import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { LocaleContent } from './types';
 import { ptNewGuides } from './newGuides';
 
@@ -14,6 +15,7 @@ export const ptContent: LocaleContent = {
     apartmentBuildingMortgage: 'Financiamento Multifamiliar',
     freeRentalProperty: 'Imóvel de Locação',
     dscr: 'Cobertura da Dívida (DSCR)',
+    debtYield: 'Debt Yield',
     exchange1031: 'Troca 1031 (Diferimento Fiscal)',
     leaseVsBuy: 'Alugar vs Comprar',
     breakEvenRatio: 'Ponto de Equilíbrio (BER)',
@@ -160,7 +162,7 @@ export const ptContent: LocaleContent = {
   },
   capRate: {
     metaTitle: 'Calculadora de Cap Rate | Taxa de Capitalização Comercial',
-    metaDescription: 'Calcule a taxa de capitalização de imóveis comerciais. Conheça a rentabilidade do seu investimento, compare com o mercado e determine o preço máximo de compra.',
+    metaDescription: 'Calculadora gratuita de Cap Rate comercial: avalie o retorno do ativo e estime o preço máximo de compra sem cadastro.',
     h1: 'Calculadora de Cap Rate (Taxa de Capitalização)',
     subtitle: 'Avalie a rentabilidade desalavancada de imóveis comerciais ou determine o preço máximo de compra com base na sua meta de rendimento.',
     whatIsTitle: 'O que é o Cap Rate e por que é fundamental?',
@@ -230,7 +232,7 @@ export const ptContent: LocaleContent = {
     ],
   },
   cashOnCash: {
-    metaTitle: 'Calculadora de Retorno sobre Caixa (Cash-on-Cash) | Retorno sobre Capital',
+    metaTitle: 'Calculadora Cash-on-Cash | Retorno sobre Caixa CRE',
     metaDescription: 'Calcule o retorno caixa sobre caixa (CoC) para avaliar a alavancagem financeira do seu investimento imobiliário.',
     h1: 'Calculadora de Retorno sobre Caixa (Cash-on-Cash)',
     subtitle: 'Meça a rentabilidade percentual anual gerada por cada dólar desembolsado do seu próprio bolso.',
@@ -268,7 +270,7 @@ export const ptContent: LocaleContent = {
     ],
   },
   loanPayment: {
-    metaTitle: 'Calculadora de Empréstimos Comerciais | Amortização e Parcelas',
+    metaTitle: 'Calculadora de Empréstimo Comercial — Amortização e Parcela',
     metaDescription: 'Calcule parcelas mensais de financiamentos imobiliários comerciais, juros totais e cronogramas de amortização.',
     h1: 'Calculadora de Pagamento de Empréstimo Comercial',
     subtitle: 'Modele parcelas de principal e juros, prazos de amortização e pagamentos de balão (balloon payments).',
@@ -312,8 +314,8 @@ export const ptContent: LocaleContent = {
     ],
   },
   apartmentBuildingMortgage: {
-    metaTitle: 'Calculadora de Financiamento de Edifícios Multifamiliares — Subscrição e Limite de Empréstimo',
-    metaDescription: 'Dimensione financiamentos comerciais para edifícios de apartamentos (5+ unidades) segundo as normas de Agência (Fannie/Freddie), bancos comerciais e HUD 223(f). Dupla verificação por LTV e DSCR.',
+    metaTitle: 'Calculadora de Hipoteca Multifamiliar — LTV e DSCR',
+    metaDescription: 'Calculadora gratuita de hipoteca multifamiliar (5+ unidades): dimensione empréstimos por LTV e DSCR em Banco, Agência e HUD 223(f).',
     h1: 'Calculadora de Financiamento de Edifícios de Apartamentos',
     subtitle: 'Calcule financiamentos imobiliários comerciais para imóveis multifamiliares nos programas de Agência (Fannie Mae / Freddie Mac), bancos comerciais e HUD 223(f). Avalie restrições por LTV e DSCR, parcelas mensais e rentabilidade.',
     whatIsTitle: 'Como é dimensionado um financiamento comercial multifamiliar',
@@ -356,7 +358,7 @@ export const ptContent: LocaleContent = {
     ],
   },
   freeRentalPropertyCalculator: {
-    metaTitle: 'Calculadora Gratuita de Imóveis de Aluguel — Fluxo de Caixa e Retorno',
+    metaTitle: 'Calculadora Gratuita de Aluguel — Fluxo de Caixa CRE',
     metaDescription: 'Analise fluxo de caixa, NOI, Cap Rate, DSCR e retorno Cash-on-Cash para imóveis residenciais multifamiliares e comerciais. Gratuita e sem cadastro.',
     h1: 'Calculadora Gratuita de Imóveis de Aluguel',
     subtitle: 'Análise profissional de fluxo de caixa e subscrição para propriedades de locação. Projete receitas de aluguel, despesas operacionais, cobertura da dívida (DSCR) e retorno sobre capital investido.',
@@ -402,7 +404,7 @@ export const ptContent: LocaleContent = {
   dscr: {
     metaTitle: 'Calculadora de DSCR | Cobertura do Serviço da Dívida',
     metaDescription: 'Calcule o índice de cobertura da dívida (DSCR) para empréstimos comerciais e avalie a aprovação bancária da sua operação.',
-    h1: 'Calculadora de DSCR (Debt Service Coverage Ratio)',
+    h1: 'Calculadora DSCR — Índice de Cobertura do Serviço da Dívida',
     subtitle: 'Verifique se a receita operacional líquida do imóvel atende aos critérios de aprovação de crédito dos bancos comerciais.',
     whatIsTitle: 'O que é o DSCR e por que é fundamental?',
     whatIsContent: 'O Índice de Cobertura do Serviço da Dívida (DSCR, na sigla em inglês) é o principal indicador de risco utilizado por credores de imóveis comerciais para avaliar pedidos de financiamento imobiliário. Ele mede a Receita Operacional Líquida (NOI) anual de um imóvel em relação ao serviço total da dívida anual (pagamentos combinados de amortização e juros), refletindo a margem de segurança entre o fluxo de caixa operacional e as obrigações hipotecárias.\n\nBancos comerciais e credores institucionais geralmente exigem um DSCR mínimo entre 1.20x e 1.25x. Essa margem garante que o imóvel gere fluxo de caixa excedente suficiente para suportar aumentos inesperados de vacância, concessões de aluguel ou custos operacionais crescentes sem inadimplência.',
@@ -564,7 +566,7 @@ export const ptContent: LocaleContent = {
     ],
   },
   capRateBenchmarksGuide: {
-    metaTitle: 'Guia de Cap Rates nos EUA por Mercado e Tipo de Imóvel (Referência Ilustrativa)',
+    metaTitle: 'Guia de Cap Rates nos EUA por Mercado e Imóvel',
     metaDescription: 'Guia educacional de faixas ilustrativas de taxas de capitalização em mercados primários, secundários e terciários dos EUA por tipo de imóvel comercial.',
     h1: 'Padrões de Cap Rate nos EUA por Região Metropolitana e Tipo de Imóvel',
     subtitle: 'Faixas ilustrativas de taxas de capitalização nas principais classes de ativos e níveis de mercados metropolitanos para modelagem e análise.',
@@ -665,8 +667,8 @@ export const ptContent: LocaleContent = {
     ],
   },
   howToEstimateNoiGuide: {
-    metaTitle: 'Como Estimar o NOI sem Histórico Financeiro Completo — Guia CRE',
-    metaDescription: 'Aprenda a estimar a Receita Operacional Líquida (NOI) de um imóvel comercial quando o vendedor não disponibiliza balanços ou ao avaliar obras novas ou negócios fora de mercado.',
+    metaTitle: 'Como Estimar o NOI sem Histórico Financeiro — Guia CRE',
+    metaDescription: 'Aprenda a estimar o NOI comercial sem balanços do vendedor usando aluguéis comparáveis, vacância e despesas operacionais.',
     h1: 'Como Estimar o NOI (Mesmo sem Histórico Financeiro Completo)',
     subtitle: 'Um método prático para reconstruir a receita operacional líquida quando os números do vendedor estão incompletos, inflacionados ou indisponíveis.',
     sections: [
@@ -724,8 +726,8 @@ export const ptContent: LocaleContent = {
     ],
   },
   exchange1031ProcessGuide: {
-    metaTitle: 'Processo Completo de Troca 1031: Prazos de 45 e 180 Dias Passo a Passo',
-    metaDescription: 'Roteiro completo do processo de Troca 1031 nos EUA: estruturação da alienação, contratação do intermediário qualificado e cumprimento dos prazos críticos de 45 e 180 dias.',
+    metaTitle: 'Processo de Troca 1031: Prazos de 45 e 180 Dias',
+    metaDescription: 'Guia da Troca 1031 nos EUA: contratação do intermediário qualificado e cumprimento dos prazos de 45 e 180 dias do IRS.',
     h1: 'O Processo Completo de Troca 1031, Passo a Passo',
     subtitle: 'Como estruturar uma troca 1031 corretamente: da contratação do intermediário qualificado aos prazos críticos de 45 e 180 dias.',
     sections: [
@@ -784,9 +786,9 @@ export const ptContent: LocaleContent = {
     ],
   },
   howToUnderwriteDealGuide: {
-    metaTitle: 'Como Analisar um Investimento Imobiliário Comercial, Passo a Passo',
+    metaTitle: 'Como Analisar um Imóvel Comercial, Passo a Passo',
     metaDescription: 'Guia prático para avaliar negócios imobiliários comerciais: auditoria contábil, métricas fundamentais, financiamento, testes de estresse e due diligence.',
-    h1: 'Como Analisar um Investimento Imobiliário Comercial, Passo a Passo',
+    h1: 'Como Analisar um Imóvel Comercial, Passo a Passo',
     subtitle: 'Um método prático para transformar uma proposta de venda em uma oferta fundamentada ou descartar o negócio.',
     sections: [
       {
@@ -858,8 +860,13 @@ export const ptContent: LocaleContent = {
       { title: 'Calculadora de Ponto de Equilíbrio (BER)', slug: 'break-even-ratio' },
     ],
   },
+  debtYield: debtYieldByLocale.pt,
+  rentRollTemplateGuide: enrichmentGuidesByLocale.pt.rentRollTemplateGuide,
+  t12NoiNormalizationGuide: enrichmentGuidesByLocale.pt.t12NoiNormalizationGuide,
+  capRateVsCashOnCashGuide: enrichmentGuidesByLocale.pt.capRateVsCashOnCashGuide,
+  multifamilyUnderwritingGuide: enrichmentGuidesByLocale.pt.multifamilyUnderwritingGuide,
   guidesHub: {
-    metaTitle: 'Guias de Investimento e Análise Imobiliária Comercial | CRE Tools',
+    metaTitle: 'Guias de Investimento Imobiliário Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologias profissionais de análise de risco, parâmetros de Cap Rate e estruturação de empréstimos comerciais.',
     h1: 'Guias Práticos de Investimento em Imóveis Comerciais',
     subtitle: 'Diretrizes aprofundadas e práticas de análise de investimentos para investidores, corretores e analistas de imóveis comerciais.',
@@ -887,7 +894,7 @@ export const ptContent: LocaleContent = {
       },
       {
         slug: 'how-to-underwrite-a-deal',
-        title: 'Como Analisar um Investimento Imobiliário Comercial, Passo a Passo',
+        title: 'Como Analisar um Imóvel Comercial, Passo a Passo',
         description: 'Um método prático para transformar uma proposta de venda em uma oferta fundamentada ou descartar o negócio.',
         badge: 'Due Diligence',
         readTime: '10 min de leitura',
@@ -927,6 +934,7 @@ export const ptContent: LocaleContent = {
         badge: 'Due Diligence',
         readTime: '11 min de leitura',
       },
+      ...enrichmentGuidesByLocale.pt.hubItems,
     ],
   },
 };

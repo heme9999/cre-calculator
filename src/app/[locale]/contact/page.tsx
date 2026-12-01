@@ -23,7 +23,7 @@ const contactTranslations = {
     directEmail: 'Direct Developer & Feedback Email',
     directEmailSub: 'Formula audits, bug reports, and feature suggestions',
     responseTimes: 'Response Times & Review Standards',
-    responseTimesDesc: 'All inquiries sent via the form below or directly to mayday0064@gmail.com are reviewed personally. We typically respond within 1–2 business days.',
+    responseTimesDesc: 'All inquiries sent via the contact form below are reviewed personally. We typically respond within 1–2 business days.',
     verificationBadge: 'Independent Developer · Verified Contact',
   },
   zh: {
@@ -35,7 +35,7 @@ const contactTranslations = {
     directEmail: '开发者直连邮箱',
     directEmailSub: '由独立开发者 Peter 亲自查收，用于公式核验、Bug 反馈与功能建议',
     responseTimes: '答复时效与反馈说明',
-    responseTimesDesc: '通过下方表单或直接发送至 mayday0064@gmail.com 的邮件均会认真审阅。我们通常在 1–2 个工作日内给予邮件答复。',
+    responseTimesDesc: '通过下方联系表单提交的邮件均会认真审阅。我们通常在 1–2 个工作日内给予邮件答复。',
     verificationBadge: '独立开发者维护 · 真实联系渠道',
   },
   es: {
@@ -47,7 +47,7 @@ const contactTranslations = {
     directEmail: 'Correo Directo del Desarrollador',
     directEmailSub: 'Auditoría de fórmulas, reporte de errores y sugerencias',
     responseTimes: 'Tiempos de Respuesta',
-    responseTimesDesc: 'Todas las consultas enviadas mediante el formulario o directamente a mayday0064@gmail.com se revisan personalmente, con respuesta habitual en 1 a 2 días hábiles.',
+    responseTimesDesc: 'Todas las consultas enviadas mediante el formulario de contacto se revisan personalmente, con respuesta habitual en 1 a 2 días hábiles.',
     verificationBadge: 'Desarrollador Independiente · Contacto Verificado',
   },
   pt: {
@@ -59,7 +59,7 @@ const contactTranslations = {
     directEmail: 'E-mail Direto do Desenvolvedor',
     directEmailSub: 'Auditoria de fórmulas, dúvidas e sugestões de ferramentas',
     responseTimes: 'Prazos de Resposta',
-    responseTimesDesc: 'Todas as mensagens enviadas pelo formulário ou diretamente para mayday0064@gmail.com são respondidas habitualmente em 1 a 2 dias úteis.',
+    responseTimesDesc: 'Todas as mensagens enviadas pelo formulário de contato são respondidas habitualmente em 1 a 2 dias úteis.',
     verificationBadge: 'Desenvolvedor Independente · Contato Verificado',
   },
 };
@@ -108,12 +108,20 @@ export default async function ContactPage({ params }: PageProps) {
             </span>
           </div>
           <p className="text-xs text-slate-500">{t.directEmailSub}</p>
-          <a
-            href="mailto:mayday0064@gmail.com"
-            className="inline-block text-emerald-600 hover:text-emerald-700 font-bold text-base hover:underline font-mono pt-1"
-          >
-            mayday0064@gmail.com
-          </a>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <span
+              dangerouslySetInnerHTML={{
+                __html:
+                  '<!--email_off--><a href="mailto:mayday0064@gmail.com" class="inline-block text-emerald-600 hover:text-emerald-700 font-bold text-base hover:underline font-mono">mayday0064@gmail.com</a><!--/email_off-->',
+              }}
+            />
+            <a
+              href="#contact-form"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors"
+            >
+              {locale === 'zh' ? '使用下方表单' : locale === 'es' ? 'Ir al formulario' : locale === 'pt' ? 'Ir para o formulário' : 'Jump to Form'}
+            </a>
+          </div>
         </div>
 
         <div className="shrink-0 text-xs text-slate-500 bg-slate-50 border border-slate-200 p-3 rounded-xl max-w-xs space-y-1">
@@ -128,7 +136,7 @@ export default async function ContactPage({ params }: PageProps) {
       </div>
 
       {/* Interactive Contact Form */}
-      <section>
+      <section id="contact-form">
         <ContactForm locale={locale} />
       </section>
     </article>

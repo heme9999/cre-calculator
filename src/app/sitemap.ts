@@ -4,11 +4,23 @@ import { SITE_URL } from '@/lib/constants';
 export const dynamic = 'force-static';
 
 function getLastModified(url: string): Date {
-  // Substantially updated on Nov 29, 2026 (About, Editorial, and 9 Guides)
+  // Created or substantially rebuilt on Dec 1, 2026
+  if (
+    url.includes('/calculators/cap-rate/') ||
+    url.includes('/guides/cap-rate-benchmarks-by-city/') ||
+    url.includes('/calculators/debt-yield/') ||
+    url.includes('/guides/rent-roll-template/') ||
+    url.includes('/guides/t12-operating-statement-noi-normalization/') ||
+    url.includes('/guides/cap-rate-vs-cash-on-cash-return/') ||
+    url.includes('/guides/how-to-underwrite-a-multifamily-deal/')
+  ) {
+    return new Date('2026-12-01T05:00:00.000Z');
+  }
+
+  // Substantially updated on Nov 29, 2026 (About, Editorial, and Guides)
   if (
     url.includes('/about/') ||
     url.includes('/editorial/') ||
-    url.includes('/guides/cap-rate-benchmarks-by-city/') ||
     url.includes('/guides/how-to-estimate-noi/') ||
     url.includes('/guides/1031-exchange-process/') ||
     url.includes('/guides/how-to-underwrite-a-deal/') ||
@@ -71,7 +83,7 @@ function getLastModified(url: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
-  // 156 High-Value Indexable URLs (39 Symmetrical Routes × 4 Locales: en, zh, es, pt)
+  // 176 High-Value Indexable URLs (44 Symmetrical Routes × 4 Locales: en, zh, es, pt)
   const approvedUrls = [
     // English Pages (43)
     `${SITE_URL}/en/`,
@@ -82,6 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/calculators/apartment-building-mortgage/`,
     `${SITE_URL}/en/calculators/free-rental-property-calculator/`,
     `${SITE_URL}/en/calculators/dscr/`,
+    `${SITE_URL}/en/calculators/debt-yield/`,
     `${SITE_URL}/en/calculators/1031-exchange/`,
     `${SITE_URL}/en/calculators/lease-vs-buy/`,
     `${SITE_URL}/en/calculators/break-even-ratio/`,
@@ -96,6 +109,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/guides/cash-on-cash-vs-irr/`,
     `${SITE_URL}/en/guides/buy-vs-lease-decision-framework/`,
     `${SITE_URL}/en/guides/commercial-real-estate-underwriting-checklist/`,
+    `${SITE_URL}/en/guides/rent-roll-template/`,
+    `${SITE_URL}/en/guides/t12-operating-statement-noi-normalization/`,
+    `${SITE_URL}/en/guides/cap-rate-vs-cash-on-cash-return/`,
+    `${SITE_URL}/en/guides/how-to-underwrite-a-multifamily-deal/`,
     `${SITE_URL}/en/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/en/calculators/industrial-cap-rate/`,
     `${SITE_URL}/en/calculators/self-storage-cap-rate/`,
@@ -123,6 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/calculators/apartment-building-mortgage/`,
     `${SITE_URL}/zh/calculators/free-rental-property-calculator/`,
     `${SITE_URL}/zh/calculators/dscr/`,
+    `${SITE_URL}/zh/calculators/debt-yield/`,
     `${SITE_URL}/zh/calculators/1031-exchange/`,
     `${SITE_URL}/zh/calculators/lease-vs-buy/`,
     `${SITE_URL}/zh/calculators/break-even-ratio/`,
@@ -137,6 +155,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/guides/cash-on-cash-vs-irr/`,
     `${SITE_URL}/zh/guides/buy-vs-lease-decision-framework/`,
     `${SITE_URL}/zh/guides/commercial-real-estate-underwriting-checklist/`,
+    `${SITE_URL}/zh/guides/rent-roll-template/`,
+    `${SITE_URL}/zh/guides/t12-operating-statement-noi-normalization/`,
+    `${SITE_URL}/zh/guides/cap-rate-vs-cash-on-cash-return/`,
+    `${SITE_URL}/zh/guides/how-to-underwrite-a-multifamily-deal/`,
     `${SITE_URL}/zh/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/zh/calculators/industrial-cap-rate/`,
     `${SITE_URL}/zh/calculators/self-storage-cap-rate/`,
@@ -164,6 +186,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/calculators/apartment-building-mortgage/`,
     `${SITE_URL}/es/calculators/free-rental-property-calculator/`,
     `${SITE_URL}/es/calculators/dscr/`,
+    `${SITE_URL}/es/calculators/debt-yield/`,
     `${SITE_URL}/es/calculators/1031-exchange/`,
     `${SITE_URL}/es/calculators/lease-vs-buy/`,
     `${SITE_URL}/es/calculators/break-even-ratio/`,
@@ -178,6 +201,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/guides/cash-on-cash-vs-irr/`,
     `${SITE_URL}/es/guides/buy-vs-lease-decision-framework/`,
     `${SITE_URL}/es/guides/commercial-real-estate-underwriting-checklist/`,
+    `${SITE_URL}/es/guides/rent-roll-template/`,
+    `${SITE_URL}/es/guides/t12-operating-statement-noi-normalization/`,
+    `${SITE_URL}/es/guides/cap-rate-vs-cash-on-cash-return/`,
+    `${SITE_URL}/es/guides/how-to-underwrite-a-multifamily-deal/`,
     `${SITE_URL}/es/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/es/calculators/industrial-cap-rate/`,
     `${SITE_URL}/es/calculators/self-storage-cap-rate/`,
@@ -205,6 +232,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/calculators/apartment-building-mortgage/`,
     `${SITE_URL}/pt/calculators/free-rental-property-calculator/`,
     `${SITE_URL}/pt/calculators/dscr/`,
+    `${SITE_URL}/pt/calculators/debt-yield/`,
     `${SITE_URL}/pt/calculators/1031-exchange/`,
     `${SITE_URL}/pt/calculators/lease-vs-buy/`,
     `${SITE_URL}/pt/calculators/break-even-ratio/`,
@@ -219,6 +247,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/guides/cash-on-cash-vs-irr/`,
     `${SITE_URL}/pt/guides/buy-vs-lease-decision-framework/`,
     `${SITE_URL}/pt/guides/commercial-real-estate-underwriting-checklist/`,
+    `${SITE_URL}/pt/guides/rent-roll-template/`,
+    `${SITE_URL}/pt/guides/t12-operating-statement-noi-normalization/`,
+    `${SITE_URL}/pt/guides/cap-rate-vs-cash-on-cash-return/`,
+    `${SITE_URL}/pt/guides/how-to-underwrite-a-multifamily-deal/`,
     `${SITE_URL}/pt/calculators/multifamily-cap-rate/`,
     `${SITE_URL}/pt/calculators/industrial-cap-rate/`,
     `${SITE_URL}/pt/calculators/self-storage-cap-rate/`,

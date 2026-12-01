@@ -311,12 +311,12 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               ],
               ber: [
                 { href: `/${locale}/calculators/break-even-ratio/`, label: { en: 'Break-Even Ratio Calculator', zh: 'BER 盈亏平衡率计算器', es: 'Calculadora de Break-Even Ratio', pt: 'Calculadora de Break-Even Ratio' } },
-                { href: `/${locale}/guides/cre-underwriting-checklist/`, label: { en: 'CRE Underwriting Checklist', zh: '商业地产承销核查清单', es: 'Lista de Verificación de Suscripción CRE', pt: 'Checklist de Subscrição CRE' } },
+                { href: `/${locale}/guides/commercial-real-estate-underwriting-checklist/`, label: { en: 'CRE Underwriting Checklist', zh: '商业地产承销核查清单', es: 'Lista de Verificación de Suscripción CRE', pt: 'Checklist de Subscrição CRE' } },
                 { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
               ],
               beo: [
                 { href: `/${locale}/calculators/break-even-ratio/`, label: { en: 'Break-Even Ratio & Occupancy Calculator', zh: 'BER 与盈亏平衡出租率计算器', es: 'Calculadora de BER y Ocupación', pt: 'Calculadora de BER e Ocupação' } },
-                { href: `/${locale}/guides/how-to-underwrite-a-commercial-real-estate-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
+                { href: `/${locale}/guides/how-to-underwrite-a-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
                 { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
               ],
               irr: [
@@ -327,7 +327,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               grm: [
                 { href: `/${locale}/calculators/cap-rate/`, label: { en: 'Cap Rate Calculator', zh: 'Cap Rate 资本化率计算器', es: 'Calculadora de Cap Rate', pt: 'Calculadora de Cap Rate' } },
                 { href: `/${locale}/calculators/noi/`, label: { en: 'NOI Calculator', zh: 'NOI 净营业收入计算器', es: 'Calculadora de NOI', pt: 'Calculadora de NOI' } },
-                { href: `/${locale}/guides/how-to-underwrite-a-commercial-real-estate-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
+                { href: `/${locale}/guides/how-to-underwrite-a-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
               ],
             } as Record<GlossarySlug, { href: string; label: Record<string, string> }[]>
           )[termSlug]?.map((link) => (

@@ -4,3 +4,32 @@
 # 308 Redirect obsolete English DSCR loan guide to DSCR calculator
 /en/guides/dscr-loan-guide-chinese-investors/ /en/calculators/dscr/ 308
 /en/guides/dscr-loan-guide-chinese-investors /en/calculators/dscr/ 308
+
+# 301 Redirects for legacy Deal Analyzer URLs across all 4 locales (§1a)
+/en/calculators/deal-analyzer/ /en/tools/deal-analyzer/ 301
+/en/calculators/deal-analyzer /en/tools/deal-analyzer/ 301
+/zh/calculators/deal-analyzer/ /zh/tools/deal-analyzer/ 301
+/zh/calculators/deal-analyzer /zh/tools/deal-analyzer/ 301
+/es/calculators/deal-analyzer/ /es/tools/deal-analyzer/ 301
+/es/calculators/deal-analyzer /es/tools/deal-analyzer/ 301
+/pt/calculators/deal-analyzer/ /pt/tools/deal-analyzer/ 301
+/pt/calculators/deal-analyzer /pt/tools/deal-analyzer/ 301
+
+# 301 Redirects for legacy guide slugs across all 4 locales (§1b)
+/en/guides/how-to-underwrite-a-commercial-real-estate-deal/ /en/guides/how-to-underwrite-a-deal/ 301
+/en/guides/how-to-underwrite-a-commercial-real-estate-deal /en/guides/how-to-underwrite-a-deal/ 301
+/zh/guides/how-to-underwrite-a-commercial-real-estate-deal/ /zh/guides/how-to-underwrite-a-deal/ 301
+/zh/guides/how-to-underwrite-a-commercial-real-estate-deal /zh/guides/how-to-underwrite-a-deal/ 301
+/es/guides/how-to-underwrite-a-commercial-real-estate-deal/ /es/guides/how-to-underwrite-a-deal/ 301
+/es/guides/how-to-underwrite-a-commercial-real-estate-deal /es/guides/how-to-underwrite-a-deal/ 301
+/pt/guides/how-to-underwrite-a-commercial-real-estate-deal/ /pt/guides/how-to-underwrite-a-deal/ 301
+/pt/guides/how-to-underwrite-a-commercial-real-estate-deal /pt/guides/how-to-underwrite-a-deal/ 301
+
+/en/guides/cre-underwriting-checklist/ /en/guides/commercial-real-estate-underwriting-checklist/ 301
+/en/guides/cre-underwriting-checklist /en/guides/commercial-real-estate-underwriting-checklist/ 301
+/zh/guides/cre-underwriting-checklist/ /zh/guides/commercial-real-estate-underwriting-checklist/ 301
+/zh/guides/cre-underwriting-checklist /zh/guides/commercial-real-estate-underwriting-checklist/ 301
+/es/guides/cre-underwriting-checklist/ /es/guides/commercial-real-estate-underwriting-checklist/ 301
+/es/guides/cre-underwriting-checklist /es/guides/commercial-real-estate-underwriting-checklist/ 301
+/pt/guides/cre-underwriting-checklist/ /pt/guides/commercial-real-estate-underwriting-checklist/ 301
+/pt/guides/cre-underwriting-checklist /pt/guides/commercial-real-estate-underwriting-checklist/ 301

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { getContent } from '@/content';
 import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
-import { JsonLd, getWebSiteJsonLd, getFaqPageJsonLd } from '@/components/seo/JsonLd';
+import { JsonLd, getWebSiteJsonLd, getFaqPageJsonLd, getOrganizationJsonLd } from '@/components/seo/JsonLd';
 import { Calculator, ArrowRight, TrendingUp, ShieldCheck, Zap, Workflow, BookOpen, Layers, HelpCircle, CheckCircle, UserCheck, Calendar } from 'lucide-react';
 import { DealAnalyzerPreview } from '@/components/home/DealAnalyzerPreview';
 import { buildSeoMetadata } from '@/lib/seo';
@@ -48,11 +48,11 @@ export default async function HomePage({ params }: PageProps) {
   );
 
   const faqJsonLd = getFaqPageJsonLd(homeData.faqs);
+  const orgJsonLd = getOrganizationJsonLd(locale);
 
   return (
     <div className="space-y-16 py-4">
-      <JsonLd data={jsonLdData} />
-      <JsonLd data={faqJsonLd} />
+      <JsonLd data={[jsonLdData, orgJsonLd, faqJsonLd]} />
 
       {/* Hero Section */}
       <section className="pt-2">

@@ -546,7 +546,7 @@ export function DealAnalyzerTool({ locale }: Props) {
               <button
                 type="button"
                 onClick={() => setShowStressTest(!showStressTest)}
-                className={`flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-xl font-bold text-xs transition-[background-color,border-color,transform] duration-150 ease-out active-press shadow-xs ${
+                className={`flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap shrink-0 transition-[background-color,border-color,transform] duration-150 ease-out active-press shadow-xs ${
                   showStressTest
                     ? 'bg-amber-500 hover:bg-amber-600 text-white'
                     : 'bg-slate-800 text-slate-200 border border-slate-700/80'
@@ -625,7 +625,7 @@ export function DealAnalyzerTool({ locale }: Props) {
             <button
               type="button"
               onClick={() => setShowStressTest(!showStressTest)}
-              className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs transition-[background-color,border-color,transform] duration-150 ease-out active-press shadow-xs ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs whitespace-nowrap shrink-0 transition-[background-color,border-color,transform] duration-150 ease-out active-press shadow-xs ${
                 showStressTest
                   ? 'bg-amber-500 hover:bg-amber-600 text-white'
                   : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80'
@@ -936,7 +936,7 @@ export function DealAnalyzerTool({ locale }: Props) {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   {t.ruleEvaluation}
                 </span>
-                <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${baseBadge.badge}`}>
+                <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap ${baseBadge.badge}`}>
                   <BaseIcon className="w-3.5 h-3.5" />
                   {baseBadge.label}
                 </span>

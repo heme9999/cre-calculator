@@ -26,18 +26,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = isZh
     ? '商业地产 (CRE) 核心财务指标词汇表 | CRE 词典'
     : isEs
-    ? 'Glosario Financiero de Bienes Raíces Comerciales (CRE) | Fórmulas y Siglas'
+    ? 'Glosario Financiero de Bienes Raíces Comerciales (CRE)'
     : isPt
-    ? 'Glossário Financeiro de Imóveis Comerciais (CRE) | Fórmulas e Siglas'
+    ? 'Glossário Financeiro de Imóveis Comerciais (CRE)'
     : 'Commercial Real Estate (CRE) Financial Glossary & Acronyms';
 
   const description = isZh
     ? '详解美国商业地产核心财务缩写与指标：NOI、Cap Rate、DSCR、BER、BEO、IRR、GRM。包含公式推导与在线计算工具。'
     : isEs
-    ? 'Glosario completo de análisis en bienes raíces comerciales: definiciones, fórmulas matemáticas y parámetros para NOI, Cap Rate, DSCR, BER, BEO, IRR y GRM.'
+    ? 'Glosario de bienes raíces comerciales: definiciones, fórmulas y ejemplos para NOI, Cap Rate, DSCR, BER, BEO, IRR y GRM.'
     : isPt
     ? 'Glossário completo de análise de imóveis comerciais: definições, fórmulas matemáticas e parâmetros para NOI, Cap Rate, DSCR, BER, BEO, IRR e GRM.'
-    : 'Comprehensive commercial real estate underwriting glossary. Definitions, mathematical formulas, and benchmark rules for NOI, Cap Rate, DSCR, BER, BEO, IRR, and GRM.';
+    : 'Commercial real estate underwriting glossary: definitions, formulas, and examples for NOI, Cap Rate, DSCR, BER, BEO, IRR, and GRM.';
 
   return buildSeoMetadata({
     path: 'glossary',

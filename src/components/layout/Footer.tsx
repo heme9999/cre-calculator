@@ -81,6 +81,11 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/calculators/debt-yield/`} className="hover:text-emerald-400 transition-colors">
+                  {nav.debtYield}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/calculators/1031-exchange/`} className="hover:text-emerald-400 transition-colors">
                   {nav.exchange1031}
                 </Link>

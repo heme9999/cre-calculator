@@ -11,9 +11,25 @@ interface Props {
   content: ArticleGuideContent;
   locale: string;
   guideSlug: string;
+  datePublished?: string;
+  dateModified?: string;
+  downloadBanner?: {
+    href: string;
+    filename: string;
+    title: string;
+    subtitle: string;
+    buttonLabel: string;
+  };
 }
 
-export function ArticleGuideView({ content, locale, guideSlug }: Props) {
+export function ArticleGuideView({
+  content,
+  locale,
+  guideSlug,
+  datePublished = '2026-07-31',
+  dateModified = '2026-11-29',
+  downloadBanner,
+}: Props) {
   const isZh = locale === 'zh';
   const isEs = locale === 'es';
   const isPt = locale === 'pt';
@@ -25,7 +41,9 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
     content.h1,
     content.metaDescription,
     `${SITE_URL}/${locale}/guides/${guideSlug}/`,
-    locale
+    locale,
+    datePublished,
+    dateModified
   );
 
   const plainFaqs = (content.faqs || []).map((f) => ({
@@ -58,6 +76,15 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
           >
             {isZh ? '作者：Peter (独立开发者)' : isEs ? 'Autor: Peter (Desarrollador)' : isPt ? 'Autor: Peter (Desenvolvedor)' : 'By Peter (Independent Developer)'}
           </Link>
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-200">
+            {isZh
+              ? `发布：${datePublished} · 更新：${dateModified}`
+              : isEs
+              ? `Publicado: ${datePublished} · Actualizado: ${dateModified}`
+              : isPt
+              ? `Publicado: ${datePublished} · Atualizado: ${dateModified}`
+              : `Published: ${datePublished} · Updated: ${dateModified}`}
+          </span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
@@ -71,6 +98,23 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
       {/* Structured Underwriting Workflow Infographic */}
       {guideSlug === 'how-to-underwrite-a-deal' && (
         <UnderwritingWorkflowDiagram locale={locale} />
+      )}
+
+      {/* Free Template Download Banner (Zero Email Gate) */}
+      {downloadBanner && (
+        <section className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="space-y-1">
+            <h2 className="text-base font-bold text-emerald-950">{downloadBanner.title}</h2>
+            <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">{downloadBanner.subtitle}</p>
+          </div>
+          <a
+            href={downloadBanner.href}
+            download={downloadBanner.filename}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0 transition-colors shadow-xs"
+          >
+            <span>{downloadBanner.buttonLabel}</span>
+          </a>
+        </section>
       )}
 
       {/* Deal Analyzer Action Banner for Underwriting Guide */}
@@ -244,7 +288,7 @@ export function ArticleGuideView({ content, locale, guideSlug }: Props) {
             {content.relatedCalculators.map((rel) => (
               <Link
                 key={rel.slug}
-                href={`/${locale}/calculators/${rel.slug}/`}
+                href={rel.slug === 'deal-analyzer' ? `/${locale}/tools/deal-analyzer/` : `/${locale}/calculators/${rel.slug}/`}
                 className="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl p-4 flex items-center justify-between transition-all group"
               >
                 <span className="text-sm font-semibold text-slate-200 group-hover:text-emerald-400">
