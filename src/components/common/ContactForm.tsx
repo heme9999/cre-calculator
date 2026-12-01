@@ -11,7 +11,7 @@ interface ContactFormProps {
 const FORM_STRINGS = {
   en: {
     title: 'Send a Message Directly to Peter',
-    subtitle: 'All formula inquiries, bug reports, and suggestions are sent directly to mayday0064@gmail.com.',
+    subtitle: 'All formula inquiries, bug reports, and suggestions are sent directly to our developer inbox.',
     nameLabel: 'Your Name',
     namePlaceholder: 'e.g. Sarah Jenkins',
     emailLabel: 'Email Address',
@@ -36,7 +36,7 @@ const FORM_STRINGS = {
   },
   zh: {
     title: '直接向开发者留言',
-    subtitle: '所有公式疑问、Bug 反馈与功能建议将直接投递至 mayday0064@gmail.com。',
+    subtitle: '所有公式疑问、Bug 反馈与功能建议将直接投递至开发者邮箱。',
     nameLabel: '您的姓名',
     namePlaceholder: '例如：张先生 / 李女士',
     emailLabel: '电子邮箱',
@@ -61,7 +61,7 @@ const FORM_STRINGS = {
   },
   es: {
     title: 'Enviar Mensaje Directo a Peter',
-    subtitle: 'Todas las consultas sobre fórmulas y errores se envían directamente a mayday0064@gmail.com.',
+    subtitle: 'Todas las consultas sobre fórmulas y errores se envían directamente al desarrollador.',
     nameLabel: 'Nombre Completo',
     namePlaceholder: 'ej. Carlos Mendoza',
     emailLabel: 'Correo Electrónico',
@@ -86,7 +86,7 @@ const FORM_STRINGS = {
   },
   pt: {
     title: 'Enviar Mensagem Direta a Peter',
-    subtitle: 'Todas as dúvidas sobre fórmulas e melhorias são encaminhadas diretamente para mayday0064@gmail.com.',
+    subtitle: 'Todas as dúvidas sobre fórmulas e melhorias são encaminhadas diretamente ao desenvolvedor.',
     nameLabel: 'Nome Completo',
     namePlaceholder: 'ex. Rodrigo Silva',
     emailLabel: 'E-mail para Contato',
@@ -278,13 +278,17 @@ export function ContactForm({ locale }: ContactFormProps) {
           <span>{isSubmitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
 
-        <a
-          href={`mailto:mayday0064@gmail.com?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || 'Hello Peter,')}`}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+        <button
+          type="button"
+          onClick={() => {
+            const addr = ['mayday0064', 'gmail.com'].join('@');
+            window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || 'Hello Peter,')}`;
+          }}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
         >
           <Mail className="w-3.5 h-3.5 text-slate-500" />
           <span>Open in Mail App</span>
-        </a>
+        </button>
       </div>
     </form>
   );
