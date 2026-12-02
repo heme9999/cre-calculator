@@ -57,6 +57,7 @@ export interface UiTranslations {
     companyHeader: string;
     aboutUs: string;
     methodology: string;
+    editorialLink: string;
     contactUs: string;
     privacy: string;
     terms: string;
@@ -64,6 +65,7 @@ export interface UiTranslations {
     authorsLink: string;
     sitemapLink: string;
     cookieSettings: string;
+    shortDisclaimer: string;
     disclaimer: string;
   };
   capRateCalc: {
@@ -215,6 +217,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       companyHeader: 'Company & Legal',
       aboutUs: 'About Us',
       methodology: 'Methodology',
+      editorialLink: 'Editorial Standards',
       contactUs: 'Contact Us',
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
@@ -222,6 +225,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       authorsLink: 'Authors',
       sitemapLink: 'Sitemap',
       cookieSettings: 'Cookie Settings',
+      shortDisclaimer: 'Results are estimates for education and screening only — not investment, lending, or tax advice.',
       disclaimer: 'Disclaimer: The tools and information on this site are provided for financial estimation purposes only and do not constitute legal, tax, or professional investment advice. Always consult a qualified CPA or licensed real estate attorney before executing transactions.',
     },
     capRateCalc: {
@@ -371,6 +375,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       companyHeader: '关于与条款',
       aboutUs: '关于我们',
       methodology: '公式与方法论',
+      editorialLink: '编辑与审核标准',
       contactUs: '联系我们',
       privacy: '隐私政策',
       terms: '服务条款',
@@ -378,6 +383,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       authorsLink: '作者与编审',
       sitemapLink: '网站地图',
       cookieSettings: 'Cookie 设置',
+      shortDisclaimer: '计算结果仅供教学演示与初步筛选估算，不构成任何投资、放贷或税务建议。',
       disclaimer: '免责声明：本站所有计算器与示例仅供财务估算与参考，不构成任何法律、税务或专业投资建议。商业地产投资具有风险，决策前请咨询注册会计师（CPA）及专业执业律师。',
     },
     capRateCalc: {
@@ -527,6 +533,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       companyHeader: 'Empresa y Legal',
       aboutUs: 'Acerca de Nosotros',
       methodology: 'Metodología y Fórmulas',
+      editorialLink: 'Estándares Editoriales',
       contactUs: 'Contacto',
       privacy: 'Política de Privacidad',
       terms: 'Términos de Uso',
@@ -534,6 +541,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       authorsLink: 'Autores',
       sitemapLink: 'Mapa del Sitio',
       cookieSettings: 'Configuración de Cookies',
+      shortDisclaimer: 'Los resultados son estimaciones solo para fines educativos y de análisis preliminar; no constituyen asesoramiento de inversión, crédito o fiscal.',
       disclaimer: 'Descargo de responsabilidad: Todas las calculadoras y ejemplos en este sitio se ofrecen únicamente con fines de estimación financiera y no constituyen asesoramiento legal, fiscal o de inversión profesional. Siempre consulte a un contador público certificado (CPA) o abogado calificado antes de tomar decisiones.',
     },
     capRateCalc: {
@@ -683,6 +691,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       companyHeader: 'Empresa e Termos Legais',
       aboutUs: 'Sobre Nós',
       methodology: 'Metodologia e Fórmulas',
+      editorialLink: 'Padrões Editoriais',
       contactUs: 'Contato',
       privacy: 'Política de Privacidade',
       terms: 'Termos de Uso',
@@ -690,6 +699,7 @@ export const uiTranslations: Record<Locale, UiTranslations> = {
       authorsLink: 'Autores',
       sitemapLink: 'Mapa do Site',
       cookieSettings: 'Configurações de Cookies',
+      shortDisclaimer: 'Os resultados são estimativas apenas para fins educacionais e de triagem — não constituem aconselhamento de investimento, crédito ou tributário.',
       disclaimer: 'Aviso Legal: Todas as calculadoras e exemplos neste site são fornecidos apenas para fins de estimativa financeira e não constituem consultoria jurídica, tributária ou de investimento profissional. Sempre consulte um contador certificado (CPA) ou advogado antes de fechar negócios.',
     },
     capRateCalc: {

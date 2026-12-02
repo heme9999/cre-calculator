@@ -29,6 +29,10 @@ const AUTHORS_COPY: Record<
     correctionsTitle: string;
     correctionsBefore: string;
     correctionsAfter: string;
+    stayCurrentTitle: string;
+    stayCurrentBody: string;
+    doesTitle: string;
+    doesBody: string;
     lastUpdated: string;
   }
 > = {
@@ -53,6 +57,12 @@ const AUTHORS_COPY: Record<
       'If you spot a mathematical discrepancy, a broken citation, or an edge-case rounding issue, email your input parameters to ',
     correctionsAfter:
       '. Verified formula errors are patched, unit-tested, and redeployed with a note on the affected page.',
+    stayCurrentTitle: 'How pages stay current',
+    stayCurrentBody:
+      'Rate references (Federal Reserve H.15), Freddie Mac Optigo underwriting guidelines, and IRS Section 1031 procedural references are reviewed on a quarterly basis. When an agency or statutory link moves or updates, the affected guide and its dateModified stamp are updated in the same commit. Automated pre-deploy checks verify all internal links, JSON-LD schemas, and mathematical assertions before every Cloudflare Pages release.',
+    doesTitle: 'What Peter does — and does not do',
+    doesBody:
+      'Peter builds and maintains the client-side calculation engines, writes the explanatory guides, and verifies worked examples against standard real estate finance formulas. Peter does not provide individualized property appraisals, broker opinions of value, tax preparation, legal representation, or loan underwriting commitments.',
     lastUpdated: 'Last updated: December 2026.',
   },
   zh: {
@@ -76,6 +86,12 @@ const AUTHORS_COPY: Record<
       '如果您发现数学公式差异、失效引用或边界舍入问题，请将您的输入参数发送邮件至 ',
     correctionsAfter:
       '。经核实的公式错误将及时修补、补充单元测试并重新部署，同时在受影响页面注明修订。',
+    stayCurrentTitle: '页面如何保持时效性',
+    stayCurrentBody:
+      '基准利率参考（美联储 H.15 统计公报）、Freddie Mac Optigo 承销参数以及美国国税局 IRS 第 1031 条款程序指引均按季度复核。当机构或法规引用链接发生变更时，受影响的指南及其 dateModified 更新时间戳会在同一次代码提交中同步更新。每次部署至 Cloudflare Pages 前，自动化构建脚本都会校验全站内链、JSON-LD 结构化数据与数学公式断言。',
+    doesTitle: 'Peter 负责什么——以及不提供什么服务',
+    doesBody:
+      'Peter 负责构建与维护纯前端计算引擎、编写实操指南，并依据标准商业地产金融公式核验所有演算示例。Peter 不提供针对单一物业的正式估值报告、经纪人估价意见（BOV）、税务申报代理、法律代理或贷款承销承诺。',
     lastUpdated: '最后更新：2026 年 12 月。',
   },
   es: {
@@ -99,6 +115,12 @@ const AUTHORS_COPY: Record<
       'Si detecta una discrepancia matemática, una cita rota o un problema de redondeo en un caso límite, envíe sus parámetros por correo a ',
     correctionsAfter:
       '. Los errores de fórmula verificados se corrigen, se someten a pruebas unitarias y se vuelven a desplegar con una nota en la página afectada.',
+    stayCurrentTitle: 'Cómo se mantienen actualizadas las páginas',
+    stayCurrentBody:
+      'Las referencias de tasas (Federal Reserve H.15), las pautas de suscripción de Freddie Mac Optigo y las referencias de procedimiento de la Sección 1031 del IRS se revisan trimestralmente. Cuando un enlace institucional o normativo cambia, la guía afectada y su fecha dateModified se actualizan en el mismo commit. Las comprobaciones previas al despliegue verifican los enlaces internos, los esquemas JSON-LD y las aserciones matemáticas antes de cada publicación en Cloudflare Pages.',
+    doesTitle: 'Qué hace Peter — y qué no hace',
+    doesBody:
+      'Peter desarrolla y mantiene los motores de cálculo en el navegador, redacta las guías explicativas y verifica los ejemplos prácticos frente a fórmulas estándar de finanzas inmobiliarias comerciales. Peter no realiza tasaciones individuales de propiedades, opiniones de valor de corretaje, preparación de declaraciones fiscales, representación legal ni compromisos de crédito.',
     lastUpdated: 'Última actualización: diciembre de 2026.',
   },
   pt: {
@@ -122,6 +144,12 @@ const AUTHORS_COPY: Record<
       'Se você encontrar uma divergência matemática, citação quebrada ou problema de arredondamento em casos extremos, envie seus parâmetros por e-mail para ',
     correctionsAfter:
       '. Erros de fórmula verificados são corrigidos, testados em testes unitários e reimplantados com uma nota na página afetada.',
+    stayCurrentTitle: 'Como as páginas são mantidas atualizadas',
+    stayCurrentBody:
+      'As referências de taxas (Federal Reserve H.15), os parâmetros de subscrição do Freddie Mac Optigo e as referências procedimentais da Seção 1031 do IRS são revisados trimestralmente. Quando um link institucional ou regulatório muda, o guia afetado e seu carimbo dateModified são atualizados no mesmo commit. As verificações automatizadas antes da implantação validam todos os links internos, esquemas JSON-LD e asserções matemáticas antes de cada publicação no Cloudflare Pages.',
+    doesTitle: 'O que Peter faz — e o que não faz',
+    doesBody:
+      'Peter constrói e mantém os mecanismos de cálculo no navegador, escreve os guias explicativos e verifica os exemplos práticos com fórmulas padrão de finanças imobiliárias comerciais. Peter não fornece avaliações individuais de imóveis, pareceres de valor de corretagem, preparação tributária, representação jurídica ou compromissos de financiamento.',
     lastUpdated: 'Última atualização: dezembro de 2026.',
   },
 };
@@ -223,6 +251,16 @@ export default async function AuthorsPage({ params }: PageProps) {
           </a>
           {copy.correctionsAfter}
         </p>
+
+        <div className="space-y-2 pt-2">
+          <h3 className="text-base font-bold text-slate-900">{copy.stayCurrentTitle}</h3>
+          <p>{copy.stayCurrentBody}</p>
+        </div>
+
+        <div className="space-y-2 pt-1">
+          <h3 className="text-base font-bold text-slate-900">{copy.doesTitle}</h3>
+          <p>{copy.doesBody}</p>
+        </div>
 
         <p className="text-xs sm:text-sm text-slate-500 pt-2 border-t border-slate-100">
           {copy.lastUpdated}

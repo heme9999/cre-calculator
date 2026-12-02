@@ -1,6 +1,7 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
+import { round3GuidesByLocale } from './round3Guides';
 import { LocaleContent } from './types';
 import { esNewGuides } from './newGuides';
 
@@ -186,6 +187,8 @@ export const esContent: LocaleContent = {
       { question: '¿El Cap Rate incluye pagos de hipoteca?', answer: 'No. El Cap Rate es una métrica no apalancada; los pagos de principal e intereses se excluyen deliberadamente para comparar inmuebles de manera neutral.' },
       { question: '¿Qué se incluye dentro del NOI?', answer: 'El NOI es igual al Ingreso Bruto Efectivo (alquiler bruto potencial más otros ingresos, menos vacancia e incobrables) menos los gastos operativos recurrentes como impuestos prediales, seguros, servicios, mantenimiento y administración. Excluye servicio de deuda, CapEx, depreciación e impuestos sobre la renta.' },
       { question: '¿Cómo afecta cambiar el precio de compra al Cap Rate?', answer: 'Con un NOI anual constante, un precio de compra más alto reduce el Cap Rate y uno más bajo lo eleva. Por ejemplo, $168,000 de NOI a $2,400,000 equivalen a un 7.00% de Cap Rate, mientras que pagar $2,800,000 lo comprime a 6.00%.' },
+      { question: '¿Cuál es la diferencia entre el Cap Rate inicial y el Cap Rate de salida?', answer: 'El Cap Rate inicial divide el NOI del Año 1 entre el precio de compra, mientras que el Cap Rate de salida estima el valor de venta futuro al cierre del horizonte. Los analistas prudentes suelen proyectar un Cap Rate de salida entre 25 y 75 puntos base más alto.' },
+      { question: '¿Cuánto valor agrega cada $10,000 de mejora en NOI a un Cap Rate del 7.00%?', answer: 'Dividir $10,000 entre 7.00% equivale a $142,857 de valor implícito adicional ($10,000 ÷ 0.07), ya que los inmuebles comerciales se valoran por múltiplos de ingreso neto.' },
     ],
     relatedTitle: 'Calculadoras Financieras Relacionadas',
     relatedCalculators: [
@@ -887,6 +890,8 @@ export const esContent: LocaleContent = {
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.es.multifamilyUnderwritingGuide,
   dscrTemplateStressGuide: adsenseGuidesByLocale.es.dscrTemplateStressGuide,
   multifamilyTeardownGuide: adsenseGuidesByLocale.es.multifamilyTeardownGuide,
+  breakEvenVsOccupancyGuide: round3GuidesByLocale.es.breakEvenVsOccupancyGuide,
+  dscrThreePathsGuide: round3GuidesByLocale.es.dscrThreePathsGuide,
   guidesHub: {
     metaTitle: 'Guías de Inversión y Debida Diligencia Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologías profesionales de análisis de inversiones, puntos de referencia de Cap Rate y optimización de préstamos comerciales.',
@@ -958,6 +963,7 @@ export const esContent: LocaleContent = {
       },
       ...enrichmentGuidesByLocale.es.hubItems,
       ...adsenseGuidesByLocale.es.hubItems,
+      ...round3GuidesByLocale.es.hubItems,
     ],
   },
 };

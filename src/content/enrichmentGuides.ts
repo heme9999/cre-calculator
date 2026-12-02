@@ -42,6 +42,10 @@ export const debtYieldByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPage
         question: 'Which loan amount and NOI period does this calculation use?',
         answer: 'Debt Yield uses the initial senior mortgage principal in USD and verified trailing 12-month (T-12) annual NOI at closing (see OCC Commercial Real Estate Lending guidance). Pro-forma or stabilized annual NOI is typically used only for earn-outs or exit-test covenants.',
       },
+      {
+        question: 'How do Debt Yield, Cap Rate, and LTV mathematically connect?',
+        answer: 'Debt Yield equals Cap Rate divided by LTV (Debt Yield = Cap Rate ÷ LTV). For example, an 8.11% going-in Cap Rate financed at 75.0% LTV produces a 10.82% Debt Yield (8.11% ÷ 0.75 = 10.82%).',
+      },
     ],
     relatedTitle: 'Related Underwriting Calculators',
     relatedCalculators: [
@@ -89,6 +93,10 @@ export const debtYieldByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPage
       {
         question: '该指标计算时使用哪一笔贷款金额与哪一周期的 NOI？',
         answer: 'Debt Yield 使用以美元计价的初始优先级贷款本金，以及交割时已核实的过去 12 个月（T-12）年度 NOI（参见 OCC 商业地产审贷指引）；远期稳定 NOI 通常仅用于后续追加放款或退出测试条款。',
+      },
+      {
+        question: 'Debt Yield、Cap Rate 与 LTV 三者在数学上有什么关系？',
+        answer: 'Debt Yield 等于 Cap Rate 除以 LTV（Debt Yield = Cap Rate ÷ LTV）。例如 8.11% 进场 Cap Rate 按 75.0% LTV 融资，对应的 Debt Yield 恰好为 10.82%（8.11% ÷ 0.75 = 10.82%）。',
       },
     ],
     relatedTitle: '相关信贷与承销工具',
@@ -138,6 +146,10 @@ export const debtYieldByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPage
         question: '¿Qué monto de préstamo y período de NOI utiliza este cálculo?',
         answer: 'El Debt Yield utiliza el capital principal inicial del préstamo sénior en USD y el NOI anual verificado de los últimos 12 meses (T-12) al cierre, conforme a las pautas de supervisión del OCC; el NOI estabilizado futuro solo suele contar para desembolsos posteriores.',
       },
+      {
+        question: '¿Cómo se relacionan matemáticamente el Debt Yield, el Cap Rate y el LTV?',
+        answer: 'El Debt Yield es igual al Cap Rate dividido entre el LTV (Debt Yield = Cap Rate ÷ LTV). Por ejemplo, un Cap Rate de 8.11% con 75.0% LTV arroja un 10.82% de Debt Yield.',
+      },
     ],
     relatedTitle: 'Calculadoras de Crédito Relacionadas',
     relatedCalculators: [
@@ -185,6 +197,10 @@ export const debtYieldByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPage
       {
         question: 'Qual valor de empréstimo e período de NOI esse cálculo utiliza?',
         answer: 'O Debt Yield utiliza o principal inicial do empréstimo sênior em USD e o NOI anual verificado dos últimos 12 meses (T-12) no fechamento, conforme diretrizes do OCC; o NOI estabilizado futuro conta apenas para liberações condicionais.',
+      },
+      {
+        question: 'Como Debt Yield, Cap Rate e LTV se conectam matematicamente?',
+        answer: 'O Debt Yield equivale ao Cap Rate dividido pelo LTV (Debt Yield = Cap Rate ÷ LTV). Por exemplo, um Cap Rate de 8,11% financiado a 75,0% LTV gera 10,82% de Debt Yield.',
       },
     ],
     relatedTitle: 'Calculadoras de Crédito Relacionadas',
@@ -358,6 +374,14 @@ export const enrichmentGuidesByLocale: Record<
         {
           question: 'Why does a 12-month trailing statement beat a 3-month annualized snapshot?',
           answer: 'A full T-12 captures seasonal utility spikes, annual insurance renewals, and semi-annual tax payments that a 3-month annualized T-3 can distort.',
+        },
+        {
+          question: 'Why must buyers re-underwrite property taxes instead of copying the seller’s T-12 tax bill?',
+          answer: 'In many U.S. jurisdictions, an arm’s-length sale triggers a tax reassessment toward the new purchase price. Copying an outdated seller assessment can overstate Year-1 NOI and DSCR.',
+        },
+        {
+          question: 'Should I normalize a management fee if the current owner self-manages the property?',
+          answer: 'Yes. Commercial lenders almost always underwrite a 4%–6% third-party management fee on EGI regardless of whether the current owner manages the building personally.',
         },
       ],
       dataSourcesTitle: 'Primary References',
@@ -678,6 +702,14 @@ export const enrichmentGuidesByLocale: Record<
           question: '为什么 T-12 比最近 3 个月年化数据（T-3）更可靠？',
           answer: '完整 12 个月能覆盖冬夏水电波动、年度保险续费和半年期房产税支出，避免季节性偏差。',
         },
+        {
+          question: '为什么买家不能直接照抄卖方 T-12 上的房产税金额？',
+          answer: '在美国许多州县，物业成交会触发按新成交价重新评估房产税。如果直接沿用卖方旧税单，往往会虚高首年 NOI 与 DSCR。',
+        },
+        {
+          question: '如果现任业主自己亲自管理物业，正常化时还需要计提物业管理费吗？',
+          answer: '需要。无论卖方是否亲自代管，商业放贷机构在承销时几乎都会按 EGI 的 4%–6% 计入市场化第三方管理费。',
+        },
       ],
       dataSourcesTitle: '主要参考来源',
       dataSources: [
@@ -997,6 +1029,14 @@ export const enrichmentGuidesByLocale: Record<
           question: '¿Por qué es mejor un T-12 completo que un trimestre anualizado?',
           answer: 'Un T-12 captura estacionalidad climática, primas de seguro anuales y pagos semestrales de impuestos.',
         },
+        {
+          question: '¿Por qué el comprador debe recalcular el impuesto predial en lugar de copiar el T-12 del vendedor?',
+          answer: 'En muchas jurisdicciones de EE. UU., la compraventa activa una reevaluación fiscal sobre el nuevo precio de compra; usar el impuesto histórico del vendedor inflaría el NOI.',
+        },
+        {
+          question: '¿Se debe normalizar un honorario de administración si el dueño actual autogestiona el inmueble?',
+          answer: 'Sí. Los bancos suelen exigir un cargo de administración profesional del 4%–6% del EGI aunque el propietario no se pague un salario aparte.',
+        },
       ],
       dataSourcesTitle: 'Referencias Primarias',
       dataSources: [
@@ -1315,6 +1355,14 @@ export const enrichmentGuidesByLocale: Record<
         {
           question: 'Por que um T-12 completo supera um trimestre anualizado?',
           answer: 'Um T-12 captura sazonalidade climática, renovações anuais de seguro e pagamentos semestrais de impostos.',
+        },
+        {
+          question: 'Por que o comprador deve recalcular o imposto predial em vez de copiar o T-12 do vendedor?',
+          answer: 'Em muitas jurisdições dos EUA, a venda dispara uma reavaliação fiscal pelo novo preço de aquisição; copiar o imposto antigo superestima o NOI do Ano 1.',
+        },
+        {
+          question: 'É necessário incluir taxa de administração se o proprietário atual faz autogestão?',
+          answer: 'Sim. Os bancos quase sempre deduzem uma taxa de gestão de mercado de 4%–6% da EGI mesmo quando o dono administra o imóvel pessoalmente.',
         },
       ],
       dataSourcesTitle: 'Referências Primárias',

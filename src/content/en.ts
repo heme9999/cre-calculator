@@ -1,6 +1,7 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
+import { round3GuidesByLocale } from './round3Guides';
 import { LocaleContent } from './types';
 import { enNewGuides } from './newGuides';
 
@@ -263,6 +264,14 @@ export const enContent: LocaleContent = {
       {
         question: 'How does changing the purchase price affect cap rate?',
         answer: 'Holding annual NOI constant, a higher purchase price lowers the cap rate, while a lower purchase price raises it. For example, $168,000 of NOI at $2,400,000 is a 7.00% cap rate, whereas paying $2,800,000 compresses the going-in cap rate to 6.00%.',
+      },
+      {
+        question: 'What is the difference between a Going-In Cap Rate and an Exit Cap Rate?',
+        answer: 'Going-In Cap Rate divides Year-1 NOI by the acquisition price, while Exit (Reversion) Cap Rate estimates the sale price at the end of the holding period (Terminal NOI ÷ Exit Cap Rate). Conservative underwriters typically model an Exit Cap Rate 25 to 75 basis points higher than the Going-In Cap Rate to account for building aging and interest-rate uncertainty.',
+      },
+      {
+        question: 'How much property value does each $10,000 of NOI improvement add at a 7.00% cap rate?',
+        answer: 'Dividing the $10,000 NOI gain by a 7.00% cap rate adds $142,857 in implied property value ($10,000 ÷ 0.07). Because commercial buildings trade on income multiples, verified expense savings or rent growth compound directly into equity.',
       },
     ],
     relatedTitle: 'Related Calculators',
@@ -965,6 +974,8 @@ export const enContent: LocaleContent = {
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.en.multifamilyUnderwritingGuide,
   dscrTemplateStressGuide: adsenseGuidesByLocale.en.dscrTemplateStressGuide,
   multifamilyTeardownGuide: adsenseGuidesByLocale.en.multifamilyTeardownGuide,
+  breakEvenVsOccupancyGuide: round3GuidesByLocale.en.breakEvenVsOccupancyGuide,
+  dscrThreePathsGuide: round3GuidesByLocale.en.dscrThreePathsGuide,
   guidesHub: {
     metaTitle: "Commercial Real Estate Guides & Frameworks | CRE Tools",
     metaDescription: "Practical, step-by-step guides on commercial real estate underwriting, NOI estimation, 1031 exchanges, and market cap rate benchmarks.",
@@ -1036,6 +1047,7 @@ export const enContent: LocaleContent = {
       },
       ...enrichmentGuidesByLocale.en.hubItems,
       ...adsenseGuidesByLocale.en.hubItems,
+      ...round3GuidesByLocale.en.hubItems,
     ],
   },
 };

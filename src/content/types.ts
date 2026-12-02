@@ -209,5 +209,7 @@ export interface LocaleContent {
   multifamilyUnderwritingGuide: ArticleGuideContent;
   dscrTemplateStressGuide: ArticleGuideContent;
   multifamilyTeardownGuide: ArticleGuideContent;
+  breakEvenVsOccupancyGuide: ArticleGuideContent;
+  dscrThreePathsGuide: ArticleGuideContent;
   guidesHub: GuidesHubPageContent;
 }

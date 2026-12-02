@@ -1,6 +1,7 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
+import { round3GuidesByLocale } from './round3Guides';
 import { LocaleContent } from './types';
 import { ptNewGuides } from './newGuides';
 
@@ -186,6 +187,8 @@ export const ptContent: LocaleContent = {
       { question: 'O Cap Rate inclui as parcelas do empréstimo?', answer: 'Não. O Cap Rate é uma métrica desalavancada; parcelas de amortização e juros são deliberadamente excluídas para permitir comparações neutras entre propriedades.' },
       { question: 'O que está incluído no NOI?', answer: 'O NOI equivale à Receita Bruta Efetiva (aluguel potencial bruto mais outras receitas, menos vacância e inadimplência) menos despesas operacionais recorrentes como IPTU/impostos prediais, seguro, utilidades, manutenção e administração. Exclui serviço da dívida, CapEx, depreciação e imposto de renda.' },
       { question: 'Como alterar o preço de compra afeta o Cap Rate?', answer: 'Mantendo o NOI anual constante, um preço de compra maior reduz o Cap Rate e um preço menor o eleva. Por exemplo, $168,000 de NOI por $2,400,000 gera 7,00% de Cap Rate, enquanto pagar $2,800,000 comprime a taxa para 6,00%.' },
+      { question: 'Qual a diferença entre Cap Rate de entrada e Cap Rate de saída?', answer: 'O Cap Rate de entrada divide o NOI do Ano 1 pelo preço de compra, enquanto o Cap Rate de saída estima o preço de revenda futuro ao final do período de posse. Análises conservadoras costumam projetar um Cap Rate de saída de 25 a 75 bps acima da entrada.' },
+      { question: 'Quanto valor cada $10,000 de ganho no NOI acrescenta a um Cap Rate de 7,00%?', answer: 'Dividir $10,000 por 7,00% equivale a $142,857 em valor implícito adicional ($10,000 ÷ 0,07), pois imóveis comerciais são precificados pelo múltiplo de geração de NOI.' },
     ],
     relatedTitle: 'Calculadoras Financeiras Relacionadas',
     relatedCalculators: [
@@ -887,6 +890,8 @@ export const ptContent: LocaleContent = {
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.pt.multifamilyUnderwritingGuide,
   dscrTemplateStressGuide: adsenseGuidesByLocale.pt.dscrTemplateStressGuide,
   multifamilyTeardownGuide: adsenseGuidesByLocale.pt.multifamilyTeardownGuide,
+  breakEvenVsOccupancyGuide: round3GuidesByLocale.pt.breakEvenVsOccupancyGuide,
+  dscrThreePathsGuide: round3GuidesByLocale.pt.dscrThreePathsGuide,
   guidesHub: {
     metaTitle: 'Guias de Investimento Imobiliário Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologias profissionais de análise de risco, parâmetros de Cap Rate e estruturação de empréstimos comerciais.',
@@ -958,6 +963,7 @@ export const ptContent: LocaleContent = {
       },
       ...enrichmentGuidesByLocale.pt.hubItems,
       ...adsenseGuidesByLocale.pt.hubItems,
+      ...round3GuidesByLocale.pt.hubItems,
     ],
   },
 };

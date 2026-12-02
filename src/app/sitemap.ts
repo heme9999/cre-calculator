@@ -4,6 +4,20 @@ import { SITE_URL } from '@/lib/constants';
 export const dynamic = 'force-static';
 
 function getLastModified(url: string): Date {
+  // Created or substantially updated on Dec 2, 2026 (Round 3)
+  if (
+    url.includes('/methodology/') ||
+    url.includes('/guides/break-even-ratio-vs-occupancy/') ||
+    url.includes('/guides/dscr-stress-three-paths-to-1-15x/') ||
+    url.includes('/glossary/cash-on-cash/') ||
+    url.includes('/glossary/yield-on-cost/') ||
+    url.includes('/glossary/1031-exchange/') ||
+    url.includes('/glossary/lease-vs-buy/') ||
+    url.includes('/authors/')
+  ) {
+    return new Date('2026-12-02T02:00:00.000Z');
+  }
+
   // Created or substantially rebuilt on Dec 1, 2026
   if (
     url.includes('/calculators/cap-rate/') ||
@@ -91,7 +105,7 @@ function getLastModified(url: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
-  // 176 High-Value Indexable URLs (44 Symmetrical Routes × 4 Locales: en, zh, es, pt)
+  // 232 High-Value Indexable URLs (58 Symmetrical Routes × 4 Locales: en, zh, es, pt)
   const approvedUrls = [
     // English Pages (43)
     `${SITE_URL}/en/`,
@@ -138,10 +152,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/glossary/irr/`,
     `${SITE_URL}/en/glossary/grm/`,
     `${SITE_URL}/en/glossary/debt-yield/`,
+    `${SITE_URL}/en/glossary/cash-on-cash/`,
+    `${SITE_URL}/en/glossary/yield-on-cost/`,
+    `${SITE_URL}/en/glossary/1031-exchange/`,
+    `${SITE_URL}/en/glossary/lease-vs-buy/`,
+    `${SITE_URL}/en/guides/break-even-ratio-vs-occupancy/`,
+    `${SITE_URL}/en/guides/dscr-stress-three-paths-to-1-15x/`,
     `${SITE_URL}/en/about/`,
     `${SITE_URL}/en/privacy/`,
     `${SITE_URL}/en/contact/`,
     `${SITE_URL}/en/editorial/`,
+    `${SITE_URL}/en/methodology/`,
     `${SITE_URL}/en/terms/`,
     `${SITE_URL}/en/disclaimer/`,
     `${SITE_URL}/en/authors/`,
@@ -191,10 +212,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/glossary/irr/`,
     `${SITE_URL}/zh/glossary/grm/`,
     `${SITE_URL}/zh/glossary/debt-yield/`,
+    `${SITE_URL}/zh/glossary/cash-on-cash/`,
+    `${SITE_URL}/zh/glossary/yield-on-cost/`,
+    `${SITE_URL}/zh/glossary/1031-exchange/`,
+    `${SITE_URL}/zh/glossary/lease-vs-buy/`,
+    `${SITE_URL}/zh/guides/break-even-ratio-vs-occupancy/`,
+    `${SITE_URL}/zh/guides/dscr-stress-three-paths-to-1-15x/`,
     `${SITE_URL}/zh/about/`,
     `${SITE_URL}/zh/privacy/`,
     `${SITE_URL}/zh/contact/`,
     `${SITE_URL}/zh/editorial/`,
+    `${SITE_URL}/zh/methodology/`,
     `${SITE_URL}/zh/terms/`,
     `${SITE_URL}/zh/disclaimer/`,
     `${SITE_URL}/zh/authors/`,
@@ -244,10 +272,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/glossary/irr/`,
     `${SITE_URL}/es/glossary/grm/`,
     `${SITE_URL}/es/glossary/debt-yield/`,
+    `${SITE_URL}/es/glossary/cash-on-cash/`,
+    `${SITE_URL}/es/glossary/yield-on-cost/`,
+    `${SITE_URL}/es/glossary/1031-exchange/`,
+    `${SITE_URL}/es/glossary/lease-vs-buy/`,
+    `${SITE_URL}/es/guides/break-even-ratio-vs-occupancy/`,
+    `${SITE_URL}/es/guides/dscr-stress-three-paths-to-1-15x/`,
     `${SITE_URL}/es/about/`,
     `${SITE_URL}/es/privacy/`,
     `${SITE_URL}/es/contact/`,
     `${SITE_URL}/es/editorial/`,
+    `${SITE_URL}/es/methodology/`,
     `${SITE_URL}/es/terms/`,
     `${SITE_URL}/es/disclaimer/`,
     `${SITE_URL}/es/authors/`,
@@ -297,10 +332,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/glossary/irr/`,
     `${SITE_URL}/pt/glossary/grm/`,
     `${SITE_URL}/pt/glossary/debt-yield/`,
+    `${SITE_URL}/pt/glossary/cash-on-cash/`,
+    `${SITE_URL}/pt/glossary/yield-on-cost/`,
+    `${SITE_URL}/pt/glossary/1031-exchange/`,
+    `${SITE_URL}/pt/glossary/lease-vs-buy/`,
+    `${SITE_URL}/pt/guides/break-even-ratio-vs-occupancy/`,
+    `${SITE_URL}/pt/guides/dscr-stress-three-paths-to-1-15x/`,
     `${SITE_URL}/pt/about/`,
     `${SITE_URL}/pt/privacy/`,
     `${SITE_URL}/pt/contact/`,
     `${SITE_URL}/pt/editorial/`,
+    `${SITE_URL}/pt/methodology/`,
     `${SITE_URL}/pt/terms/`,
     `${SITE_URL}/pt/disclaimer/`,
     `${SITE_URL}/pt/authors/`,

@@ -1,6 +1,7 @@
 import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides';
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
+import { round3GuidesByLocale } from './round3Guides';
 import { LocaleContent } from './types';
 import { zhNewGuides } from './newGuides';
 
@@ -263,6 +264,14 @@ export const zhContent: LocaleContent = {
       {
         question: '调整购买价格会如何影响 Cap Rate？',
         answer: '在年度 NOI 保持不变的情况下，购买价格越高，Cap Rate 越低；购买价格越低，Cap Rate 越高。例如年 NOI 为 $168,000 时，按 $2,400,000 成交对应 7.00% Cap Rate，若涨价到 $2,800,000 则会被压缩至 6.00%。',
+      },
+      {
+        question: '进场 Cap Rate（Going-In）与退出 Cap Rate（Exit）有何区别？',
+        answer: '进场 Cap Rate 用首年 NOI 除以收购价格，而退出 Cap Rate 用于估算持有期末的转售估值（期末 NOI ÷ 退出 Cap Rate）。稳健的承销模型通常会在进场 Cap Rate 基础上加 25 至 75 个基点作为退出假设，以反映楼龄增加与利率周期波动。',
+      },
+      {
+        question: '在 7.00% Cap Rate 下，每增加 $10,000 年化 NOI 能提升多少物业估值？',
+        answer: '用 $10,000 除以 7.00%，对应约 $142,857 的隐含估值提升（$10,000 ÷ 0.07）。商业地产按净收益倍数定价，因此核实后的降本或涨租能直接放大净资产价值。',
       },
     ],
     relatedTitle: '相关计算器',
@@ -1025,6 +1034,8 @@ export const zhContent: LocaleContent = {
   multifamilyUnderwritingGuide: enrichmentGuidesByLocale.zh.multifamilyUnderwritingGuide,
   dscrTemplateStressGuide: adsenseGuidesByLocale.zh.dscrTemplateStressGuide,
   multifamilyTeardownGuide: adsenseGuidesByLocale.zh.multifamilyTeardownGuide,
+  breakEvenVsOccupancyGuide: round3GuidesByLocale.zh.breakEvenVsOccupancyGuide,
+  dscrThreePathsGuide: round3GuidesByLocale.zh.dscrThreePathsGuide,
   guidesHub: {
     metaTitle: '商业地产投资指南与实操框架 | CRE Tools',
     metaDescription: '全面的商业地产尽调、NOI重新估算、1031 Exchange流程、全美Cap Rate基准及DSCR华人贷款指南。',
@@ -1096,6 +1107,7 @@ export const zhContent: LocaleContent = {
       },
       ...enrichmentGuidesByLocale.zh.hubItems,
       ...adsenseGuidesByLocale.zh.hubItems,
+      ...round3GuidesByLocale.zh.hubItems,
     ],
   },
 };

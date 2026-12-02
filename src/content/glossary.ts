@@ -35,7 +35,13 @@ export const GLOSSARY_SLUGS = [
   'irr',
   'grm',
   'debt-yield',
+  'cash-on-cash',
+  'yield-on-cost',
+  '1031-exchange',
+  'lease-vs-buy',
 ] as const;
+
+import { round3GlossaryByLocale } from './round3Glossary';
 
 export type GlossarySlug = (typeof GLOSSARY_SLUGS)[number];
 
@@ -349,6 +355,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         { question: 'How do you calculate maximum loan amount from a target Debt Yield?', answer: 'Divide verified annual NOI by the lender’s minimum Debt Yield percentage. For example, $350,000 NOI ÷ 10.0% = $3,500,000 maximum loan proceeds.' },
       ],
     },
+    ...round3GlossaryByLocale.en,
   },
   zh: {
     'noi': {
@@ -659,6 +666,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         { question: '如何根据目标 Debt Yield 反推最高贷款额度？', answer: '用核实后的年度 NOI 除以贷方最低 Debt Yield 即可。例如 $350,000 NOI ÷ 10.0% = $3,500,000 最高可贷额。' },
       ],
     },
+    ...round3GlossaryByLocale.zh,
   },
   es: {
     'noi': {
@@ -969,6 +977,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         { question: '¿Cómo calcular el préstamo máximo desde un Debt Yield objetivo?', answer: 'Divida el NOI anual verificado entre el porcentaje mínimo de Debt Yield. Por ejemplo, $350,000 ÷ 10.0% = $3,500,000.' },
       ],
     },
+    ...round3GlossaryByLocale.es,
   },
   pt: {
     'noi': {
@@ -1279,5 +1288,6 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         { question: 'Como calcular o empréstimo máximo a partir de um Debt Yield alvo?', answer: 'Divida o NOI anual verificado pelo percentual mínimo de Debt Yield. Por exemplo, $350,000 ÷ 10,0% = $3,500,000.' },
       ],
     },
+    ...round3GlossaryByLocale.pt,
   },
 };

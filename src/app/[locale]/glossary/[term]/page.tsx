@@ -336,6 +336,26 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 { href: `/${locale}/guides/dscr-complete-guide/`, label: { en: 'DSCR Complete Guide', zh: 'DSCR 偿债覆盖率完整指南', es: 'Guía Completa de DSCR', pt: 'Guia Completo de DSCR' } },
                 { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
               ],
+              'cash-on-cash': [
+                { href: `/${locale}/calculators/cash-on-cash/`, label: { en: 'Cash-on-Cash Calculator', zh: 'Cash-on-Cash 现金回报率计算器', es: 'Calculadora Cash-on-Cash', pt: 'Calculadora Cash-on-Cash' } },
+                { href: `/${locale}/guides/cap-rate-vs-cash-on-cash-return/`, label: { en: 'Cap Rate vs. Cash-on-Cash Guide', zh: 'Cap Rate 与 CoC 对比指南', es: 'Guía Cap Rate vs. Cash-on-Cash', pt: 'Guia Cap Rate vs. Cash-on-Cash' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
+              'yield-on-cost': [
+                { href: `/${locale}/calculators/yield-on-cost/`, label: { en: 'Yield on Cost Calculator', zh: 'Yield on Cost 成本收益率计算器', es: 'Calculadora Yield on Cost', pt: 'Calculadora Yield on Cost' } },
+                { href: `/${locale}/calculators/cap-rate/`, label: { en: 'Cap Rate Calculator', zh: 'Cap Rate 资本化率计算器', es: 'Calculadora de Cap Rate', pt: 'Calculadora de Cap Rate' } },
+                { href: `/${locale}/calculators/irr/`, label: { en: 'IRR Calculator', zh: 'IRR 内部收益率计算器', es: 'Calculadora de IRR', pt: 'Calculadora de IRR' } },
+              ],
+              '1031-exchange': [
+                { href: `/${locale}/calculators/1031-exchange/`, label: { en: '1031 Exchange Calculator', zh: '1031 Exchange 延税计算器', es: 'Calculadora 1031 Exchange', pt: 'Calculadora 1031 Exchange' } },
+                { href: `/${locale}/guides/1031-exchange-process/`, label: { en: '1031 Exchange Process Guide', zh: '1031 Exchange 流程指南', es: 'Guía de Intercambio 1031', pt: 'Guia de Troca 1031' } },
+                { href: `/${locale}/calculators/cap-rate/`, label: { en: 'Cap Rate Calculator', zh: 'Cap Rate 资本化率计算器', es: 'Calculadora de Cap Rate', pt: 'Calculadora de Cap Rate' } },
+              ],
+              'lease-vs-buy': [
+                { href: `/${locale}/calculators/lease-vs-buy/`, label: { en: 'Lease vs. Buy Calculator', zh: '租买对比计算器', es: 'Calculadora Arrendamiento vs. Compra', pt: 'Calculadora Locação vs. Compra' } },
+                { href: `/${locale}/guides/buy-vs-lease-decision-framework/`, label: { en: 'Buying vs. Leasing Guide', zh: '商业物业租买决策指南', es: 'Guía Comprar vs. Arrendar', pt: 'Guia Comprar vs. Locar' } },
+                { href: `/${locale}/calculators/loan-payment/`, label: { en: 'Commercial Loan Payment Calculator', zh: '商业贷款月供计算器', es: 'Calculadora de Préstamo Comercial', pt: 'Calculadora de Financiamento Comercial' } },
+              ],
             } as Record<GlossarySlug, { href: string; label: Record<string, string> }[]>
           )[termSlug]?.map((link) => (
             <Link

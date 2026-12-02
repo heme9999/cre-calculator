@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { getContent } from '@/content';
 import { Building2, ShieldAlert } from 'lucide-react';
 import { getUiTranslations } from '@/lib/translations';
-import { resolveLocale } from '@/lib/constants';
-import { PrivacyConsentButton } from '@/components/common/PrivacyConsentButton';
 
 interface FooterProps {
   locale: string;
@@ -161,8 +159,13 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/editorial/`} className="hover:text-emerald-400 transition-colors">
+                <Link href={`/${locale}/methodology/`} className="hover:text-emerald-400 transition-colors">
                   {t.footer.methodology}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/editorial/`} className="hover:text-emerald-400 transition-colors">
+                  {t.footer.editorialLink}
                 </Link>
               </li>
               <li>
@@ -195,9 +198,11 @@ export function Footer({ locale }: FooterProps) {
                   {t.footer.sitemapLink}
                 </a>
               </li>
-              <li>
-                <PrivacyConsentButton locale={resolveLocale(locale)} label={t.footer.cookieSettings} />
-              </li>
+              <li
+                dangerouslySetInnerHTML={{
+                  __html: `<a href="javascript:googlefc.callbackQueue.push(googlefc.showRevocationMessage)" class="hover:text-emerald-400 transition-colors cursor-pointer">${t.footer.cookieSettings}</a>`,
+                }}
+              />
             </ul>
           </div>
         </div>
@@ -205,9 +210,10 @@ export function Footer({ locale }: FooterProps) {
         {/* Legal Disclaimer Box */}
         <div className="bg-slate-800/60 border border-slate-800 rounded-xl p-4 mb-8 text-xs text-slate-400 flex items-start gap-2.5">
           <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-          <p>
-            {t.footer.disclaimer}
-          </p>
+          <div className="space-y-1">
+            <p className="font-medium text-slate-300">{t.footer.shortDisclaimer}</p>
+            <p>{t.footer.disclaimer}</p>
+          </div>
         </div>
 
         {/* Copyright */}
