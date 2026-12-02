@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, ShieldCheck, AlertTriangle, ShieldAlert, CheckCircle2, Info, ArrowRight, Scale, TrendingDown, Sparkles, BookOpen } from 'lucide-react';
@@ -227,8 +228,7 @@ export function DscrCalculator({ locale }: Props) {
     }
   }, [noi, annualDebtService, monthlyPayment, isMonthlyInput, propertyValue, interestRate, amortizationYears, targetLtv, targetDebtYield, targetDscr]);
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('noi', noi.toString());
     if (isMonthlyInput) {
@@ -237,7 +237,14 @@ export function DscrCalculator({ locale }: Props) {
     } else {
       params.set('debt', annualDebtService.toString());
     }
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [noi, isMonthlyInput, monthlyPayment, annualDebtService]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

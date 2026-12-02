@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { PaymentType } from '@/lib/loanCalculations';
@@ -158,11 +159,41 @@ export function DealAnalyzerTool({ locale }: Props) {
 
   const { base, stress } = calculateDealAnalysis(input, locale);
 
+  const buildShareUrl = useCallback(() => {
+    const encodedHash = encodeDealAnalyzerHash({
+      purchasePrice,
+      closingCostsPercent,
+      grossPotentialIncome,
+      vacancyRate,
+      operatingExpenses,
+      downPaymentPercent,
+      interestRate,
+      amortizationYears,
+      paymentType,
+      hasBalloon,
+      balloonYears,
+    });
+    return `${window.location.origin}${window.location.pathname}#${encodedHash}`;
+  }, [
+    purchasePrice,
+    closingCostsPercent,
+    grossPotentialIncome,
+    vacancyRate,
+    operatingExpenses,
+    downPaymentPercent,
+    interestRate,
+    amortizationYears,
+    paymentType,
+    hasBalloon,
+    balloonYears,
+  ]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
   // Action handlers
   const handleCopyLink = async () => {
     if (typeof window === 'undefined') return;
-    const encodedHash = encodeDealAnalyzerHash(input);
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${encodedHash}`;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);

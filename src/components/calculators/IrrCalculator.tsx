@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatNumberWithCommas } from '@/lib/utils';
 import { Calculator, TrendingUp, AlertTriangle, ArrowRight } from 'lucide-react';
@@ -37,6 +38,54 @@ export function IrrCalculator({ locale }: Props) {
   const [cf4, setCf4] = useState<number>(8000);
   const [cf5, setCf5] = useState<number>(8000);
   const [saleProceeds, setSaleProceeds] = useState<number>(120000);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const applyHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return;
+      try {
+        const params = new URLSearchParams(hash);
+        const pInv = params.get('inv');
+        const pCf1 = params.get('cf1');
+        const pCf2 = params.get('cf2');
+        const pCf3 = params.get('cf3');
+        const pCf4 = params.get('cf4');
+        const pCf5 = params.get('cf5');
+        const pSale = params.get('sale');
+        if (pInv && !isNaN(Number(pInv))) setInitialInvestment(Number(pInv));
+        if (pCf1 && !isNaN(Number(pCf1))) setCf1(Number(pCf1));
+        if (pCf2 && !isNaN(Number(pCf2))) setCf2(Number(pCf2));
+        if (pCf3 && !isNaN(Number(pCf3))) setCf3(Number(pCf3));
+        if (pCf4 && !isNaN(Number(pCf4))) setCf4(Number(pCf4));
+        if (pCf5 && !isNaN(Number(pCf5))) setCf5(Number(pCf5));
+        if (pSale && !isNaN(Number(pSale))) setSaleProceeds(Number(pSale));
+      } catch {
+        // ignore
+      }
+    };
+    const timer = setTimeout(applyHash, 0);
+    window.addEventListener('hashchange', applyHash);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('hashchange', applyHash);
+    };
+  }, []);
+
+  const buildShareUrl = useCallback(() => {
+    const params = new URLSearchParams({
+      inv: initialInvestment.toString(),
+      cf1: cf1.toString(),
+      cf2: cf2.toString(),
+      cf3: cf3.toString(),
+      cf4: cf4.toString(),
+      cf5: cf5.toString(),
+      sale: saleProceeds.toString(),
+    });
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [initialInvestment, cf1, cf2, cf3, cf4, cf5, saleProceeds]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
 
   const result = useMemo(
     () => solveIrr(initialInvestment, [cf1, cf2, cf3, cf4, cf5], saleProceeds),
@@ -116,7 +165,7 @@ export function IrrCalculator({ locale }: Props) {
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(buildShareUrl());
     } catch {
       // ignore
     }

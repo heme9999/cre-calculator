@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, TrendingUp, AlertCircle, Info, ArrowRight } from 'lucide-react';
@@ -115,8 +116,7 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
     }
   }, [purchasePrice, noi, mode, targetCapRate]);
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     if (mode === 'forward') {
       params.set('p', purchasePrice.toString());
@@ -127,7 +127,14 @@ export function CapRateCalculator({ locale, defaultPrice, defaultNoi }: Props) {
       params.set('t', targetCapRate.toString());
       if (purchasePrice > 0) params.set('p', purchasePrice.toString());
     }
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [mode, purchasePrice, noi, targetCapRate]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

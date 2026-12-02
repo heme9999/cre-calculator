@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { DEFAULT_DEAL_INPUT } from '@/lib/dealAnalyzerCalculations';
@@ -126,14 +127,20 @@ export function BreakEvenRatioCalculator({ locale }: Props) {
       : `Break-even ratio is ${formatPercent(breakEvenRatio)}, approaching standard commercial lender maximum limits. Cushion is tight.`;
   }
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('gpi', grossPotentialIncome.toString());
     params.set('vac', vacancyRate.toString());
     params.set('opex', operatingExpenses.toString());
     params.set('ads', annualDebtService.toString());
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [grossPotentialIncome, vacancyRate, operatingExpenses, annualDebtService]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

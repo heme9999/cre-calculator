@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import { formatCurrency, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, ShieldAlert, CheckCircle2, Calendar, FileText, ArrowRight, Layers } from 'lucide-react';
 import { Exchange1031Timeline } from './visuals/Exchange1031Timeline';
@@ -149,8 +150,7 @@ export function Exchange1031Calculator({ locale }: Props) {
   const idDeadlineDate = calculateDeadlineDate(closingDate, 45);
   const exchangeDeadlineDate = calculateDeadlineDate(closingDate, 180);
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('sp', salePrice.toString());
     params.set('basis', originalCostBasis.toString());
@@ -160,7 +160,14 @@ export function Exchange1031Calculator({ locale }: Props) {
     params.set('st', stateTaxRate.toString());
     params.set('fs', filingStatus);
     params.set('magi', sellerMagi.toString());
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [salePrice, originalCostBasis, depreciationTaken, sellingExpenses, capitalGainsRate, stateTaxRate, filingStatus, sellerMagi]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

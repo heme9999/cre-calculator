@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-react';
@@ -76,16 +77,22 @@ export function DebtYieldCalculator({ locale }: Props) {
     setAmortYears(25);
   };
 
-  const handleShare = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams({
       mode,
       noi: noi.toString(),
       loan: loanAmount.toString(),
       target: targetDebtYield.toString(),
     });
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [mode, noi, loanAmount, targetDebtYield]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShare = async () => {
+    if (typeof window === 'undefined') return;
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}#${params.toString()}`);
+      await navigator.clipboard.writeText(buildShareUrl());
     } catch {
       // ignore
     }

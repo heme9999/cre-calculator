@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import {
@@ -46,29 +47,77 @@ export function ApartmentBuildingMortgageCalculator({ locale }: Props) {
   useEffect(() => {
     const applyInputs = () => {
       if (typeof window === 'undefined') return;
-      try {
-        const saved = sessionStorage.getItem(storageKey);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed.propertyPrice) setPropertyPrice(Number(parsed.propertyPrice));
-          if (parsed.units) setUnits(Number(parsed.units));
-          if (parsed.monthlyRentPerUnit) setMonthlyRentPerUnit(Math.round(Number(parsed.monthlyRentPerUnit) * 100) / 100);
-          if (parsed.vacancyRate !== undefined) setVacancyRate(Math.round(Number(parsed.vacancyRate) * 100) / 100);
-          if (parsed.opexRatio !== undefined) setOpexRatio(Math.round(Number(parsed.opexRatio) * 100) / 100);
-          if (parsed.maxLtv !== undefined) setMaxLtv(Number(parsed.maxLtv));
-          if (parsed.minDscr !== undefined) setMinDscr(Number(parsed.minDscr));
-          if (parsed.interestRate !== undefined) setInterestRate(Number(parsed.interestRate));
-          if (parsed.amortizationYears !== undefined) setAmortizationYears(Number(parsed.amortizationYears));
-          if (parsed.selectedPreset) setSelectedPreset(parsed.selectedPreset);
+      let applied = false;
+      const hash = window.location.hash.replace(/^#/, '');
+      if (hash) {
+        try {
+          const params = new URLSearchParams(hash);
+          const pPrice = params.get('price');
+          const pUnits = params.get('units');
+          const pRent = params.get('rent');
+          const pVac = params.get('vac');
+          const pOpex = params.get('opex');
+          const pLtv = params.get('ltv');
+          const pDscr = params.get('dscr');
+          const pIr = params.get('ir');
+          const pAy = params.get('ay');
+          const pPreset = params.get('preset') as LoanPreset | null;
+          if (pPrice && !isNaN(Number(pPrice))) { setPropertyPrice(Number(pPrice)); applied = true; }
+          if (pUnits && !isNaN(Number(pUnits))) { setUnits(Number(pUnits)); applied = true; }
+          if (pRent && !isNaN(Number(pRent))) { setMonthlyRentPerUnit(Math.round(Number(pRent) * 100) / 100); applied = true; }
+          if (pVac && !isNaN(Number(pVac))) { setVacancyRate(Math.round(Number(pVac) * 100) / 100); applied = true; }
+          if (pOpex && !isNaN(Number(pOpex))) { setOpexRatio(Math.round(Number(pOpex) * 100) / 100); applied = true; }
+          if (pLtv && !isNaN(Number(pLtv))) { setMaxLtv(Number(pLtv)); applied = true; }
+          if (pDscr && !isNaN(Number(pDscr))) { setMinDscr(Number(pDscr)); applied = true; }
+          if (pIr && !isNaN(Number(pIr))) { setInterestRate(Number(pIr)); applied = true; }
+          if (pAy && !isNaN(Number(pAy))) { setAmortizationYears(Number(pAy)); applied = true; }
+          if (pPreset && (pPreset === 'agency' || pPreset === 'bank' || pPreset === 'hud')) { setSelectedPreset(pPreset); applied = true; }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
+      }
+      if (!applied) {
+        try {
+          const saved = sessionStorage.getItem(storageKey);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed.propertyPrice) setPropertyPrice(Number(parsed.propertyPrice));
+            if (parsed.units) setUnits(Number(parsed.units));
+            if (parsed.monthlyRentPerUnit) setMonthlyRentPerUnit(Math.round(Number(parsed.monthlyRentPerUnit) * 100) / 100);
+            if (parsed.vacancyRate !== undefined) setVacancyRate(Math.round(Number(parsed.vacancyRate) * 100) / 100);
+            if (parsed.opexRatio !== undefined) setOpexRatio(Math.round(Number(parsed.opexRatio) * 100) / 100);
+            if (parsed.maxLtv !== undefined) setMaxLtv(Number(parsed.maxLtv));
+            if (parsed.minDscr !== undefined) setMinDscr(Number(parsed.minDscr));
+            if (parsed.interestRate !== undefined) setInterestRate(Number(parsed.interestRate));
+            if (parsed.amortizationYears !== undefined) setAmortizationYears(Number(parsed.amortizationYears));
+            if (parsed.selectedPreset) setSelectedPreset(parsed.selectedPreset);
+          }
+        } catch {
+          // ignore
+        }
       }
       isInitializedRef.current = true;
     };
 
     applyInputs();
   }, [storageKey]);
+
+  const buildShareUrl = useCallback(() => {
+    const params = new URLSearchParams();
+    params.set('price', propertyPrice.toString());
+    params.set('units', units.toString());
+    params.set('rent', monthlyRentPerUnit.toString());
+    params.set('vac', vacancyRate.toString());
+    params.set('opex', opexRatio.toString());
+    params.set('ltv', maxLtv.toString());
+    params.set('dscr', minDscr.toString());
+    params.set('ir', interestRate.toString());
+    params.set('ay', amortizationYears.toString());
+    params.set('preset', selectedPreset);
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [propertyPrice, units, monthlyRentPerUnit, vacancyRate, opexRatio, maxLtv, minDscr, interestRate, amortizationYears, selectedPreset]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
 
   useEffect(() => {
     if (!isInitializedRef.current) return;

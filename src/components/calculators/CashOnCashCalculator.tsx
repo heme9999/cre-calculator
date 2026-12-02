@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, DollarSign, Zap, TrendingUp, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
@@ -246,8 +247,7 @@ export function CashOnCashCalculator({ locale }: Props) {
     return `Neutral leverage: Financing costs closely match the asset yield, aligning year-1 cash yield with the unleveraged Cap Rate.`;
   })();
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('pp', purchasePrice.toString());
     params.set('dp', downPaymentPercent.toString());
@@ -255,7 +255,14 @@ export function CashOnCashCalculator({ locale }: Props) {
     params.set('cx', upfrontCapex.toString());
     params.set('noi', annualNoi.toString());
     params.set('ds', annualDebtService.toString());
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [purchasePrice, downPaymentPercent, closingCosts, upfrontCapex, annualNoi, annualDebtService]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

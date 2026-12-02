@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, PieChart, Info, Layers, ArrowRight } from 'lucide-react';
@@ -92,8 +93,7 @@ export function NoiCalculator({ locale }: Props) {
   const monthlyNoi = noi / 12;
   const expenseRatio = egi > 0 ? (totalExpenses / egi) * 100 : 0;
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('gi', grossIncome.toString());
     params.set('vac', vacancyRate.toString());
@@ -102,7 +102,14 @@ export function NoiCalculator({ locale }: Props) {
     params.set('maint', maintenance.toString());
     params.set('mgmt', managementFee.toString());
     params.set('util', utilities.toString());
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [grossIncome, vacancyRate, propertyTax, insurance, maintenance, managementFee, utilities]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

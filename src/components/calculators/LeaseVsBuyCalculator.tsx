@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import { formatCurrency, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { calculateLoanDetails } from '@/lib/loanCalculations';
 import { Calculator, ArrowRightLeft, Building, Key } from 'lucide-react';
@@ -121,8 +122,7 @@ export function LeaseVsBuyCalculator({ locale }: Props) {
   const costDifference = totalLeaseCost - netBuyCost;
   const buyIsCheaper = costDifference > 0;
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('rent', monthlyRent.toString());
     params.set('esc', annualRentEscalation.toString());
@@ -131,7 +131,14 @@ export function LeaseVsBuyCalculator({ locale }: Props) {
     params.set('rate', interestRate.toString());
     params.set('years', holdingYears.toString());
     params.set('appr', annualAppreciation.toString());
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [monthlyRent, annualRentEscalation, purchasePrice, downPaymentPercent, interestRate, holdingYears, annualAppreciation]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { Calculator, TrendingUp, ArrowRight } from 'lucide-react';
@@ -22,6 +23,50 @@ export function YieldOnCostCalculator({ locale }: Props) {
   const [renovationCapex, setRenovationCapex] = useState<number>(650000);
   const [carryCosts, setCarryCosts] = useState<number>(150000);
   const [marketCapRateInput, setMarketCapRateInput] = useState<string>('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const applyHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return;
+      try {
+        const params = new URLSearchParams(hash);
+        const pNoi = params.get('noi');
+        const pAcq = params.get('acq');
+        const pCapex = params.get('capex');
+        const pCarry = params.get('carry');
+        const pMcap = params.get('mcap');
+        if (pNoi && !isNaN(Number(pNoi))) setStabilizedNoi(Number(pNoi));
+        if (pAcq && !isNaN(Number(pAcq))) setAcquisitionCost(Number(pAcq));
+        if (pCapex && !isNaN(Number(pCapex))) setRenovationCapex(Number(pCapex));
+        if (pCarry && !isNaN(Number(pCarry))) setCarryCosts(Number(pCarry));
+        if (pMcap !== null) setMarketCapRateInput(pMcap);
+      } catch {
+        // ignore
+      }
+    };
+    const timer = setTimeout(applyHash, 0);
+    window.addEventListener('hashchange', applyHash);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('hashchange', applyHash);
+    };
+  }, []);
+
+  const buildShareUrl = useCallback(() => {
+    const params = new URLSearchParams({
+      noi: stabilizedNoi.toString(),
+      acq: acquisitionCost.toString(),
+      capex: renovationCapex.toString(),
+      carry: carryCosts.toString(),
+    });
+    if (marketCapRateInput.trim() !== '') {
+      params.set('mcap', marketCapRateInput.trim());
+    }
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [stabilizedNoi, acquisitionCost, renovationCapex, carryCosts, marketCapRateInput]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
 
   const totalProjectCost = acquisitionCost + renovationCapex + carryCosts;
   const yieldOnCost = totalProjectCost > 0 ? (stabilizedNoi / totalProjectCost) * 100 : null;
@@ -68,7 +113,7 @@ export function YieldOnCostCalculator({ locale }: Props) {
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(buildShareUrl());
     } catch {
       // ignore
     }

@@ -6,6 +6,7 @@ import { ArrowRight, HelpCircle, BookOpen, AlertTriangle, Database } from 'lucid
 import { SITE_URL } from '@/lib/constants';
 import { UnderwritingWorkflowDiagram } from './visuals/UnderwritingWorkflowDiagram';
 import { MarkdownContent, parseInline } from '@/components/common/MarkdownContent';
+import { ShareAndFeedbackBar } from '@/components/common/ShareAndFeedbackBar';
 
 interface Props {
   content: ArticleGuideContent;
@@ -304,6 +305,8 @@ export function ArticleGuideView({
           </div>
         </section>
       )}
+
+      <ShareAndFeedbackBar locale={locale} />
     </article>
   );
 }

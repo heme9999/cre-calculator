@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import Link from 'next/link';
 import { formatCurrency, formatPercent, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import {
@@ -156,6 +157,28 @@ export function FreeRentalPropertyCalculator({ locale }: Props) {
     amortizationYears,
     storageKey,
   ]);
+
+  const buildShareUrl = useCallback(() => {
+    const params = new URLSearchParams();
+    params.set('price', purchasePrice.toString());
+    params.set('grossRent', annualGrossRent.toString());
+    params.set('opex', annualOperatingExpenses.toString());
+    params.set('dp', downPaymentPercent.toString());
+    params.set('ir', interestRate.toString());
+    params.set('ay', amortizationYears.toString());
+    params.set('vac', vacancyRate.toString());
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [
+    purchasePrice,
+    annualGrossRent,
+    annualOperatingExpenses,
+    downPaymentPercent,
+    interestRate,
+    amortizationYears,
+    vacancyRate,
+  ]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
 
   // Financial Engine
   const safePrice = Math.max(0, purchasePrice);

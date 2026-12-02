@@ -7,6 +7,7 @@ import { JsonLd, getArticleJsonLd, getFaqPageJsonLd } from '@/components/seo/Jso
 import { ArrowRight, HelpCircle, BookOpen, AlertTriangle, Database, Building2 } from 'lucide-react';
 import { buildSeoMetadata } from '@/lib/seo';
 import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { ShareAndFeedbackBar } from '@/components/common/ShareAndFeedbackBar';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -641,6 +642,8 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
           ))}
         </div>
       </section>
+
+      <ShareAndFeedbackBar locale={locale} />
     </article>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { registerShareUrlBuilder } from '@/lib/shareUrlRegistry';
 import { formatCurrency, formatNumberWithCommas, parseNumberInput } from '@/lib/utils';
 import { calculateLoanDetails, PaymentType } from '@/lib/loanCalculations';
 import { Calculator, Calendar, Table as TableIcon, Layers } from 'lucide-react';
@@ -129,8 +130,7 @@ export function LoanPaymentCalculator({ locale }: Props) {
     scheduleBal = endBal;
   }
 
-  const handleShareDeal = async () => {
-    if (typeof window === 'undefined') return;
+  const buildShareUrl = useCallback(() => {
     const params = new URLSearchParams();
     params.set('amt', loanAmount.toString());
     params.set('rate', interestRate.toString());
@@ -138,7 +138,14 @@ export function LoanPaymentCalculator({ locale }: Props) {
     params.set('balloon', balloonYears.toString());
     params.set('hasBalloon', hasBalloon.toString());
     params.set('type', paymentType);
-    const shareUrl = `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+    return `${window.location.origin}${window.location.pathname}#${params.toString()}`;
+  }, [loanAmount, interestRate, amortizationYears, balloonYears, hasBalloon, paymentType]);
+
+  useEffect(() => registerShareUrlBuilder(buildShareUrl), [buildShareUrl]);
+
+  const handleShareDeal = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = buildShareUrl();
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
