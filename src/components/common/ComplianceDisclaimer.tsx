@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { AlertCircle } from 'lucide-react';
 
 interface Props {
@@ -19,12 +20,25 @@ export function ComplianceDisclaimer({ locale }: Props) {
     }
   };
 
+  const linkLabel =
+    locale === 'zh'
+      ? '阅读完整免责声明'
+      : locale === 'es'
+      ? 'Leer el aviso legal completo'
+      : locale === 'pt'
+      ? 'Ler o aviso legal completo'
+      : 'Read our full Disclaimer';
+
   return (
     <footer className="mt-8 pt-6 border-t border-slate-200 text-xs text-slate-500 space-y-2">
       <div className="flex items-start gap-2">
         <AlertCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          {getDisclaimerText(locale)}
+          {getDisclaimerText(locale)}{' '}
+          <Link href={`/${locale}/disclaimer/`} className="text-emerald-700 hover:underline font-semibold">
+            {linkLabel}
+          </Link>
+          .
         </p>
       </div>
     </footer>

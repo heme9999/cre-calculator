@@ -181,6 +181,21 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/disclaimer/`} className="hover:text-emerald-400 transition-colors">
+                  {t.footer.disclaimerLink}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/authors/`} className="hover:text-emerald-400 transition-colors">
+                  {t.footer.authorsLink}
+                </Link>
+              </li>
+              <li>
+                <a href="/sitemap.xml" className="hover:text-emerald-400 transition-colors">
+                  {t.footer.sitemapLink}
+                </a>
+              </li>
+              <li>
                 <PrivacyConsentButton locale={resolveLocale(locale)} label={t.footer.cookieSettings} />
               </li>
             </ul>

@@ -138,11 +138,14 @@ const MULTILINGUAL_CORE_PATHS = new Set([
   '/glossary/beo/',
   '/glossary/irr/',
   '/glossary/grm/',
+  '/glossary/debt-yield/',
   '/about/',
   '/privacy/',
   '/contact/',
   '/editorial/',
   '/terms/',
+  '/disclaimer/',
+  '/authors/',
 ]);
 
 const APPROVED_SITEMAP_URLS = new Set(

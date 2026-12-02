@@ -54,11 +54,14 @@ export const MULTILINGUAL_CORE_ROUTES = new Set([
   'glossary/beo',
   'glossary/irr',
   'glossary/grm',
+  'glossary/debt-yield',
   'about',
   'privacy',
   'contact',
   'editorial',
   'terms',
+  'disclaimer',
+  'authors',
 ]);
 
 function getOgImageInfo(path: string, locale: 'en' | 'zh' | 'es' | 'pt', title: string) {

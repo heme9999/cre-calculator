@@ -39,7 +39,7 @@ const PRIVACY_COPY: Record<
       'Learn how CRE Calculators protects your privacy. All underwriting calculation inputs run 100% locally in your browser.',
     badge: 'Privacy Policy',
     h1: 'Privacy Policy',
-    effectiveDate: 'Effective Date: November 2026',
+    effectiveDate: 'Effective Date: December 2026',
     commitmentTitle: 'Core Commitment: 100% Client-Side Processing',
     commitmentDesc:
       'When you enter financial inputs into our calculators, all processing happens locally in your browser session. We do not upload or store your financial numbers on any server.',
@@ -90,7 +90,7 @@ const PRIVACY_COPY: Record<
       'CRE Calculators 尊重并保护所有用户的隐私。我们的计算器纯客户端运行，不收集或保存你的任何物业财务测算数据。',
     badge: '隐私声明',
     h1: '隐私政策',
-    effectiveDate: '生效日期：2026年11月',
+    effectiveDate: '生效日期：2026年12月',
     commitmentTitle: '核心隐私承诺：所有测算数据均保存在本地',
     commitmentDesc:
       '当你在 Cap Rate、NOI、DSCR 或 Deal Analyzer 工具中输入房屋价格、租金、贷款额等物业数据时，所有计算仅在你的浏览器中处理。我们不会将其发送、上传或存储至任何云端服务器。',
@@ -141,7 +141,7 @@ const PRIVACY_COPY: Record<
       'Conozca cómo CRE Calculators protege su privacidad. Todos los datos financieros ingresados se procesan 100% localmente en su navegador.',
     badge: 'Política de Privacidad',
     h1: 'Política de Privacidad',
-    effectiveDate: 'Fecha de entrada en vigor: Noviembre de 2026',
+    effectiveDate: 'Fecha de entrada en vigor: Diciembre de 2026',
     commitmentTitle: 'Compromiso Principal: Procesamiento 100% Local en su Navegador',
     commitmentDesc:
       'Cuando ingresa datos financieros (precio de compra, rentas, gastos o préstamos) en nuestras calculadoras o en el Deal Analyzer, todo el cálculo se ejecuta exclusivamente en su navegador. No transmitimos, subimos ni almacenamos sus cifras financieras en ningún servidor.',
@@ -192,7 +192,7 @@ const PRIVACY_COPY: Record<
       'Saiba como o CRE Calculators protege sua privacidade. Todos os dados financeiros inseridos são processados 100% localmente no seu navegador.',
     badge: 'Política de Privacidade',
     h1: 'Política de Privacidade',
-    effectiveDate: 'Data de vigência: Novembro de 2026',
+    effectiveDate: 'Data de vigência: Dezembro de 2026',
     commitmentTitle: 'Compromisso Principal: Processamento 100% Local no Navegador',
     commitmentDesc:
       'Quando você insere dados financeiros (preço de compra, aluguéis, despesas ou financiamentos) em nossas calculadoras ou no Deal Analyzer, todo o processamento ocorre exclusivamente na sessão do seu navegador. Não enviamos, carregamos nem armazenamos seus números financeiros em nenhum servidor.',

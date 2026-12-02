@@ -19,21 +19,20 @@ export function PrivacyConsentButton({
   locale: Locale;
   label: string;
 }) {
-  const handleOpenConsent = () => {
+  const handleOpenConsent = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof window !== 'undefined' && window.googlefc?.showRevocationMessage) {
+      e.preventDefault();
       window.googlefc.showRevocationMessage();
-    } else if (typeof window !== 'undefined') {
-      window.location.href = `/${locale}/privacy/#cookie-choices`;
     }
   };
 
   return (
-    <button
-      type="button"
+    <a
+      href={`/${locale}/privacy/#cookie-choices`}
       onClick={handleOpenConsent}
-      className="hover:text-emerald-400 transition-colors text-left cursor-pointer"
+      className="hover:text-emerald-400 transition-colors cursor-pointer"
     >
       {label}
-    </button>
+    </a>
   );
 }

@@ -17,7 +17,10 @@ function getLastModified(url: string): Date {
     url.includes('/guides/cap-rate-vs-cash-on-cash-return/') ||
     url.includes('/guides/how-to-underwrite-a-multifamily-deal/') ||
     url.includes('/guides/dscr-calculator-excel-template-and-lender-stress-test/') ||
-    url.includes('/guides/multifamily-deal-teardown-2-8m-base-vs-stress/')
+    url.includes('/guides/multifamily-deal-teardown-2-8m-base-vs-stress/') ||
+    url.includes('/glossary/debt-yield/') ||
+    url.includes('/disclaimer/') ||
+    url.includes('/authors/')
   ) {
     return new Date('2026-12-01T05:00:00.000Z');
   }
@@ -134,11 +137,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/glossary/beo/`,
     `${SITE_URL}/en/glossary/irr/`,
     `${SITE_URL}/en/glossary/grm/`,
+    `${SITE_URL}/en/glossary/debt-yield/`,
     `${SITE_URL}/en/about/`,
     `${SITE_URL}/en/privacy/`,
     `${SITE_URL}/en/contact/`,
     `${SITE_URL}/en/editorial/`,
     `${SITE_URL}/en/terms/`,
+    `${SITE_URL}/en/disclaimer/`,
+    `${SITE_URL}/en/authors/`,
 
     // Chinese Pages (43)
     `${SITE_URL}/zh/`,
@@ -184,11 +190,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/glossary/beo/`,
     `${SITE_URL}/zh/glossary/irr/`,
     `${SITE_URL}/zh/glossary/grm/`,
+    `${SITE_URL}/zh/glossary/debt-yield/`,
     `${SITE_URL}/zh/about/`,
     `${SITE_URL}/zh/privacy/`,
     `${SITE_URL}/zh/contact/`,
     `${SITE_URL}/zh/editorial/`,
     `${SITE_URL}/zh/terms/`,
+    `${SITE_URL}/zh/disclaimer/`,
+    `${SITE_URL}/zh/authors/`,
 
     // Spanish Pages (43)
     `${SITE_URL}/es/`,
@@ -234,11 +243,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/glossary/beo/`,
     `${SITE_URL}/es/glossary/irr/`,
     `${SITE_URL}/es/glossary/grm/`,
+    `${SITE_URL}/es/glossary/debt-yield/`,
     `${SITE_URL}/es/about/`,
     `${SITE_URL}/es/privacy/`,
     `${SITE_URL}/es/contact/`,
     `${SITE_URL}/es/editorial/`,
     `${SITE_URL}/es/terms/`,
+    `${SITE_URL}/es/disclaimer/`,
+    `${SITE_URL}/es/authors/`,
 
     // Portuguese Pages (43)
     `${SITE_URL}/pt/`,
@@ -284,11 +296,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/glossary/beo/`,
     `${SITE_URL}/pt/glossary/irr/`,
     `${SITE_URL}/pt/glossary/grm/`,
+    `${SITE_URL}/pt/glossary/debt-yield/`,
     `${SITE_URL}/pt/about/`,
     `${SITE_URL}/pt/privacy/`,
     `${SITE_URL}/pt/contact/`,
     `${SITE_URL}/pt/editorial/`,
     `${SITE_URL}/pt/terms/`,
+    `${SITE_URL}/pt/disclaimer/`,
+    `${SITE_URL}/pt/authors/`,
   ];
 
   return approvedUrls.map((url) => ({

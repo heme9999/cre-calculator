@@ -330,6 +330,12 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 { href: `/${locale}/calculators/noi/`, label: { en: 'NOI Calculator', zh: 'NOI 净营业收入计算器', es: 'Calculadora de NOI', pt: 'Calculadora de NOI' } },
                 { href: `/${locale}/guides/how-to-underwrite-a-deal/`, label: { en: 'How to Underwrite a CRE Deal', zh: '商业地产承销全流程指南', es: 'Cómo Evaluar una Inversión CRE', pt: 'Como Analisar um Imóvel Comercial' } },
               ],
+              'debt-yield': [
+                { href: `/${locale}/calculators/debt-yield/`, label: { en: 'Debt Yield Calculator', zh: 'Debt Yield 债务收益率计算器', es: 'Calculadora de Debt Yield', pt: 'Calculadora de Debt Yield' } },
+                { href: `/${locale}/calculators/dscr/`, label: { en: 'DSCR Calculator', zh: 'DSCR 偿债覆盖率计算器', es: 'Calculadora de DSCR', pt: 'Calculadora de DSCR' } },
+                { href: `/${locale}/guides/dscr-complete-guide/`, label: { en: 'DSCR Complete Guide', zh: 'DSCR 偿债覆盖率完整指南', es: 'Guía Completa de DSCR', pt: 'Guia Completo de DSCR' } },
+                { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
+              ],
             } as Record<GlossarySlug, { href: string; label: Record<string, string> }[]>
           )[termSlug]?.map((link) => (
             <Link
