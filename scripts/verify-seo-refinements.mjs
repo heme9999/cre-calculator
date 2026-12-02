@@ -366,7 +366,7 @@ async function runVerification() {
       const h1Text = document.querySelector('h1')?.textContent?.trim();
       const inBodyLinks = Array.from(document.querySelectorAll('main a, article a')).map(a => a.getAttribute('href'));
       const bodyText = document.body.textContent || '';
-      const visibleBreadcrumb = Array.from(document.querySelectorAll('article header nav a, article header nav span'))
+      const visibleBreadcrumb = Array.from(document.querySelectorAll('main header nav a, main header nav span'))
         .map((el) => el.textContent?.trim())
         .filter((text) => text && text !== '/');
 
@@ -513,17 +513,17 @@ async function runVerification() {
         routeErrors++;
       }
 
-      // Check JSON-LD for WebApplication / SoftwareApplication, FAQPage, BreadcrumbList
+      // Check JSON-LD for WebPage, FAQPage, BreadcrumbList
       const schemas = evaluated.jsonLdData.flat();
-      const hasSoftware = schemas.some(s => {
+      const hasWebPage = schemas.some(s => {
         const type = s?.['@type'];
-        return type === 'SoftwareApplication' || (Array.isArray(type) && type.includes('SoftwareApplication'));
+        return type === 'WebPage' || (Array.isArray(type) && type.includes('WebPage'));
       });
       const hasFaq = schemas.some(s => s?.['@type'] === 'FAQPage');
       const hasBreadcrumb = schemas.some(s => s?.['@type'] === 'BreadcrumbList');
 
-      if (!hasSoftware || !hasFaq || !hasBreadcrumb) {
-        console.error(`❌ [${route}] Missing required schema (hasSoftware: ${hasSoftware}, hasFaq: ${hasFaq}, hasBreadcrumb: ${hasBreadcrumb})`);
+      if (!hasWebPage || !hasFaq || !hasBreadcrumb) {
+        console.error(`❌ [${route}] Missing required schema (hasWebPage: ${hasWebPage}, hasFaq: ${hasFaq}, hasBreadcrumb: ${hasBreadcrumb})`);
         routeErrors++;
       }
 

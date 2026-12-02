@@ -71,7 +71,7 @@ export default async function CityCapRatePage({ params }: PageProps) {
   const faqSchema = getFaqPageJsonLd(item.faqs);
 
   return (
-    <article className="space-y-10 py-4 max-w-4xl mx-auto">
+    <div className="space-y-10 py-4 max-w-4xl mx-auto">
       <JsonLd data={[breadcrumbSchema, faqSchema]} />
 
       {/* Header */}
@@ -322,6 +322,6 @@ export default async function CityCapRatePage({ params }: PageProps) {
       </section>
 
       <ComplianceDisclaimer locale={locale} />
-    </article>
+    </div>
   );
 }

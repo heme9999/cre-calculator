@@ -44,7 +44,7 @@ export function PropertyCapRatePageTemplate({ content, locale }: Props) {
   const faqSchema = getFaqPageJsonLd(content.faqs);
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={[calculatorSchema, breadcrumbSchema, faqSchema]} />
 
       {/* Page Header */}
@@ -425,6 +425,6 @@ export function PropertyCapRatePageTemplate({ content, locale }: Props) {
         {/* Compliance & Legal Disclaimer */}
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

@@ -144,7 +144,7 @@ export default async function NoiPage({ params }: PageProps) {
   const pit = pitfallsByLocale[locale as keyof typeof pitfallsByLocale] || pitfallsByLocale.en;
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={[calculatorSchema, breadcrumbSchema, faqSchema]} />
 
       {/* Page Header */}
@@ -473,6 +473,6 @@ export default async function NoiPage({ params }: PageProps) {
         {/* Compliance & Legal Disclaimer */}
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

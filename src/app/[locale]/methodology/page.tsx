@@ -418,7 +418,7 @@ export default async function MethodologyPage({ params }: PageProps) {
   const homeLabel = locale === 'zh' ? '首页' : locale === 'es' ? 'Inicio' : locale === 'pt' ? 'Início' : 'Home';
 
   return (
-    <article className="max-w-4xl mx-auto space-y-8 py-6">
+    <div className="max-w-4xl mx-auto space-y-8 py-6">
       <nav className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
         <Link href={`/${locale}/`} className="hover:text-emerald-600">{homeLabel}</Link>
         <span>/</span>
@@ -502,6 +502,6 @@ export default async function MethodologyPage({ params }: PageProps) {
         </div>
         <p className="text-xs sm:text-sm text-slate-500 pt-2">{copy.lastUpdated}</p>
       </section>
-    </article>
+    </div>
   );
 }

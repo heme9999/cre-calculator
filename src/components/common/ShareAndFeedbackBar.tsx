@@ -15,6 +15,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { getActiveShareUrl } from '@/lib/shareUrlRegistry';
+import { SafeEmailLink, EmailOffText } from '@/components/common/SafeEmail';
 
 interface ShareAndFeedbackBarProps {
   locale: string;
@@ -363,12 +364,10 @@ export function ShareAndFeedbackBar({ locale }: ShareAndFeedbackBarProps) {
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-bold text-emerald-950">{copy.successTitle}</h3>
-              <p className="text-xs text-emerald-800">{copy.successBody}</p>
+              <p className="text-xs text-emerald-800"><EmailOffText text={copy.successBody} /></p>
               <p className="text-[11px] text-slate-500">
                 {copy.directEmailPrefix}
-                <a href="mailto:mayday0064@gmail.com" className="text-emerald-700 font-semibold hover:underline">
-                  mayday0064@gmail.com
-                </a>
+                <SafeEmailLink className="text-emerald-700 font-semibold hover:underline" />
               </p>
               <div className="pt-1">
                 <button

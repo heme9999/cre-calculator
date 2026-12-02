@@ -144,7 +144,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
     : 'Explore Other CRE Glossary Terms';
 
   return (
-    <article className="space-y-10 py-4 max-w-4xl mx-auto">
+    <div className="space-y-10 py-4 max-w-4xl mx-auto">
       <JsonLd data={[definedTermSchema, breadcrumbSchema, faqSchema]} />
 
       {/* Header */}
@@ -398,6 +398,6 @@ export default async function GlossaryTermPage({ params }: PageProps) {
       </section>
 
       <ComplianceDisclaimer locale={locale} />
-    </article>
+    </div>
   );
 }

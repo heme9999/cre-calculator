@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { LOCALES, resolveLocale, Locale } from '@/lib/constants';
 import { buildSeoMetadata } from '@/lib/seo';
 import { UserCheck } from 'lucide-react';
+import { SafeEmailLink } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -238,7 +239,7 @@ export default async function AuthorsPage({ params }: PageProps) {
   const homeLabel = locale === 'zh' ? '首页' : locale === 'es' ? 'Inicio' : locale === 'pt' ? 'Início' : 'Home';
 
   return (
-    <article className="max-w-3xl mx-auto space-y-8 py-6">
+    <div className="max-w-3xl mx-auto space-y-8 py-6">
       <nav className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
         <Link href={`/${locale}/`} className="hover:text-emerald-600">{homeLabel}</Link>
         <span>/</span>
@@ -307,12 +308,7 @@ export default async function AuthorsPage({ params }: PageProps) {
         <p>
           <strong className="text-slate-900">{copy.correctionsTitle}</strong>{' '}
           {copy.correctionsBefore}
-          <a
-            href="mailto:mayday0064@gmail.com"
-            className="text-emerald-700 hover:underline font-semibold"
-          >
-            mayday0064@gmail.com
-          </a>
+          <SafeEmailLink className="text-emerald-700 hover:underline font-semibold" />
           {copy.correctionsAfter}
         </p>
 
@@ -344,9 +340,7 @@ export default async function AuthorsPage({ params }: PageProps) {
             <dd className="sm:col-span-2 text-slate-700">{copy.cardVerificationValue}</dd>
             <dt className="font-semibold text-slate-700">{copy.cardContactLabel}</dt>
             <dd className="sm:col-span-2">
-              <a href="mailto:mayday0064@gmail.com" className="text-emerald-700 hover:underline font-medium">
-                mayday0064@gmail.com
-              </a>
+              <SafeEmailLink className="text-emerald-700 hover:underline font-medium" />
             </dd>
           </dl>
         </div>
@@ -355,6 +349,6 @@ export default async function AuthorsPage({ params }: PageProps) {
           {copy.lastUpdated}
         </p>
       </section>
-    </article>
+    </div>
   );
 }

@@ -82,13 +82,23 @@ export function ArticleGuideView({
             {isZh ? '作者：Peter (独立开发者)' : isEs ? 'Autor: Peter (Desarrollador)' : isPt ? 'Autor: Peter (Desenvolvedor)' : 'By Peter (Independent Developer)'}
           </Link>
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-200">
-            {isZh
-              ? `发布：${datePublished} · 更新：${dateModified}`
-              : isEs
-              ? `Publicado: ${datePublished} · Actualizado: ${dateModified}`
-              : isPt
-              ? `Publicado: ${datePublished} · Atualizado: ${dateModified}`
-              : `Published: ${datePublished} · Updated: ${dateModified}`}
+            {isZh ? (
+              <>
+                发布：<time dateTime={datePublished}>{datePublished}</time> · 更新：<time dateTime={dateModified}>{dateModified}</time>
+              </>
+            ) : isEs ? (
+              <>
+                Publicado: <time dateTime={datePublished}>{datePublished}</time> · Actualizado: <time dateTime={dateModified}>{dateModified}</time>
+              </>
+            ) : isPt ? (
+              <>
+                Publicado: <time dateTime={datePublished}>{datePublished}</time> · Atualizado: <time dateTime={dateModified}>{dateModified}</time>
+              </>
+            ) : (
+              <>
+                Published: <time dateTime={datePublished}>{datePublished}</time> · Updated: <time dateTime={dateModified}>{dateModified}</time>
+              </>
+            )}
           </span>
         </div>
 

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, MessageSquare, AlertCircle, Mail } from 'lucide-react';
 import { Locale } from '@/lib/constants';
+import { SafeEmailLink, EmailOffText } from '@/components/common/SafeEmail';
 
 interface ContactFormProps {
   locale: Locale;
@@ -162,13 +163,11 @@ export function ContactForm({ locale }: ContactFormProps) {
         </div>
         <h3 className="text-xl font-bold text-emerald-950">{t.successTitle}</h3>
         <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed max-w-lg mx-auto">
-          {t.successMsg}
+          <EmailOffText text={t.successMsg} />
         </p>
         <p className="text-xs text-slate-500 max-w-md mx-auto">
           {t.mailtoNotice}
-          <a href="mailto:mayday0064@gmail.com" className="font-bold text-emerald-700 underline font-mono">
-            mayday0064@gmail.com
-          </a>
+          <SafeEmailLink className="font-bold text-emerald-700 underline font-mono" />
         </p>
         <div className="pt-2">
           <button

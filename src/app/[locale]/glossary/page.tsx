@@ -103,7 +103,7 @@ export default async function GlossaryHubPage({ params }: PageProps) {
   const bannerCta = isZh ? '打开 Deal Analyzer' : isEs ? 'Abrir Deal Analyzer' : isPt ? 'Abrir Deal Analyzer' : 'Launch Deal Analyzer';
 
   return (
-    <article className="space-y-10 py-4 max-w-4xl mx-auto">
+    <div className="space-y-10 py-4 max-w-4xl mx-auto">
       <JsonLd data={[breadcrumbSchema]} />
 
       <header className="space-y-3 border-b border-slate-200 pb-6">
@@ -206,6 +206,6 @@ export default async function GlossaryHubPage({ params }: PageProps) {
       </section>
 
       <ComplianceDisclaimer locale={locale} />
-    </article>
+    </div>
   );
 }

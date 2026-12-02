@@ -55,7 +55,7 @@ export default async function YieldOnCostPage({ params }: PageProps) {
   const faqSchema = getFaqPageJsonLd(content.faqs);
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={[calculatorSchema, breadcrumbSchema, faqSchema]} />
 
       <header className="space-y-3 border-b border-slate-200 pb-6">
@@ -194,6 +194,6 @@ export default async function YieldOnCostPage({ params }: PageProps) {
 
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

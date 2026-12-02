@@ -49,7 +49,7 @@ export default async function ApartmentBuildingMortgagePage({ params }: PageProp
   );
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={jsonLdData} />
 
       {/* Page Header */}
@@ -227,6 +227,6 @@ export default async function ApartmentBuildingMortgagePage({ params }: PageProp
 
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

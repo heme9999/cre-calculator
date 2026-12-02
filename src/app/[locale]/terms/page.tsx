@@ -174,7 +174,7 @@ export default async function TermsPage({ params }: PageProps) {
   const t = TERMS_COPY[locale as keyof typeof TERMS_COPY] || TERMS_COPY.en;
 
   return (
-    <article className="max-w-3xl mx-auto space-y-8 py-6">
+    <div className="max-w-3xl mx-auto space-y-8 py-6">
       <header className="space-y-3 border-b border-slate-200 pb-6">
         <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
           <FileText className="w-4 h-4 text-emerald-600" />
@@ -213,6 +213,6 @@ export default async function TermsPage({ params }: PageProps) {
           </section>
         ))}
       </div>
-    </article>
+    </div>
   );
 }

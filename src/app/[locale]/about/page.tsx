@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { LOCALES, resolveLocale } from '@/lib/constants';
 import { buildSeoMetadata } from '@/lib/seo';
 import { ShieldCheck, Code2, CheckCircle2, AlertTriangle, ArrowRight, Mail, Lock, Compass } from 'lucide-react';
+import { EmailOffText } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -55,7 +56,7 @@ export default async function AboutPage({ params }: PageProps) {
   const aboutLabel = isZh ? '关于我们' : isEs ? 'Sobre Nosotros' : isPt ? 'Sobre Nós' : 'About Us';
 
   return (
-    <article className="max-w-3xl mx-auto space-y-10 py-6">
+    <div className="max-w-3xl mx-auto space-y-10 py-6">
       {/* Breadcrumb Navigation */}
       <nav className="text-xs font-medium text-slate-500 flex items-center gap-1.5 mb-2">
         <Link href={`/${locale}/`} className="hover:text-emerald-600">{homeLabel}</Link>
@@ -225,13 +226,17 @@ export default async function AboutPage({ params }: PageProps) {
               {isZh ? '欢迎指正与建议' : isEs ? 'Correcciones y Sugerencias' : isPt ? 'Correções e Sugestões' : 'Corrections & Suggestions'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              {isZh
-                ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎发送邮件至 mayday0064@gmail.com 或通过联系页面向我们反馈。'
-                : isEs
-                ? 'Si encuentra algún error en fórmulas, cifras o enlaces, puede escribir a mayday0064@gmail.com o enviarnos sus comentarios en nuestra página de contacto.'
-                : isPt
-                ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, escreva para mayday0064@gmail.com ou envie sua mensagem na página de contato.'
-                : 'If you spot an error in any formula, worked example, or source link, write to mayday0064@gmail.com or submit corrections on the Contact page.'}
+              <EmailOffText
+                text={
+                  isZh
+                    ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎发送邮件至 mayday0064@gmail.com 或通过联系页面向我们反馈。'
+                    : isEs
+                    ? 'Si encuentra algún error en fórmulas, cifras o enlaces, puede escribir a mayday0064@gmail.com o enviarnos sus comentarios en nuestra página de contacto.'
+                    : isPt
+                    ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, escreva para mayday0064@gmail.com ou envie sua mensagem na página de contato.'
+                    : 'If you spot an error in any formula, worked example, or source link, write to mayday0064@gmail.com or submit corrections on the Contact page.'
+                }
+              />
             </p>
           </div>
           <Link
@@ -244,6 +249,6 @@ export default async function AboutPage({ params }: PageProps) {
           </Link>
         </section>
       </div>
-    </article>
+    </div>
   );
 }

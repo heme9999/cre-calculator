@@ -3,6 +3,7 @@ import './globals.css';
 import { Building2, Home, Calculator, BookOpen, Compass } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SafeEmailLink } from '@/components/common/SafeEmail';
 
 export default function NotFound() {
   return (
@@ -77,9 +78,7 @@ export default function NotFound() {
 
           <div className="text-xs text-slate-500">
             Need assistance? Contact us at{' '}
-            <a href="mailto:mayday0064@gmail.com" className="text-emerald-600 underline hover:text-emerald-500">
-              mayday0064@gmail.com
-            </a>
+            <SafeEmailLink className="text-emerald-600 underline hover:text-emerald-500" />
           </div>
         </main>
 

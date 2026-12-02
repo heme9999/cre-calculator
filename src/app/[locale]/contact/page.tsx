@@ -83,7 +83,7 @@ export default async function ContactPage({ params }: PageProps) {
   const t = contactTranslations[locale as keyof typeof contactTranslations] || contactTranslations.en;
 
   return (
-    <article className="max-w-3xl mx-auto space-y-8 py-4">
+    <div className="max-w-3xl mx-auto space-y-8 py-4">
       <header className="space-y-3 border-b border-slate-200 pb-6">
         <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
           <Mail className="w-4 h-4 text-emerald-600" />
@@ -139,6 +139,6 @@ export default async function ContactPage({ params }: PageProps) {
       <section id="contact-form">
         <ContactForm locale={locale} />
       </section>
-    </article>
+    </div>
   );
 }

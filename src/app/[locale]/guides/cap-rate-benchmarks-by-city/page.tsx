@@ -77,13 +77,23 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
             {isZh ? '作者：Peter (独立开发者)' : isEs ? 'Autor: Peter (Desarrollador)' : isPt ? 'Autor: Peter (Desenvolvedor)' : 'By Peter (Independent Developer)'}
           </Link>
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-200">
-            {isZh
-              ? '发布：2026-07-31 · 更新：2026-12-01'
-              : isEs
-              ? 'Publicado: 2026-07-31 · Actualizado: 2026-12-01'
-              : isPt
-              ? 'Publicado: 2026-07-31 · Atualizado: 2026-12-01'
-              : 'Published: 2026-07-31 · Updated: 2026-12-01'}
+            {isZh ? (
+              <>
+                发布：<time dateTime="2026-07-31">2026-07-31</time> · 更新：<time dateTime="2026-12-01">2026-12-01</time>
+              </>
+            ) : isEs ? (
+              <>
+                Publicado: <time dateTime="2026-07-31">2026-07-31</time> · Actualizado: <time dateTime="2026-12-01">2026-12-01</time>
+              </>
+            ) : isPt ? (
+              <>
+                Publicado: <time dateTime="2026-07-31">2026-07-31</time> · Atualizado: <time dateTime="2026-12-01">2026-12-01</time>
+              </>
+            ) : (
+              <>
+                Published: <time dateTime="2026-07-31">2026-07-31</time> · Updated: <time dateTime="2026-12-01">2026-12-01</time>
+              </>
+            )}
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">

@@ -52,7 +52,7 @@ export default async function DebtYieldPage({ params }: PageProps) {
   const faqSchema = getFaqPageJsonLd(content.faqs);
 
   return (
-    <article className="space-y-12 py-4">
+    <div className="space-y-12 py-4">
       <JsonLd data={[calculatorSchema, breadcrumbSchema, faqSchema]} />
 
       {/* Header */}
@@ -151,6 +151,6 @@ export default async function DebtYieldPage({ params }: PageProps) {
 
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

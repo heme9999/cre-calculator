@@ -6,6 +6,7 @@ import { JsonLd, getEditorialWebPageJsonLd } from '@/components/seo/JsonLd';
 import { Calculator, CheckCircle2, Database, ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { MarkdownContent } from '@/components/common/MarkdownContent';
+import { EmailOffText } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -304,7 +305,7 @@ export default async function EditorialPage({ params }: PageProps) {
   const jsonLdData = getEditorialWebPageJsonLd(canonicalUrl, locale);
 
   return (
-    <article className="max-w-4xl mx-auto space-y-10 py-4">
+    <div className="max-w-4xl mx-auto space-y-10 py-4">
       <JsonLd data={jsonLdData} />
       <header className="space-y-3 border-b border-slate-200 pb-6">
         <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
@@ -494,7 +495,7 @@ export default async function EditorialPage({ params }: PageProps) {
           </h2>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
             {copy.auditParagraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
+              <p key={idx}><EmailOffText text={p} /></p>
             ))}
           </div>
         </section>
@@ -526,6 +527,6 @@ export default async function EditorialPage({ params }: PageProps) {
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </article>
+    </div>
   );
 }

@@ -49,7 +49,7 @@ export default async function BreakEvenRatioPage({ params }: PageProps) {
   );
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={jsonLdData} />
       {content.faqs && content.faqs.length > 0 && <JsonLd data={getFaqPageJsonLd(content.faqs)} />}
 
@@ -504,6 +504,6 @@ export default async function BreakEvenRatioPage({ params }: PageProps) {
 
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

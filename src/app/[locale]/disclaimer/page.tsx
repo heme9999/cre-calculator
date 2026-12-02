@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { LOCALES, resolveLocale, Locale } from '@/lib/constants';
 import { buildSeoMetadata } from '@/lib/seo';
 import { AlertTriangle } from 'lucide-react';
+import { SafeEmailLink } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -112,7 +113,7 @@ export default async function DisclaimerPage({ params }: PageProps) {
   const homeLabel = locale === 'zh' ? '首页' : locale === 'es' ? 'Inicio' : locale === 'pt' ? 'Início' : 'Home';
 
   return (
-    <article className="max-w-3xl mx-auto space-y-8 py-6">
+    <div className="max-w-3xl mx-auto space-y-8 py-6">
       <nav className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
         <Link href={`/${locale}/`} className="hover:text-emerald-600">{homeLabel}</Link>
         <span>/</span>
@@ -136,12 +137,7 @@ export default async function DisclaimerPage({ params }: PageProps) {
 
         <p>
           {copy.contactPrefix}
-          <a
-            href="mailto:mayday0064@gmail.com"
-            className="text-emerald-700 hover:underline font-semibold"
-          >
-            mayday0064@gmail.com
-          </a>
+          <SafeEmailLink className="text-emerald-700 hover:underline font-semibold" />
           {copy.contactSuffix}
         </p>
 
@@ -149,6 +145,6 @@ export default async function DisclaimerPage({ params }: PageProps) {
           {copy.lastUpdated}
         </p>
       </section>
-    </article>
+    </div>
   );
 }

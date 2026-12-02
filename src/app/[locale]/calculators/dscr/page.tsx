@@ -232,7 +232,7 @@ export default async function DscrPage({ params }: PageProps) {
   };
 
   return (
-    <article className="space-y-10 py-4">
+    <div className="space-y-10 py-4">
       <JsonLd data={[calculatorSchema, breadcrumbSchema, faqSchema]} />
 
       {/* Page Header */}
@@ -425,6 +425,6 @@ export default async function DscrPage({ params }: PageProps) {
         {/* Compliance & Legal Disclaimer */}
         <ComplianceDisclaimer locale={locale} />
       </div>
-    </article>
+    </div>
   );
 }

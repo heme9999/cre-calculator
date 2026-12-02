@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { LOCALES, resolveLocale, Locale } from '@/lib/constants';
 import { buildSeoMetadata } from '@/lib/seo';
 import { ShieldCheck, Lock } from 'lucide-react';
+import { EmailOffText } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -258,7 +259,7 @@ export default async function PrivacyPage({ params }: PageProps) {
   const copy = PRIVACY_COPY[locale] || PRIVACY_COPY.en;
 
   return (
-    <article className="max-w-4xl mx-auto space-y-8 py-4">
+    <div className="max-w-4xl mx-auto space-y-8 py-4">
       <header className="space-y-3 border-b border-slate-200 pb-6">
         <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -312,10 +313,10 @@ export default async function PrivacyPage({ params }: PageProps) {
             className="bg-white rounded-2xl p-6 border border-slate-200 space-y-3"
           >
             <h2 className="text-base font-bold text-slate-900">{sec.title}</h2>
-            <p className="text-slate-600">{sec.body}</p>
+            <p className="text-slate-600"><EmailOffText text={sec.body} /></p>
           </section>
         ))}
       </div>
-    </article>
+    </div>
   );
 }

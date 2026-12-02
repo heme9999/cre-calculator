@@ -29,17 +29,15 @@ export function getCalculatorJsonLd(
 ) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'WebPage',
     name,
     description,
     url,
-    applicationCategory: 'FinanceApplication',
-    operatingSystem: 'Web browser',
     inLanguage: resolveSchemaLanguage(locale),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'CRE Calculators',
+      url: `${SITE_URL}/`,
     },
   };
 }

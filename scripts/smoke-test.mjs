@@ -841,7 +841,9 @@ async function runSmokeTests() {
             const entities = extractEntities(ld);
             for (const entity of entities) {
                 const type = entity['@type'];
-                const isSoftware = Array.isArray(type) ? type.includes('SoftwareApplication') : type === 'SoftwareApplication';
+                const isSoftware = Array.isArray(type)
+                  ? type.includes('WebPage') || type.includes('SoftwareApplication')
+                  : type === 'WebPage' || type === 'SoftwareApplication';
 
                 if (isSoftware) {
                     foundSoftwareLd = true;
