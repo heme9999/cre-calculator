@@ -16,6 +16,8 @@ function getLastModified(url: string): Date {
     url.includes('/glossary/yield-on-cost/') ||
     url.includes('/glossary/1031-exchange/') ||
     url.includes('/glossary/lease-vs-buy/') ||
+    url.includes('/calculators/irr/') ||
+    url.includes('/calculators/yield-on-cost/') ||
     url.includes('/authors/')
   ) {
     return new Date('2026-12-02T02:00:00.000Z');

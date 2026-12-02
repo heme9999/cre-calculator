@@ -112,6 +112,46 @@ export default async function IrrPage({ params }: PageProps) {
           </div>
         </section>
 
+        {/* 3 Common Underwriting Pitfalls */}
+        <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-4">
+          <h2 className="text-xl font-bold text-slate-900">
+            {isZh
+              ? '测算 IRR 时常见的 3 个承销误区'
+              : isEs
+              ? '3 Errores Comunes al Evaluar la TIR (IRR)'
+              : isPt
+              ? '3 Erros Comuns ao Avaliar a TIR (IRR)'
+              : '3 Common IRR Underwriting Pitfalls'}
+          </h2>
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+            {isZh ? (
+              <>
+                <li><strong>过度依赖第 5 年退出估值：</strong> 若项目第 5 年卖出所得占总现金流的 70% 以上，略微乐观的 Exit Cap Rate 假设就能掩盖前 4 年运营现金流偏弱的事实。</li>
+                <li><strong>遗漏卖出端交易摩擦成本：</strong> 实际卖出商业物业需扣除 2%–5% 的经纪佣金、过户税费与法律费用；输入净卖出所得前务必先扣减上述费用。</li>
+                <li><strong>忽略再投资收益率假设：</strong> IRR 数学模型隐含“中间年度分红也能按同样高 IRR 再投资”，但现实中年度小额现金流往往只能存放在低息现金账户中。</li>
+              </>
+            ) : isEs ? (
+              <>
+                <li><strong>Dependencia excesiva del valor terminal:</strong> Si más del 70% del retorno proviene de la venta en el Año 5, un Cap Rate de salida optimista puede ocultar flujos operativos débiles.</li>
+                <li><strong>Omitir costos de venta al cierre:</strong> Descuente siempre entre 2% y 5% por corretaje, impuestos de transferencia y cierre legal antes de ingresar el valor neto de venta.</li>
+                <li><strong>Sesgo de tasa de reinversión:</strong> La fórmula asume implícitamente que los flujos intermedios se reinvierten a la misma TIR, algo difícil en distribuciones anuales pequeñas.</li>
+              </>
+            ) : isPt ? (
+              <>
+                <li><strong>Dependência excessiva do valor terminal:</strong> Se mais de 70% do retorno vier da venda no 5º ano, um Cap Rate de saída otimista pode mascarar fluxos operacionais fracos.</li>
+                <li><strong>Omitir custos de venda na saída:</strong> Deduzir sempre 2%–5% de corretagem, impostos de transferência e fechamento jurídico antes de informar o valor líquido da venda.</li>
+                <li><strong>Ilusão da taxa de reinvestimento:</strong> A matemática da TIR presume que distribuições intermediárias serão reinvestidas à mesma taxa elevada.</li>
+              </>
+            ) : (
+              <>
+                <li><strong>Over-reliance on Year-5 terminal value:</strong> When 70%+ of total return comes from exit proceeds, an aggressive Exit Cap Rate assumption can mask weak Year 1–4 operating cash flow.</li>
+                <li><strong>Ignoring 2%–5% selling friction:</strong> Brokerage commissions, transfer taxes, and legal closing fees directly reduce net sale proceeds—always enter proceeds net of disposition costs.</li>
+                <li><strong>Reinvestment-rate illusion:</strong> Standard IRR mathematically assumes intermediate annual distributions are reinvested at the same IRR, whereas real-world cash distributions typically earn money-market yields.</li>
+              </>
+            )}
+          </ul>
+        </section>
+
         {/* Visible Q&A matching FAQPage JSON-LD */}
         <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-6">
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">

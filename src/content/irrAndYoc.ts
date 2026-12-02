@@ -35,6 +35,18 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
         question: 'How is IRR different from cash-on-cash return?',
         answer: 'Cash-on-Cash Return measures a single year’s cash flow divided by initial cash invested, ignoring future appreciation and loan paydown. IRR is a multi-year time-weighted discount rate that incorporates annual cash flows, timing, and exit sale proceeds.',
       },
+      {
+        question: 'What is the difference between Unlevered IRR and Levered IRR?',
+        answer: 'Unlevered IRR models an all-cash acquisition without mortgage debt, isolating asset-level operating performance. Levered IRR deducts debt service each year and subtracts the remaining loan balance from exit proceeds, amplifying returns when borrowing costs sit below the asset’s unlevered yield.',
+      },
+      {
+        question: 'How sensitive is 5-year IRR to Exit Cap Rate assumptions in Year 5?',
+        answer: 'Because net sale proceeds often represent 60%–75% of total 5-year cash inflows, even a +50 bps expansion in the assumed Exit Cap Rate (e.g., 6.50% to 7.00%) can compress 5-year levered IRR by 150–250 bps.',
+      },
+      {
+        question: 'Why should investors read Equity Multiple alongside IRR?',
+        answer: 'Equity Multiple (Total Cash Received ÷ Initial Equity) measures total absolute wealth created regardless of hold length. A 1.60x Equity Multiple over 5 years ($160,000 ÷ $100,000) shows how many total dollars return to your pocket, preventing short-hold IRR distortions.',
+      },
     ],
     relatedTitle: 'Related Return Tools & Guides',
     relatedCalculators: [
@@ -76,6 +88,18 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
       {
         question: 'IRR 与 Cash-on-Cash Return 有何不同？',
         answer: 'Cash-on-Cash 仅衡量单年税前现金流占初始投入的比例，不反映未来升值与卖出；IRR 则把多年现金流的时间分布与退出卖出变现统一折算为年化收益率。',
+      },
+      {
+        question: '无杠杆 IRR（Unlevered）与有杠杆 IRR（Levered）有何区别？',
+        answer: '无杠杆 IRR 假设全款收购、不计贷款，用于衡量物业自身基本面回报；有杠杆 IRR 扣除了每年还本付息与期末清偿剩余贷款本金，在正杠杆下放大收益率但同时放大下行风险。',
+      },
+      {
+        question: '5 年期 IRR 对第 5 年退出 Cap Rate（Exit Cap Rate）有多敏感？',
+        answer: '由于第 5 年末卖出净所得通常占总回款的 60%–75%，退出 Cap Rate 假设哪怕上调 +50 bps（例如从 6.50% 升至 7.00%），也可能把 5 年有杠杆 IRR 压低 150–250 bps。',
+      },
+      {
+        question: '为什么评估 IRR 时必须同步看权益倍数（Equity Multiple）？',
+        answer: '权益倍数（收回总现金 ÷ 初始自有资金）衡量绝对财富增值倍数。例如 5 年收回 $160,000 对应 1.60x 倍数，可避免短期高 IRR 但绝对利润偏低的误导。',
       },
     ],
     relatedTitle: '相关回报测算工具与指南',
@@ -119,6 +143,18 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
         question: '¿En qué se diferencia la TIR (IRR) del retorno Cash-on-Cash?',
         answer: 'El Cash-on-Cash mide el rendimiento en efectivo de un solo año sobre el capital aportado, sin considerar plusvalía ni amortización. La TIR descuenta todos los flujos multianuales incluyendo su calendario y la venta final.',
       },
+      {
+        question: '¿Cuál es la diferencia entre TIR sin apalancamiento y TIR apalancada?',
+        answer: 'La TIR sin apalancamiento evalúa la compra al contado sin deuda; la TIR apalancada descuenta el servicio anual de deuda y el saldo hipotecario pagado al vender, amplificando tanto ganancias como riesgos.',
+      },
+      {
+        question: '¿Qué tan sensible es la TIR a 5 años al Cap Rate de salida?',
+        answer: 'Como el ingreso por venta suele representar entre el 60% y el 75% de las entradas totales, subir el Cap Rate de salida en apenas +50 pb puede reducir la TIR apalancada entre 150 y 250 pb.',
+      },
+      {
+        question: '¿Por qué conviene leer el Múltiplo de Capital junto con la TIR?',
+        answer: 'El Múltiplo de Capital (Efectivo Total ÷ Capital Inicial, por ejemplo 1.60x) mide el dinero absoluto devuelto al inversionista y evita sesgos por horizontes muy cortos.',
+      },
     ],
     relatedTitle: 'Herramientas y Guías Relacionadas',
     relatedCalculators: [
@@ -160,6 +196,18 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
       {
         question: 'Qual a diferença entre TIR (IRR) e retorno Cash-on-Cash?',
         answer: 'O Cash-on-Cash mede o retorno em caixa de um único ano sobre o capital investido, ignorando valorização e amortização. A TIR desconta todos os fluxos plurianuais, considerando prazo e venda na saída.',
+      },
+      {
+        question: 'Qual a diferença entre TIR desalavancada e TIR alavancada?',
+        answer: 'A TIR desalavancada avalia a compra à vista sem dívida; a TIR alavancada deduz o serviço anual da dívida e a quitação do saldo devedor na venda, ampliando retornos e riscos.',
+      },
+      {
+        question: 'Quão sensível é a TIR de 5 anos ao Cap Rate de saída?',
+        answer: 'Como a receita líquida da venda costuma representar 60%–75% das entradas totais, elevar o Cap Rate de saída em +50 bps pode comprimir a TIR alavancada em 150–250 bps.',
+      },
+      {
+        question: 'Por que ler o Múltiplo de Capital junto com a TIR?',
+        answer: 'O Múltiplo de Capital (Caixa Total ÷ Capital Inicial, como 1,60x) mostra quantos dólares retornam ao bolso, evitando distorções de prazos curtos.',
       },
     ],
     relatedTitle: 'Ferramentas e Guias Relacionados',
@@ -203,6 +251,18 @@ export const yieldOnCostByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPa
         question: 'How is yield on cost different from cap rate?',
         answer: 'Market Cap Rate divides stabilized NOI by current market value or purchase price alone. Yield on Cost divides projected stabilized NOI by your total all-in project cost (purchase plus CapEx and carry), making it the key metric for value-add and ground-up deals.',
       },
+      {
+        question: 'What Development Spread do sponsors typically screen for?',
+        answer: 'Most value-add sponsors and construction lenders target a positive Development Spread (Yield on Cost minus Exit Cap Rate) of +125 to +200 basis points to compensate for construction cost risk, lease-up timing, and interest-rate movement.',
+      },
+      {
+        question: 'Why does excluding interest carry or lease-up deficits overstate Yield on Cost?',
+        answer: 'During heavy renovations or ground-up construction, debt interest, property taxes, insurance, and operating shortfalls accumulate before stabilized rent begins. Leaving those carry costs out of the denominator artificially inflates YoC.',
+      },
+      {
+        question: 'How do construction overruns and exit cap-rate expansion erode value-add profit?',
+        answer: 'A 15% construction overrun raises total project cost (shrinking YoC), while a +50 bps higher Exit Cap Rate reduces stabilized resale value. Testing both shocks together confirms whether your +150 bps spread can absorb real-world execution friction.',
+      },
     ],
     relatedTitle: 'Related Valuation Tools & Guides',
     relatedCalculators: [
@@ -241,6 +301,18 @@ export const yieldOnCostByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPa
       {
         question: 'Yield on Cost 与 Cap Rate 有什么区别？',
         answer: '市场 Cap Rate 用稳定 NOI 除以当前市场价格或买价；Yield on Cost 则用预计稳定 NOI 除以您的全部总成本（买价 + 翻新 + 持有费），专门用于评估增值改造与新建开发项目。',
+      },
+      {
+        question: '开发商与翻新发起人通常要求多少开发利差（Development Spread）？',
+        answer: '多数增值改造项目与建设贷银行会以 +125 至 +200 个基点（YoC 减退出 Cap Rate）作为可行性安全边际，以覆盖工程超支与招租周期风险。',
+      },
+      {
+        question: '为什么漏算建设期利息或招租期亏损会高估 Yield on Cost？',
+        answer: '在改造或施工期间，利息支出、房产税、保险与空置期净亏损都会形成真实资金沉淀；若不计入分母总成本，会虚增 YoC 并误判利润空间。',
+      },
+      {
+        question: '工程超支与退出 Cap Rate 上行如何侵蚀改造成果？',
+        answer: '造价超支会推高总成本（压低 YoC），而退出 Cap Rate 上行 +50 bps 会直接压低稳定后估值。同步测试两项冲击可验证利差是否足够抗风险。',
       },
     ],
     relatedTitle: '相关估值工具与指南',
@@ -281,6 +353,18 @@ export const yieldOnCostByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPa
         question: '¿En qué se diferencia el Yield on Cost del Cap Rate?',
         answer: 'El Cap Rate divide el NOI entre el valor de mercado o precio de compra actual. El Yield on Cost divide el NOI estabilizado proyectado entre su costo total acumulado, midiendo el rendimiento de proyectos de valor agregado.',
       },
+      {
+        question: '¿Qué diferencial de desarrollo suelen exigir los promotores?',
+        answer: 'La mayoría de los promotores y bancos buscan un diferencial (Yield on Cost menos Cap Rate de salida) de +125 a +200 puntos base para compensar riesgos de obra y arrendamiento.',
+      },
+      {
+        question: '¿Por qué omitir intereses de obra o déficits iniciales sobreestima el Yield on Cost?',
+        answer: 'Los intereses, impuestos y déficits operativos durante la obra forman parte del costo real; excluirlos del denominador infla artificialmente el YoC.',
+      },
+      {
+        question: '¿Cómo erosionan los sobrecostos y un Cap Rate de salida más alto la ganancia?',
+        answer: 'Los sobrecostos elevan el costo total y reducen el YoC, mientras un Cap Rate de salida +50 pb mayor recorta el valor final del activo estabilizado.',
+      },
     ],
     relatedTitle: 'Herramientas y Guías Relacionadas',
     relatedCalculators: [
@@ -319,6 +403,18 @@ export const yieldOnCostByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPa
       {
         question: 'Qual a diferença entre Yield on Cost e Cap Rate?',
         answer: 'O Cap Rate divide o NOI pelo valor atual de mercado ou preço de compra. O Yield on Cost divide o NOI estabilizado projetado pelo custo total acumulado, avaliando projetos de reforma ou desenvolvimento.',
+      },
+      {
+        question: 'Qual spread de desenvolvimento os patrocinadores costumam exigir?',
+        answer: 'Em geral busca-se um spread positivo (Yield on Cost menos Cap Rate de saída) de +125 a +200 bps para remunerar o risco de obra, locação e juros.',
+      },
+      {
+        question: 'Por que excluir juros de obra ou déficits de locação superestima o Yield on Cost?',
+        answer: 'Juros, impostos e déficits operacionais durante a reforma aumentam o desembolso real; deixá-los fora do denominador infla artificialmente o YoC.',
+      },
+      {
+        question: 'Como estouros de obra e alta no Cap Rate de saída reduzem o lucro?',
+        answer: 'Estouros de orçamento elevam o custo total (reduzindo o YoC), enquanto +50 bps no Cap Rate de saída reduzem o valor de revenda do ativo estabilizado.',
       },
     ],
     relatedTitle: 'Ferramentas e Guias Relacionados',

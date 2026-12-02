@@ -112,6 +112,46 @@ export default async function YieldOnCostPage({ params }: PageProps) {
           </div>
         </section>
 
+        {/* 3 Common Underwriting Pitfalls */}
+        <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-4">
+          <h2 className="text-xl font-bold text-slate-900">
+            {isZh
+              ? '测算 Yield on Cost 时常见的 3 个承销误区'
+              : isEs
+              ? '3 Errores Comunes al Evaluar Yield on Cost'
+              : isPt
+              ? '3 Erros Comuns ao Avaliar Yield on Cost'
+              : '3 Common Yield on Cost Underwriting Pitfalls'}
+          </h2>
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+            {isZh ? (
+              <>
+                <li><strong>漏算软成本与建设期利息：</strong> 仅把“买价 + 硬装预算”计入总成本，而忽略建筑设计费、报建审批、过户费与施工期贷款利息，会系统性虚高 YoC。</li>
+                <li><strong>按峰值理想租金计算稳定 NOI：</strong> 稳定期 NOI 必须扣除 5%–7% 正常空置率、市场化物业管理费以及改造后重估的房产税。</li>
+                <li><strong>只对比买入 Cap Rate 而非压力退出 Cap Rate：</strong> 项目需要 12–24 个月才能稳定，应将 YoC 与未来上浮 +25 至 +50 bps 的保守退出 Cap Rate 对比。</li>
+              </>
+            ) : isEs ? (
+              <>
+                <li><strong>Omitir costos blandos y financieros:</strong> Sumar solo compra más obra dura sin incluir permisos, diseño, cierre e intereses de construcción infla artificialmente el YoC.</li>
+                <li><strong>Usar rentas máximas sin normalizar gastos:</strong> El NOI estabilizado debe incorporar vacancia normalizada (5%–7%), honorarios de administración y reevaluación fiscal.</li>
+                <li><strong>Comparar contra el Cap Rate actual y no el de salida:</strong> La estabilización tarda 12–24 meses; compare el YoC contra un Cap Rate de salida estresado (+25 a +50 pb).</li>
+              </>
+            ) : isPt ? (
+              <>
+                <li><strong>Omitir custos indiretos e financeiros:</strong> Somar apenas compra e obra direta sem projetos, licenças, fechamento e juros de obra infla artificialmente o YoC.</li>
+                <li><strong>Usar aluguéis de pico sem normalizar despesas:</strong> O NOI estabilizado deve incluir vacância normalizada (5%–7%), taxa de gestão e reavaliação de impostos.</li>
+                <li><strong>Comparar ao Cap Rate atual em vez do Cap Rate de saída:</strong> A estabilização leva 12–24 meses; compare o YoC a um Cap Rate de saída estressado (+25 a +50 bps).</li>
+              </>
+            ) : (
+              <>
+                <li><strong>Omitting soft costs and interest carry:</strong> Summing only acquisition price plus hard construction bids while ignoring permits, architectural fees, closing costs, and carry interest artificially inflates YoC.</li>
+                <li><strong>Using peak pro-forma rents without expense normalization:</strong> Stabilized NOI must still include normalized 5%–7% vacancy, third-party management fees, and post-renovation property tax reassessment.</li>
+                <li><strong>Comparing YoC to today’s cap rate instead of a stressed exit cap:</strong> Because stabilization takes 12–24 months, test your Development Spread against an Exit Cap Rate +25 to +50 bps wider than today’s market.</li>
+              </>
+            )}
+          </ul>
+        </section>
+
         {/* Visible Q&A matching FAQPage JSON-LD */}
         <section className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs space-y-6">
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">

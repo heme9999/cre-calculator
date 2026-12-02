@@ -41,6 +41,57 @@ export function ComplianceDisclaimer({ locale }: Props) {
           .
         </p>
       </div>
+      <p className="pl-6 text-[11px] text-slate-400">
+        {locale === 'zh' ? (
+          <>
+            由独立开发者{' '}
+            <Link href="/zh/authors/" className="text-emerald-700 hover:underline font-medium">
+              Peter
+            </Link>{' '}
+            维护与核验公式 · 参见{' '}
+            <Link href="/zh/methodology/" className="text-emerald-700 hover:underline font-medium">
+              计算方法论
+            </Link>{' '}
+            · 最后复核：2026 年 12 月
+          </>
+        ) : locale === 'es' ? (
+          <>
+            Fórmulas verificadas y mantenidas por{' '}
+            <Link href="/es/authors/" className="text-emerald-700 hover:underline font-medium">
+              Peter
+            </Link>{' '}
+            · Ver{' '}
+            <Link href="/es/methodology/" className="text-emerald-700 hover:underline font-medium">
+              Metodología
+            </Link>{' '}
+            · Última revisión: diciembre de 2026
+          </>
+        ) : locale === 'pt' ? (
+          <>
+            Fórmulas verificadas e mantidas por{' '}
+            <Link href="/pt/authors/" className="text-emerald-700 hover:underline font-medium">
+              Peter
+            </Link>{' '}
+            · Ver{' '}
+            <Link href="/pt/methodology/" className="text-emerald-700 hover:underline font-medium">
+              Metodologia
+            </Link>{' '}
+            · Última revisão: dezembro de 2026
+          </>
+        ) : (
+          <>
+            Formula-checked and maintained by{' '}
+            <Link href="/en/authors/" className="text-emerald-700 hover:underline font-medium">
+              Peter
+            </Link>{' '}
+            · See{' '}
+            <Link href="/en/methodology/" className="text-emerald-700 hover:underline font-medium">
+              Methodology &amp; Formulas
+            </Link>{' '}
+            · Last reviewed: December 2026
+          </>
+        )}
+      </p>
     </footer>
   );
 }
