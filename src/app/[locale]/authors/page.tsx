@@ -33,6 +33,18 @@ const AUTHORS_COPY: Record<
     stayCurrentBody: string;
     doesTitle: string;
     doesBody: string;
+    cardTitle: string;
+    cardAuthorLabel: string;
+    cardAuthorValue: string;
+    cardRoleLabel: string;
+    cardRoleValue: string;
+    cardDisclosureLabel: string;
+    cardDisclosureValue: string;
+    cardVerificationLabel: string;
+    cardVerificationValue: string;
+    cardContactLabel: string;
+    localizationTitle: string;
+    localizationBody: string;
     lastUpdated: string;
   }
 > = {
@@ -63,6 +75,19 @@ const AUTHORS_COPY: Record<
     doesTitle: 'What Peter does — and does not do',
     doesBody:
       'Peter builds and maintains the client-side calculation engines, writes the explanatory guides, and verifies worked examples against standard real estate finance formulas. Peter does not provide individualized property appraisals, broker opinions of value, tax preparation, legal representation, or loan underwriting commitments.',
+    cardTitle: 'Author & Verification Summary',
+    cardAuthorLabel: 'Author',
+    cardAuthorValue: 'Peter',
+    cardRoleLabel: 'Role',
+    cardRoleValue: 'Independent Developer & Financial Tool Maintainer',
+    cardDisclosureLabel: 'Credential Disclosure',
+    cardDisclosureValue: 'Independent software developer — not a licensed real estate broker, appraiser, lender, CPA, or registered investment advisor.',
+    cardVerificationLabel: 'Verification Workflow',
+    cardVerificationValue: 'Hand-checked amortization, NPV, and DSCR worked examples; automated unit + SEO regression suite; public references (Federal Reserve H.15, Freddie Mac Optigo, OCC Handbook, IRS §1031).',
+    cardContactLabel: 'Editorial Contact',
+    localizationTitle: 'Translation & Localization Process',
+    localizationBody:
+      'English pages serve as the primary hand-written reference. Chinese (zh), Spanish (es), and Portuguese (pt) editions are human-reviewed against commercial real estate terminology glossaries and include regional footnotes clarifying U.S. banking and USD conventions versus local tax and inflation-indexing practices—not unreviewed raw machine translation.',
     lastUpdated: 'Last updated: December 2026.',
   },
   zh: {
@@ -92,6 +117,19 @@ const AUTHORS_COPY: Record<
     doesTitle: 'Peter 负责什么——以及不提供什么服务',
     doesBody:
       'Peter 负责构建与维护纯前端计算引擎、编写实操指南，并依据标准商业地产金融公式核验所有演算示例。Peter 不提供针对单一物业的正式估值报告、经纪人估价意见（BOV）、税务申报代理、法律代理或贷款承销承诺。',
+    cardTitle: '作者与核验摘要卡片',
+    cardAuthorLabel: '作者',
+    cardAuthorValue: 'Peter',
+    cardRoleLabel: '身份定位',
+    cardRoleValue: '独立开发者与金融计算工具维护者',
+    cardDisclosureLabel: '资质声明',
+    cardDisclosureValue: '独立软件开发者——并非持牌商业地产经纪人、评估师、放贷机构、注册会计师（CPA）或注册投资顾问（RIA）。',
+    cardVerificationLabel: '核验流程',
+    cardVerificationValue: '手算摊销/NPV/DSCR 演算核对、自动化单元测试与 SEO 回归校验，并引用美联储 H.15、Freddie Mac Optigo、OCC 手册与 IRS 第 1031 条公开文献。',
+    cardContactLabel: '勘误联系',
+    localizationTitle: '多语言翻译与本地化审校流程',
+    localizationBody:
+      '全站以英文版作为一手原创基准稿；中文（zh）、西班牙语（es）与葡萄牙语（pt）版本均结合商业地产专业术语表进行人工校对，并在方法论与实操指南中补充区域注释，明确区分美国银行美元承销惯例与本地税务/通胀指数差异，而非未经审校的直接机翻。',
     lastUpdated: '最后更新：2026 年 12 月。',
   },
   es: {
@@ -121,6 +159,19 @@ const AUTHORS_COPY: Record<
     doesTitle: 'Qué hace Peter — y qué no hace',
     doesBody:
       'Peter desarrolla y mantiene los motores de cálculo en el navegador, redacta las guías explicativas y verifica los ejemplos prácticos frente a fórmulas estándar de finanzas inmobiliarias comerciales. Peter no realiza tasaciones individuales de propiedades, opiniones de valor de corretaje, preparación de declaraciones fiscales, representación legal ni compromisos de crédito.',
+    cardTitle: 'Resumen de Autoría y Verificación',
+    cardAuthorLabel: 'Autor',
+    cardAuthorValue: 'Peter',
+    cardRoleLabel: 'Rol',
+    cardRoleValue: 'Desarrollador Independiente y Responsable de Herramientas',
+    cardDisclosureLabel: 'Divulgación de Credenciales',
+    cardDisclosureValue: 'Desarrollador de software independiente; no es corredor inmobiliario con licencia, tasador, prestamista, CPA ni asesor de inversiones registrado.',
+    cardVerificationLabel: 'Flujo de Verificación',
+    cardVerificationValue: 'Ejemplos de amortización, VPN y DSCR comprobados a mano; pruebas unitarias y de SEO automatizadas; fuentes públicas (Federal Reserve H.15, Freddie Mac Optigo, Manual OCC, IRS §1031).',
+    cardContactLabel: 'Contacto Editorial',
+    localizationTitle: 'Proceso de Traducción y Localización',
+    localizationBody:
+      'Las páginas en inglés constituyen la referencia principal redactada manualmente. Las ediciones en chino (zh), español (es) y portugués (pt) se revisan con glosarios técnicos de bienes raíces comerciales e incluyen notas regionales que distinguen las convenciones bancarias de EE. UU. en USD frente a las prácticas fiscales e indexaciones locales, evitando traducciones automáticas sin revisión.',
     lastUpdated: 'Última actualización: diciembre de 2026.',
   },
   pt: {
@@ -150,6 +201,19 @@ const AUTHORS_COPY: Record<
     doesTitle: 'O que Peter faz — e o que não faz',
     doesBody:
       'Peter constrói e mantém os mecanismos de cálculo no navegador, escreve os guias explicativos e verifica os exemplos práticos com fórmulas padrão de finanças imobiliárias comerciais. Peter não fornece avaliações individuais de imóveis, pareceres de valor de corretagem, preparação tributária, representação jurídica ou compromissos de financiamento.',
+    cardTitle: 'Resumo de Autoria e Verificação',
+    cardAuthorLabel: 'Autor',
+    cardAuthorValue: 'Peter',
+    cardRoleLabel: 'Função',
+    cardRoleValue: 'Desenvolvedor Independente e Mantenedor das Ferramentas',
+    cardDisclosureLabel: 'Divulgação de Credenciais',
+    cardDisclosureValue: 'Desenvolvedor de software independente — não é corretor licenciado, avaliador, credor, CPA ou consultor de investimentos registrado.',
+    cardVerificationLabel: 'Fluxo de Verificação',
+    cardVerificationValue: 'Exemplos de amortização, VPL e DSCR conferidos manualmente; suíte automatizada de testes unitários e SEO; fontes públicas (Federal Reserve H.15, Freddie Mac Optigo, Manual OCC, IRS §1031).',
+    cardContactLabel: 'Contato Editorial',
+    localizationTitle: 'Processo de Tradução e Localização',
+    localizationBody:
+      'As páginas em inglês servem como referência principal redigida manualmente. As edições em chinês (zh), espanhol (es) e português (pt) passam por revisão humana com glossários técnicos de imóveis comerciais e trazem notas regionais diferenciando convenções bancárias dos EUA em USD das práticas tributárias e de indexação locais, em vez de tradução automática sem revisão.',
     lastUpdated: 'Última atualização: dezembro de 2026.',
   },
 };
@@ -260,6 +324,31 @@ export default async function AuthorsPage({ params }: PageProps) {
         <div className="space-y-2 pt-1">
           <h3 className="text-base font-bold text-slate-900">{copy.doesTitle}</h3>
           <p>{copy.doesBody}</p>
+        </div>
+
+        <div className="space-y-2 pt-1">
+          <h3 className="text-base font-bold text-slate-900">{copy.localizationTitle}</h3>
+          <p>{copy.localizationBody}</p>
+        </div>
+
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-2 text-xs sm:text-sm">
+          <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{copy.cardTitle}</h3>
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-2">
+            <dt className="font-semibold text-slate-700">{copy.cardAuthorLabel}</dt>
+            <dd className="sm:col-span-2 text-slate-900 font-medium">{copy.cardAuthorValue}</dd>
+            <dt className="font-semibold text-slate-700">{copy.cardRoleLabel}</dt>
+            <dd className="sm:col-span-2 text-slate-700">{copy.cardRoleValue}</dd>
+            <dt className="font-semibold text-slate-700">{copy.cardDisclosureLabel}</dt>
+            <dd className="sm:col-span-2 text-slate-700">{copy.cardDisclosureValue}</dd>
+            <dt className="font-semibold text-slate-700">{copy.cardVerificationLabel}</dt>
+            <dd className="sm:col-span-2 text-slate-700">{copy.cardVerificationValue}</dd>
+            <dt className="font-semibold text-slate-700">{copy.cardContactLabel}</dt>
+            <dd className="sm:col-span-2">
+              <a href="mailto:mayday0064@gmail.com" className="text-emerald-700 hover:underline font-medium">
+                mayday0064@gmail.com
+              </a>
+            </dd>
+          </dl>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-500 pt-2 border-t border-slate-100">

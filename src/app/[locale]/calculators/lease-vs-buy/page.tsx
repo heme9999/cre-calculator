@@ -7,6 +7,7 @@ import { LeaseVsBuyCalculator } from '@/components/calculators/LeaseVsBuyCalcula
 import { LeaseVsBuyScenarioComparison } from '@/components/calculators/LeaseVsBuyScenarioComparison';
 import { JsonLd, getCalculatorJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 
 import { buildSeoMetadata } from '@/lib/seo';
 
@@ -301,6 +302,8 @@ export default async function LeaseVsBuyPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

@@ -2,6 +2,7 @@ import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides'
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
 import { round3GuidesByLocale } from './round3Guides';
+import { round4GuidesByLocale } from './round4Guides';
 import { LocaleContent } from './types';
 import { esNewGuides } from './newGuides';
 
@@ -892,6 +893,9 @@ export const esContent: LocaleContent = {
   multifamilyTeardownGuide: adsenseGuidesByLocale.es.multifamilyTeardownGuide,
   breakEvenVsOccupancyGuide: round3GuidesByLocale.es.breakEvenVsOccupancyGuide,
   dscrThreePathsGuide: round3GuidesByLocale.es.dscrThreePathsGuide,
+  propertyTypeBenchmarksGuide: round4GuidesByLocale.es.propertyTypeBenchmarksGuide,
+  agencyVsBankMortgagesGuide: round4GuidesByLocale.es.agencyVsBankMortgagesGuide,
+  exchange1031BootCaseStudyGuide: round4GuidesByLocale.es.exchange1031BootCaseStudyGuide,
   guidesHub: {
     metaTitle: 'Guías de Inversión y Debida Diligencia Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologías profesionales de análisis de inversiones, puntos de referencia de Cap Rate y optimización de préstamos comerciales.',
@@ -964,6 +968,7 @@ export const esContent: LocaleContent = {
       ...enrichmentGuidesByLocale.es.hubItems,
       ...adsenseGuidesByLocale.es.hubItems,
       ...round3GuidesByLocale.es.hubItems,
+      ...round4GuidesByLocale.es.hubItems,
     ],
   },
 };

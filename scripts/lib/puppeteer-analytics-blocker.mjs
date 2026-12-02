@@ -192,7 +192,7 @@ export async function setupAnalyticsBlocker(page, options = {}) {
     }
 
     const url = req.url();
-    if (url.includes('googlesyndication.com') || url.includes('doubleclick.net')) {
+    if (url.includes('googlesyndication.com') || url.includes('doubleclick.net') || url.includes('fundingchoicesmessages.google.com')) {
       req.respond({
         status: 200,
         headers: {
@@ -200,7 +200,7 @@ export async function setupAnalyticsBlocker(page, options = {}) {
           'Content-Type': 'application/javascript',
         },
         contentType: 'application/javascript',
-        body: 'window.adsbygoogle = window.adsbygoogle || [];',
+        body: 'window.adsbygoogle = window.adsbygoogle || []; window.googlefc = window.googlefc || { callbackQueue: [] };',
       });
       return;
     }

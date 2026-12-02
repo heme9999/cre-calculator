@@ -6,6 +6,7 @@ import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
 import { ApartmentBuildingMortgageCalculator } from '@/components/calculators/ApartmentBuildingMortgageCalculator';
 import { JsonLd, getCalculatorJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 
 import { buildSeoMetadata } from '@/lib/seo';
 
@@ -223,6 +224,8 @@ export default async function ApartmentBuildingMortgagePage({ params }: PageProp
             ))}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

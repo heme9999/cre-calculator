@@ -6,6 +6,7 @@ import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
 import { FreeRentalPropertyCalculator } from '@/components/calculators/FreeRentalPropertyCalculator';
 import { JsonLd, getCalculatorJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 import { buildSeoMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -195,6 +196,8 @@ export default async function FreeRentalPropertyCalculatorPage({ params }: PageP
             })}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

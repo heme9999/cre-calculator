@@ -2,6 +2,7 @@ import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides'
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
 import { round3GuidesByLocale } from './round3Guides';
+import { round4GuidesByLocale } from './round4Guides';
 import { LocaleContent } from './types';
 import { ptNewGuides } from './newGuides';
 
@@ -892,6 +893,9 @@ export const ptContent: LocaleContent = {
   multifamilyTeardownGuide: adsenseGuidesByLocale.pt.multifamilyTeardownGuide,
   breakEvenVsOccupancyGuide: round3GuidesByLocale.pt.breakEvenVsOccupancyGuide,
   dscrThreePathsGuide: round3GuidesByLocale.pt.dscrThreePathsGuide,
+  propertyTypeBenchmarksGuide: round4GuidesByLocale.pt.propertyTypeBenchmarksGuide,
+  agencyVsBankMortgagesGuide: round4GuidesByLocale.pt.agencyVsBankMortgagesGuide,
+  exchange1031BootCaseStudyGuide: round4GuidesByLocale.pt.exchange1031BootCaseStudyGuide,
   guidesHub: {
     metaTitle: 'Guias de Investimento Imobiliário Comercial | CRE Tools',
     metaDescription: 'Aprenda metodologias profissionais de análise de risco, parâmetros de Cap Rate e estruturação de empréstimos comerciais.',
@@ -964,6 +968,7 @@ export const ptContent: LocaleContent = {
       ...enrichmentGuidesByLocale.pt.hubItems,
       ...adsenseGuidesByLocale.pt.hubItems,
       ...round3GuidesByLocale.pt.hubItems,
+      ...round4GuidesByLocale.pt.hubItems,
     ],
   },
 };

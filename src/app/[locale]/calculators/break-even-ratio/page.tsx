@@ -6,6 +6,7 @@ import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
 import { BreakEvenRatioCalculator } from '@/components/calculators/BreakEvenRatioCalculator';
 import { JsonLd, getCalculatorJsonLd, getFaqPageJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen, TrendingUp, ShieldCheck } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 
 import { buildSeoMetadata } from '@/lib/seo';
 
@@ -500,6 +501,8 @@ export default async function BreakEvenRatioPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

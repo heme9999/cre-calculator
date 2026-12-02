@@ -2,6 +2,7 @@ import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides'
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
 import { round3GuidesByLocale } from './round3Guides';
+import { round4GuidesByLocale } from './round4Guides';
 import { LocaleContent } from './types';
 import { zhNewGuides } from './newGuides';
 
@@ -1036,6 +1037,9 @@ export const zhContent: LocaleContent = {
   multifamilyTeardownGuide: adsenseGuidesByLocale.zh.multifamilyTeardownGuide,
   breakEvenVsOccupancyGuide: round3GuidesByLocale.zh.breakEvenVsOccupancyGuide,
   dscrThreePathsGuide: round3GuidesByLocale.zh.dscrThreePathsGuide,
+  propertyTypeBenchmarksGuide: round4GuidesByLocale.zh.propertyTypeBenchmarksGuide,
+  agencyVsBankMortgagesGuide: round4GuidesByLocale.zh.agencyVsBankMortgagesGuide,
+  exchange1031BootCaseStudyGuide: round4GuidesByLocale.zh.exchange1031BootCaseStudyGuide,
   guidesHub: {
     metaTitle: '商业地产投资指南与实操框架 | CRE Tools',
     metaDescription: '全面的商业地产尽调、NOI重新估算、1031 Exchange流程、全美Cap Rate基准及DSCR华人贷款指南。',
@@ -1108,6 +1112,7 @@ export const zhContent: LocaleContent = {
       ...enrichmentGuidesByLocale.zh.hubItems,
       ...adsenseGuidesByLocale.zh.hubItems,
       ...round3GuidesByLocale.zh.hubItems,
+      ...round4GuidesByLocale.zh.hubItems,
     ],
   },
 };

@@ -9,6 +9,9 @@ function getLastModified(url: string): Date {
     url.includes('/methodology/') ||
     url.includes('/guides/break-even-ratio-vs-occupancy/') ||
     url.includes('/guides/dscr-stress-three-paths-to-1-15x/') ||
+    url.includes('/guides/cap-rate-and-dscr-by-property-type/') ||
+    url.includes('/guides/agency-vs-bank-commercial-mortgages/') ||
+    url.includes('/guides/1031-exchange-boot-and-timeline-case-study/') ||
     url.includes('/glossary/cash-on-cash/') ||
     url.includes('/glossary/yield-on-cost/') ||
     url.includes('/glossary/1031-exchange/') ||
@@ -105,7 +108,7 @@ function getLastModified(url: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
-  // 232 High-Value Indexable URLs (58 Symmetrical Routes × 4 Locales: en, zh, es, pt)
+  // 244 High-Value Indexable URLs (61 Symmetrical Routes × 4 Locales: en, zh, es, pt)
   const approvedUrls = [
     // English Pages (43)
     `${SITE_URL}/en/`,
@@ -158,6 +161,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/en/glossary/lease-vs-buy/`,
     `${SITE_URL}/en/guides/break-even-ratio-vs-occupancy/`,
     `${SITE_URL}/en/guides/dscr-stress-three-paths-to-1-15x/`,
+    `${SITE_URL}/en/guides/cap-rate-and-dscr-by-property-type/`,
+    `${SITE_URL}/en/guides/agency-vs-bank-commercial-mortgages/`,
+    `${SITE_URL}/en/guides/1031-exchange-boot-and-timeline-case-study/`,
     `${SITE_URL}/en/about/`,
     `${SITE_URL}/en/privacy/`,
     `${SITE_URL}/en/contact/`,
@@ -218,6 +224,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/zh/glossary/lease-vs-buy/`,
     `${SITE_URL}/zh/guides/break-even-ratio-vs-occupancy/`,
     `${SITE_URL}/zh/guides/dscr-stress-three-paths-to-1-15x/`,
+    `${SITE_URL}/zh/guides/cap-rate-and-dscr-by-property-type/`,
+    `${SITE_URL}/zh/guides/agency-vs-bank-commercial-mortgages/`,
+    `${SITE_URL}/zh/guides/1031-exchange-boot-and-timeline-case-study/`,
     `${SITE_URL}/zh/about/`,
     `${SITE_URL}/zh/privacy/`,
     `${SITE_URL}/zh/contact/`,
@@ -278,6 +287,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/es/glossary/lease-vs-buy/`,
     `${SITE_URL}/es/guides/break-even-ratio-vs-occupancy/`,
     `${SITE_URL}/es/guides/dscr-stress-three-paths-to-1-15x/`,
+    `${SITE_URL}/es/guides/cap-rate-and-dscr-by-property-type/`,
+    `${SITE_URL}/es/guides/agency-vs-bank-commercial-mortgages/`,
+    `${SITE_URL}/es/guides/1031-exchange-boot-and-timeline-case-study/`,
     `${SITE_URL}/es/about/`,
     `${SITE_URL}/es/privacy/`,
     `${SITE_URL}/es/contact/`,
@@ -338,6 +350,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/glossary/lease-vs-buy/`,
     `${SITE_URL}/pt/guides/break-even-ratio-vs-occupancy/`,
     `${SITE_URL}/pt/guides/dscr-stress-three-paths-to-1-15x/`,
+    `${SITE_URL}/pt/guides/cap-rate-and-dscr-by-property-type/`,
+    `${SITE_URL}/pt/guides/agency-vs-bank-commercial-mortgages/`,
+    `${SITE_URL}/pt/guides/1031-exchange-boot-and-timeline-case-study/`,
     `${SITE_URL}/pt/about/`,
     `${SITE_URL}/pt/privacy/`,
     `${SITE_URL}/pt/contact/`,

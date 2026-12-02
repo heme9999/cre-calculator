@@ -7,6 +7,7 @@ import { LoanPaymentCalculator } from '@/components/calculators/LoanPaymentCalcu
 import { LoanScenarioComparison } from '@/components/calculators/LoanScenarioComparison';
 import { JsonLd, getCalculatorJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 
 import { buildSeoMetadata } from '@/lib/seo';
 
@@ -244,6 +245,8 @@ export default async function LoanPaymentPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

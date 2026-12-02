@@ -2,6 +2,7 @@ import { debtYieldByLocale, enrichmentGuidesByLocale } from './enrichmentGuides'
 import { irrByLocale, yieldOnCostByLocale } from './irrAndYoc';
 import { adsenseGuidesByLocale } from './adsenseGuides';
 import { round3GuidesByLocale } from './round3Guides';
+import { round4GuidesByLocale } from './round4Guides';
 import { LocaleContent } from './types';
 import { enNewGuides } from './newGuides';
 
@@ -976,6 +977,9 @@ export const enContent: LocaleContent = {
   multifamilyTeardownGuide: adsenseGuidesByLocale.en.multifamilyTeardownGuide,
   breakEvenVsOccupancyGuide: round3GuidesByLocale.en.breakEvenVsOccupancyGuide,
   dscrThreePathsGuide: round3GuidesByLocale.en.dscrThreePathsGuide,
+  propertyTypeBenchmarksGuide: round4GuidesByLocale.en.propertyTypeBenchmarksGuide,
+  agencyVsBankMortgagesGuide: round4GuidesByLocale.en.agencyVsBankMortgagesGuide,
+  exchange1031BootCaseStudyGuide: round4GuidesByLocale.en.exchange1031BootCaseStudyGuide,
   guidesHub: {
     metaTitle: "Commercial Real Estate Guides & Frameworks | CRE Tools",
     metaDescription: "Practical, step-by-step guides on commercial real estate underwriting, NOI estimation, 1031 exchanges, and market cap rate benchmarks.",
@@ -1048,6 +1052,7 @@ export const enContent: LocaleContent = {
       ...enrichmentGuidesByLocale.en.hubItems,
       ...adsenseGuidesByLocale.en.hubItems,
       ...round3GuidesByLocale.en.hubItems,
+      ...round4GuidesByLocale.en.hubItems,
     ],
   },
 };

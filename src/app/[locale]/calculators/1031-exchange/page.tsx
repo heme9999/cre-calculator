@@ -6,6 +6,7 @@ import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
 import { Exchange1031Calculator } from '@/components/calculators/Exchange1031Calculator';
 import { JsonLd, getCalculatorJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen } from 'lucide-react';
+import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
 
 import { buildSeoMetadata } from '@/lib/seo';
 
@@ -214,6 +215,8 @@ export default async function Exchange1031Page({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <ComplianceDisclaimer locale={locale} />
       </div>
     </article>
   );

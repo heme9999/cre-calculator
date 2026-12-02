@@ -211,5 +211,8 @@ export interface LocaleContent {
   multifamilyTeardownGuide: ArticleGuideContent;
   breakEvenVsOccupancyGuide: ArticleGuideContent;
   dscrThreePathsGuide: ArticleGuideContent;
+  propertyTypeBenchmarksGuide: ArticleGuideContent;
+  agencyVsBankMortgagesGuide: ArticleGuideContent;
+  exchange1031BootCaseStudyGuide: ArticleGuideContent;
   guidesHub: GuidesHubPageContent;
 }

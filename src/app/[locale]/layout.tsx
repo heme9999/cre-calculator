@@ -27,6 +27,15 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <head>
         <script
           async
+          src="https://fundingchoicesmessages.google.com/i/pub-5365178989588106?ers=1"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){function signalGooglefcPresent(){if(!window.frames['googlefcPresent']){if(document.body){var iframe=document.createElement('iframe');iframe.style.cssText='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none';iframe.name='googlefcPresent';document.body.appendChild(iframe);}else{setTimeout(signalGooglefcPresent,0);}}}signalGooglefcPresent();})();`,
+          }}
+        />
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5365178989588106"
           crossOrigin="anonymous"
         />
