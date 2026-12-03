@@ -4,10 +4,22 @@ import { Building2, Home, Calculator, BookOpen, Compass } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SafeEmailLink } from '@/components/common/SafeEmail';
+import { GA_MEASUREMENT_ID } from '@/lib/constants';
 
 export default function NotFound() {
   return (
     <html lang="en" className="h-full">
+      <head>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{anonymize_ip:true});`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
         <Header locale="en" />
 

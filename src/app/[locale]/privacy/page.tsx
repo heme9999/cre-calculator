@@ -46,7 +46,7 @@ const PRIVACY_COPY: Record<
       'When you enter financial inputs into our calculators, all processing happens locally in your browser session. We do not upload or store your financial numbers on any server.',
     sec1Title: '1. Information Collection',
     sec1Desc:
-      'We do not require account creation to use any tool. We collect standard aggregated analytical information (e.g., pageviews, general geography) to optimize site performance.',
+      'We do not require account creation to use any tool. We use Google Analytics 4 (GA4) with IP anonymization and Google Consent Mode v2 (strictly respecting EEA, UK, and Swiss CMP consent choices) to measure aggregated traffic and page engagement without transmitting your calculator financial inputs. You can opt out anytime via our footer "Privacy & Cookie Settings" link or the Google Analytics Opt-out Browser Add-on (https://tools.google.com/dlpage/gaoptout).',
     sec2Title: '2. Cookies & Local Storage',
     sec2Desc:
       'We use local storage strictly to remember your preferences (such as selected language and deal analyzer history). You can clear this data anytime from your browser.',
@@ -97,7 +97,7 @@ const PRIVACY_COPY: Record<
       '当你在 Cap Rate、NOI、DSCR 或 Deal Analyzer 工具中输入房屋价格、租金、贷款额等物业数据时，所有计算仅在你的浏览器中处理。我们不会将其发送、上传或存储至任何云端服务器。',
     sec1Title: '1. 信息收集',
     sec1Desc:
-      '我们不强制要求注册账号即可使用全站所有工具。我们仅收集标准的匿名汇总访问分析数据（例如页面浏览量、国家/地区来源），用于改进产品使用体验。',
+      '我们不强制要求注册账号即可使用全站所有工具。本站使用启用了 IP 匿名化与 Google Consent Mode v2 的 Google Analytics 4（GA4）统计匿名汇总访问量与页面浏览体验（严格遵守欧洲经济区、英国与瑞士访客在 CMP 中的授权选择），绝不上传任何计算器财务测算输入。您可随时通过页脚「隐私与 Cookie 设置」或 Google Analytics 停用插件（https://tools.google.com/dlpage/gaoptout）退出统计。',
     sec2Title: '2. Cookie 与本地存储',
     sec2Desc:
       '我们使用 Cookie 或 LocalStorage 仅用于保存你的偏好设置（如当前选中的语言版本、测试历史记录）。你可以随时清除浏览器的缓存与 LocalStorage 记录。',
@@ -148,7 +148,7 @@ const PRIVACY_COPY: Record<
       'Cuando ingresa datos financieros (precio de compra, rentas, gastos o préstamos) en nuestras calculadoras o en el Deal Analyzer, todo el cálculo se ejecuta exclusivamente en su navegador. No transmitimos, subimos ni almacenamos sus cifras financieras en ningún servidor.',
     sec1Title: '1. Recopilación de Información',
     sec1Desc:
-      'No exigimos el registro de cuentas ni datos personales para utilizar nuestras herramientas. Únicamente recopilamos métricas analíticas agregadas y anónimas (como vistas de página y región geográfica general) para optimizar el rendimiento del sitio.',
+      'No exigimos el registro de cuentas ni datos personales para utilizar nuestras herramientas. Utilizamos Google Analytics 4 (GA4) con anonimización de IP y Google Consent Mode v2 (respetando estrictamente las elecciones de consentimiento CMP en el EEE, Reino Unido y Suiza) para medir el tráfico agregado sin transmitir sus cifras financieras ingresadas. Puede inhabilitarlo en cualquier momento desde "Preferencias de Privacidad y Cookies" en el pie de página o mediante https://tools.google.com/dlpage/gaoptout.',
     sec2Title: '2. Cookies y Almacenamiento Local',
     sec2Desc:
       'Utilizamos el almacenamiento local del navegador (LocalStorage) únicamente para recordar sus preferencias de idioma y los escenarios que decida guardar voluntariamente en su dispositivo. Puede borrar estos datos en cualquier momento desde la configuración de su navegador.',
@@ -199,7 +199,7 @@ const PRIVACY_COPY: Record<
       'Quando você insere dados financeiros (preço de compra, aluguéis, despesas ou financiamentos) em nossas calculadoras ou no Deal Analyzer, todo o processamento ocorre exclusivamente na sessão do seu navegador. Não enviamos, carregamos nem armazenamos seus números financeiros em nenhum servidor.',
     sec1Title: '1. Coleta de Informações',
     sec1Desc:
-      'Não exigimos criação de conta nem dados pessoais para utilizar qualquer ferramenta. Coletamos apenas informações analíticas agregadas e anônimas (como visualizações de página e localização geográfica geral) para otimizar o desempenho do site.',
+      'Não exigimos criação de conta nem dados pessoais para utilizar qualquer ferramenta. Utilizamos o Google Analytics 4 (GA4) com anonimização de IP e Google Consent Mode v2 (respeitando rigorosamente as escolhas de consentimento CMP no EEE, Reino Unido e Suíça) para medir o tráfego agregado sem transmitir nenhum valor financeiro inserido nas calculadoras. Você pode desativar a qualquer momento em "Preferências de Privacidade e Cookies" no rodapé ou via https://tools.google.com/dlpage/gaoptout.',
     sec2Title: '2. Cookies e Armazenamento Local',
     sec2Desc:
       'Utilizamos o armazenamento local do navegador (LocalStorage) estritamente para lembrar suas preferências de idioma e os cenários que você optar por salvar no próprio dispositivo. Você pode limpar esses dados a qualquer momento no seu navegador.',

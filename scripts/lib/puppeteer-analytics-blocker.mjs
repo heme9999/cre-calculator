@@ -192,6 +192,30 @@ export async function setupAnalyticsBlocker(page, options = {}) {
     }
 
     const url = req.url();
+    if (url.includes('googletagmanager.com')) {
+      req.respond({
+        status: 200,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': 'application/javascript',
+        },
+        contentType: 'application/javascript',
+        body: 'window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };',
+      });
+      return;
+    }
+
+    if (url.includes('google-analytics.com') || url.includes('analytics.google.com/g/collect')) {
+      req.respond({
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+        },
+        body: '',
+      });
+      return;
+    }
+
     if (url.includes('googlesyndication.com') || url.includes('doubleclick.net') || url.includes('fundingchoicesmessages.google.com')) {
       req.respond({
         status: 200,

@@ -1,4 +1,6 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://crecalculators.com';
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-6BHDYW3FH6';
 
 export const LOCALES = ['en', 'zh', 'es', 'pt'] as const;
 export type Locale = (typeof LOCALES)[number];
