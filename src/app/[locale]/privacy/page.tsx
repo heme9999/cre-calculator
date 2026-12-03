@@ -81,7 +81,7 @@ const PRIVACY_COPY: Record<
       {
         title: '9. Privacy Inquiries, Policy Updates & Data Controller Contact',
         body:
-          'If you have questions about this Privacy Policy, third-party advertising cookie disclosures, or wish to exercise your statutory privacy rights under GDPR, UK GDPR, or CCPA/CPRA, please contact independent site operator Peter directly by email at mayday0064@gmail.com or via our /en/contact/ page. Please include your browser type and request details so we can assist promptly. We respond to verified privacy requests within 30 calendar days, and any material updates to this policy will be reflected on this page with an updated effective date.',
+          'If you have questions about this Privacy Policy, third-party advertising cookie disclosures, or wish to exercise your statutory privacy rights under GDPR, UK GDPR, or CCPA/CPRA, please contact independent site operator Peter directly by email at hello@crecalculators.com or via our /en/contact/ page. Please include your browser type and request details so we can assist promptly. We respond to verified privacy requests within 30 calendar days, and any material updates to this policy will be reflected on this page with an updated effective date.',
       },
     ],
   },
@@ -132,7 +132,7 @@ const PRIVACY_COPY: Record<
       {
         title: '9. 隐私事务联系方式',
         body:
-          '如您对本隐私政策、Cookie 使用或个人数据权利有任何疑问，请直接发送邮件至独立维护者 Peter 的核验邮箱 mayday0064@gmail.com，或通过 /zh/contact/ 页面提交。我们将在收到核实请求后的 30 个自然日内予以答复。',
+          '如您对本隐私政策、Cookie 使用或个人数据权利有任何疑问，请直接发送邮件至独立维护者 Peter 的核验邮箱 hello@crecalculators.com，或通过 /zh/contact/ 页面提交。我们将在收到核实请求后的 30 个自然日内予以答复。',
       },
     ],
   },
@@ -183,7 +183,7 @@ const PRIVACY_COPY: Record<
       {
         title: '9. Contacto sobre Privacidad',
         body:
-          'Si tiene consultas sobre esta Política de Privacidad o desea ejercer sus derechos, escriba directamente al operador independiente Peter a mayday0064@gmail.com o mediante /es/contact/. Respondemos a solicitudes verificadas dentro de los 30 días naturales.',
+          'Si tiene consultas sobre esta Política de Privacidad o desea ejercer sus derechos, escriba directamente al operador independiente Peter a hello@crecalculators.com o mediante /es/contact/. Respondemos a solicitudes verificadas dentro de los 30 días naturales.',
       },
     ],
   },
@@ -234,7 +234,7 @@ const PRIVACY_COPY: Record<
       {
         title: '9. Contato sobre Privacidade',
         body:
-          'Para dúvidas sobre esta Política de Privacidade ou exercício de direitos, entre em contato diretamente com o operador independente Peter pelo e-mail mayday0064@gmail.com ou pela página /pt/contact/. Respondemos a solicitações verificadas em até 30 dias corridos.',
+          'Para dúvidas sobre esta Política de Privacidade ou exercício de direitos, entre em contato diretamente com o operador independente Peter pelo e-mail hello@crecalculators.com ou pela página /pt/contact/. Respondemos a solicitações verificadas em até 30 dias corridos.',
       },
     ],
   },

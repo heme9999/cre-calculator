@@ -4,6 +4,7 @@ import { LOCALES, resolveLocale, Locale } from '@/lib/constants';
 import { buildSeoMetadata } from '@/lib/seo';
 import { Mail, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { ContactForm } from '@/components/common/ContactForm';
+import { SafeEmailLink } from '@/components/common/SafeEmail';
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -109,12 +110,7 @@ export default async function ContactPage({ params }: PageProps) {
           </div>
           <p className="text-xs text-slate-500">{t.directEmailSub}</p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <span
-              dangerouslySetInnerHTML={{
-                __html:
-                  '<!--email_off--><a href="mailto:mayday0064@gmail.com" class="inline-block text-emerald-600 hover:text-emerald-700 font-bold text-base hover:underline font-mono">mayday0064@gmail.com</a><!--/email_off-->',
-              }}
-            />
+            <SafeEmailLink className="inline-block text-emerald-600 hover:text-emerald-700 font-bold text-base hover:underline font-mono" />
             <a
               href="#contact-form"
               className="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors"

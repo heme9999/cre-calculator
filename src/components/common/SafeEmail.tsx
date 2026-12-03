@@ -1,6 +1,6 @@
 import React from 'react';
 
-const EMAIL_ADDRESS = 'mayday0064@gmail.com';
+const EMAIL_ADDRESS = 'hello@crecalculators.com';
 
 export function SafeEmailLink({ className = '' }: { className?: string }) {
   const safeClass = className.replace(/"/g, '');

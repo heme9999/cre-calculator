@@ -30,7 +30,7 @@ const FORM_STRINGS = {
     submitBtn: 'Send Message Directly',
     submittingBtn: 'Sending...',
     successTitle: 'Message Dispatched Successfully',
-    successMsg: 'Thank you! Your message has been routed directly to mayday0064@gmail.com. We typically respond within 1–2 business days.',
+    successMsg: 'Thank you! Your message has been routed directly to hello@crecalculators.com. We typically respond within 1–2 business days.',
     mailtoNotice: 'A confirmation has been prepared. If you prefer to send additional attachments or files, feel free to email directly at ',
     sendAnother: 'Send Another Message',
     errorRequired: 'Please complete all required fields.',
@@ -55,7 +55,7 @@ const FORM_STRINGS = {
     submitBtn: '直接提交留言',
     submittingBtn: '正在提交...',
     successTitle: '留言已成功送达',
-    successMsg: '感谢您的反馈！您的留言已直接投递至开发者邮箱 mayday0064@gmail.com。我们通常在 1–2 个工作日内给您邮件答复。',
+    successMsg: '感谢您的反馈！您的留言已直接投递至开发者邮箱 hello@crecalculators.com。我们通常在 1–2 个工作日内给您邮件答复。',
     mailtoNotice: '如需补充测算表格附件或详细截图，也可直接发信至 ',
     sendAnother: '发送另一条留言',
     errorRequired: '请完整填写所有必填项。',
@@ -80,7 +80,7 @@ const FORM_STRINGS = {
     submitBtn: 'Enviar Mensaje Directamente',
     submittingBtn: 'Enviando...',
     successTitle: 'Mensaje Enviado con Éxito',
-    successMsg: '¡Gracias! Su mensaje ha sido enviado directamente a mayday0064@gmail.com. Respondemos habitualmente en 1 a 2 días hábiles.',
+    successMsg: '¡Gracias! Su mensaje ha sido enviado directamente a hello@crecalculators.com. Respondemos habitualmente en 1 a 2 días hábiles.',
     mailtoNotice: 'Si necesita adjuntar archivos o capturas, también puede escribir directamente a ',
     sendAnother: 'Enviar Otro Mensaje',
     errorRequired: 'Por favor complete todos los campos obligatorios.',
@@ -105,7 +105,7 @@ const FORM_STRINGS = {
     submitBtn: 'Enviar Mensagem Diretamente',
     submittingBtn: 'Enviando...',
     successTitle: 'Mensagem Enviada com Sucesso',
-    successMsg: 'Agradecemos o contato! Sua mensagem foi enviada diretamente para mayday0064@gmail.com. Normalmente respondemos em 1 a 2 dias úteis.',
+    successMsg: 'Agradecemos o contato! Sua mensagem foi enviada diretamente para hello@crecalculators.com. Normalmente respondemos em 1 a 2 dias úteis.',
     mailtoNotice: 'Caso precise anexar planilhas ou imagens, você também pode enviar diretamente para ',
     sendAnother: 'Enviar Outra Mensagem',
     errorRequired: 'Por favor, preencha todos os campos obrigatórios.',
@@ -280,7 +280,7 @@ export function ContactForm({ locale }: ContactFormProps) {
         <button
           type="button"
           onClick={() => {
-            const addr = ['mayday0064', 'gmail.com'].join('@');
+            const addr = ['hello', 'crecalculators.com'].join('@');
             window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || 'Hello Peter,')}`;
           }}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"

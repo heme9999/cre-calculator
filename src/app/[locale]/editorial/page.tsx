@@ -95,7 +95,7 @@ const EDITORIAL_COPY: Record<
     auditParagraphs: [
       'Every calculator on crecalculators.com is maintained and reviewed by independent developer Peter against a two-layer verification protocol before deployment: (1) Deterministic Unit Tests — core TypeScript calculation modules (loanCalculations.ts, dealAnalyzerCalculations.ts, irrCalculations.ts) are tested against hand-checked amortization schedules, boundary conditions (0% interest rate, $0 NOI, $0 equity, and irregular multi-sign cash flows), and strict rounding tolerances (±$1 / ±0.01%).',
       '(2) Primary-Source Cross-Checks — statutory deadlines, lending ratios, and rate benchmarks cite publicly verifiable federal and institutional publications (Federal Reserve H.15, Freddie Mac Optigo, OCC Handbook, and IRS IRC §1031 guidance) rather than unverified commentary. Hypothetical worked examples (such as our unified 24-unit $2,800,000 multifamily baseline) are explicitly labeled as educational modeling scenarios, and we never fabricate customer testimonials, unverified market quotes, or guaranteed return forecasts.',
-      'Pre-deployment browser checks verify 190+ pages for canonical tags, hreflang symmetry, single-source FAQPage schema consistency, and mobile layout integrity at 360px, 768px, and 1280px viewports. All four language editions (English, Simplified Chinese, Spanish, and Portuguese) run on the exact same TypeScript calculation engines, and outbound institutional citations are checked for HTTP 200 availability prior to each release. We also maintain strict locale-purity checks so Spanish and Portuguese pages never fall back to mixed-language financial labels, and we keep all calculation inputs 100% client-side in your browser without server-side persistence. If you identify a mathematical discrepancy, broken citation, or edge-case rounding issue on any page, email your input parameters to mayday0064@gmail.com — verified formula bugs are patched, unit-tested, and redeployed promptly with full regression verification.',
+      'Pre-deployment browser checks verify 190+ pages for canonical tags, hreflang symmetry, single-source FAQPage schema consistency, and mobile layout integrity at 360px, 768px, and 1280px viewports. All four language editions (English, Simplified Chinese, Spanish, and Portuguese) run on the exact same TypeScript calculation engines, and outbound institutional citations are checked for HTTP 200 availability prior to each release. We also maintain strict locale-purity checks so Spanish and Portuguese pages never fall back to mixed-language financial labels, and we keep all calculation inputs 100% client-side in your browser without server-side persistence. If you identify a mathematical discrepancy, broken citation, or edge-case rounding issue on any page, email your input parameters to hello@crecalculators.com — verified formula bugs are patched, unit-tested, and redeployed promptly with full regression verification.',
     ],
     sourcesTitle: 'Verified Primary Sources & Reference Documents',
     sourcesIntro:
@@ -144,7 +144,7 @@ const EDITORIAL_COPY: Record<
     auditTitle: '内容审核、自动化公式核验与勘误机制',
     auditParagraphs: [
       'crecalculators.com 上的全部计算器均由独立开发者 Peter 在上线前执行双层核验协议：（1）确定性单元测试——核心 TypeScript 计算模块（loanCalculations.ts、dealAnalyzerCalculations.ts、irrCalculations.ts）均对照手算分期表与边界用例（0% 利率、$0 NOI、$0 首付及多变号现金流）进行自动化回归校验，误差控制在 ±$1 / ±0.01% 以内。',
-      '（2）一手出处交叉核对——税法期限、审贷比率与无风险基准利率均引用美联储 H.15、Freddie Mac Optigo、OCC 手册与 IRS IRC §1031 等公开官方文件。如您在任何页面发现公式差异、失效引用或边界舍入问题，请将输入参数发送至 mayday0064@gmail.com，核实后将第一时间修复并回归测试。',
+      '（2）一手出处交叉核对——税法期限、审贷比率与无风险基准利率均引用美联储 H.15、Freddie Mac Optigo、OCC 手册与 IRS IRC §1031 等公开官方文件。如您在任何页面发现公式差异、失效引用或边界舍入问题，请将输入参数发送至 hello@crecalculators.com，核实后将第一时间修复并回归测试。',
     ],
     regionalNotes: {
       title: '中国与跨境投资者赴美商业地产测算特别说明',
@@ -202,7 +202,7 @@ const EDITORIAL_COPY: Record<
     auditTitle: 'Revisión Editorial, Auditoría Automatizada y Correcciones',
     auditParagraphs: [
       'Cada calculadora en crecalculators.com es mantenida y revisada por el desarrollador independiente Peter bajo un protocolo de verificación en dos capas antes de cada despliegue: (1) Pruebas unitarias deterministas sobre los módulos TypeScript (loanCalculations.ts, dealAnalyzerCalculations.ts, irrCalculations.ts) frente a ejemplos resueltos a mano y casos límite (tasa 0%, NOI $0, enganche $0 y flujos irregulares) dentro de tolerancias estrictas (±$1 / ±0.01%).',
-      '(2) Verificación contra fuentes primarias oficiales (Reserva Federal H.15, Freddie Mac Optigo, Manual de la OCC y guías del IRS para IRC §1031). Si detecta alguna discrepancia matemática o enlace roto, envíe sus parámetros a mayday0064@gmail.com para corrección inmediata.',
+      '(2) Verificación contra fuentes primarias oficiales (Reserva Federal H.15, Freddie Mac Optigo, Manual de la OCC y guías del IRS para IRC §1031). Si detecta alguna discrepancia matemática o enlace roto, envíe sus parámetros a hello@crecalculators.com para corrección inmediata.',
     ],
     regionalNotes: {
       title: 'Contexto para Inversionistas de España y América Latina',
@@ -260,7 +260,7 @@ const EDITORIAL_COPY: Record<
     auditTitle: 'Revisão Editorial, Auditoria Automatizada e Política de Correção',
     auditParagraphs: [
       'Cada calculadora do crecalculators.com é mantida e revisada pelo desenvolvedor independente Peter segundo um protocolo de verificação em duas camadas antes do lançamento: (1) Testes unitários determinísticos nos módulos TypeScript (loanCalculations.ts, dealAnalyzerCalculations.ts, irrCalculations.ts) comparados a planilhas manuais e casos extremos (taxa 0%, NOI $0, entrada $0 e fluxos irregulares) com tolerância de ±$1 / ±0,01%.',
-      '(2) Conferência com fontes primárias oficiais (Federal Reserve H.15, Freddie Mac Optigo, Manual do OCC e orientações do IRS sobre IRC §1031). Se identificar qualquer divergência matemática ou link quebrado, envie seus parâmetros para mayday0064@gmail.com para correção e teste de regressão imediatos.',
+      '(2) Conferência com fontes primárias oficiais (Federal Reserve H.15, Freddie Mac Optigo, Manual do OCC e orientações do IRS sobre IRC §1031). Se identificar qualquer divergência matemática ou link quebrado, envie seus parâmetros para hello@crecalculators.com para correção e teste de regressão imediatos.',
     ],
     regionalNotes: {
       title: 'Contexto para Investidores de Portugal e do Brasil',

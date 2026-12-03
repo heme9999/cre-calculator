@@ -30,10 +30,10 @@ test('Ahrefs technical audit fixes in built static out/ HTML', () => {
     const rel = path.relative(OUT_DIR, filePath);
     const html = fs.readFileSync(filePath, 'utf8');
 
-    // 1. Every rendered HTML occurrence of mayday0064@gmail.com outside <script> must be wrapped by <!--email_off-->...<!--/email_off-->
+    // 1. Every rendered HTML occurrence of hello@crecalculators.com or mayday0064@gmail.com outside <script> must be wrapped by <!--email_off-->...<!--/email_off-->
     const htmlWithoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     const strippedEmailOff = htmlWithoutScripts.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '');
-    if (strippedEmailOff.includes('mayday0064@gmail.com')) {
+    if (strippedEmailOff.includes('hello@crecalculators.com') || strippedEmailOff.includes('mayday0064@gmail.com')) {
       unprotectedEmailFiles.push(rel);
     }
 
@@ -72,4 +72,12 @@ test('Ahrefs technical audit fixes in built static out/ HTML', () => {
     [],
     `Found <article> pages missing Article schema or <time datetime>: ${JSON.stringify(invalidArticleFiles)}`
   );
+
+  for (const rel of ['en/contact/index.html', 'en/about/index.html']) {
+    const html = fs.readFileSync(path.join(OUT_DIR, rel), 'utf8');
+    assert.ok(
+      html.includes('<!--email_off-->') && html.includes('hello@crecalculators.com'),
+      `Expected protected hello@crecalculators.com in ${rel}`
+    );
+  }
 });

@@ -229,12 +229,12 @@ export default async function AboutPage({ params }: PageProps) {
               <EmailOffText
                 text={
                   isZh
-                    ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎发送邮件至 mayday0064@gmail.com 或通过联系页面向我们反馈。'
+                    ? '如果您发现任何数字、公式、翻译或出处链接有误，欢迎发送邮件至 hello@crecalculators.com 或通过联系页面向我们反馈。'
                     : isEs
-                    ? 'Si encuentra algún error en fórmulas, cifras o enlaces, puede escribir a mayday0064@gmail.com o enviarnos sus comentarios en nuestra página de contacto.'
+                    ? 'Si encuentra algún error en fórmulas, cifras o enlaces, puede escribir a hello@crecalculators.com o enviarnos sus comentarios en nuestra página de contacto.'
                     : isPt
-                    ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, escreva para mayday0064@gmail.com ou envie sua mensagem na página de contato.'
-                    : 'If you spot an error in any formula, worked example, or source link, write to mayday0064@gmail.com or submit corrections on the Contact page.'
+                    ? 'Se encontrar qualquer inconsistência em fórmulas, números ou links, escreva para hello@crecalculators.com ou envie sua mensagem na página de contato.'
+                    : 'If you spot an error in any formula, worked example, or source link, write to hello@crecalculators.com or submit corrections on the Contact page.'
                 }
               />
             </p>
