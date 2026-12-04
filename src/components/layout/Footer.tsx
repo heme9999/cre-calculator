@@ -36,9 +36,9 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Calculators Nav */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               {t.footer.calculatorsHeader}
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href={`/${locale}/tools/deal-analyzer/`} className="hover:text-emerald-400 transition-colors font-bold text-emerald-400">
@@ -115,9 +115,9 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Guides Nav */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               {t.footer.guidesHeader}
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href={`/${locale}/glossary/`} className="hover:text-emerald-400 transition-colors font-semibold text-emerald-400">
@@ -149,9 +149,9 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Trust & Legal Nav */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               {t.footer.companyHeader}
-            </h4>
+            </p>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href={`/${locale}/about/`} className="hover:text-emerald-400 transition-colors">

@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { getContent } from '@/content';
 import { LOCALES, SITE_URL, resolveLocale } from '@/lib/constants';
 import { JsonLd, getWebSiteJsonLd, getFaqPageJsonLd, getOrganizationJsonLd } from '@/components/seo/JsonLd';
-import { Calculator, ArrowRight, TrendingUp, ShieldCheck, Zap, Workflow, BookOpen, Layers, HelpCircle, CheckCircle, UserCheck, Calendar } from 'lucide-react';
+import { Calculator, ArrowRight, TrendingUp, ShieldCheck, Zap, Workflow, BookOpen, Layers, HelpCircle, CheckCircle, UserCheck, Calendar, ExternalLink } from 'lucide-react';
 import { DealAnalyzerPreview } from '@/components/home/DealAnalyzerPreview';
 import { buildSeoMetadata } from '@/lib/seo';
 import { getUiTranslations } from '@/lib/translations';
@@ -39,6 +39,103 @@ export default async function HomePage({ params }: PageProps) {
   const t = getUiTranslations(locale);
 
   const homeData = HOME_SECTIONS[locale] || HOME_SECTIONS.en;
+
+  const workflowVisual = ({
+    en: {
+      alt: 'Commercial real estate underwriting workflow diagram from NOI to Cap Rate, DSCR debt sizing, leveraged cash return, and downside stress testing',
+      caption: 'Five-stage commercial underwriting sequence: NOI → Cap Rate → DSCR → Cash-on-Cash → Stress Test.',
+      refsHeading: 'Primary Reference Sources & Underwriting Standards',
+      refs: [
+        {
+          label: 'Federal Reserve H.15 — Selected Interest Rates',
+          href: 'https://www.federalreserve.gov/releases/h15/',
+        },
+        {
+          label: 'IRS — Like-Kind Exchanges (IRC §1031)',
+          href: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips',
+        },
+        {
+          label: 'Freddie Mac Optigo® — Fixed-Rate Multifamily Term Sheet',
+          href: 'https://mf.freddiemac.com/docs/product/fixed_rate.pdf',
+        },
+      ],
+    },
+    zh: {
+      alt: '商业地产承销五步流程图：从净营业收入 NOI、资本化率 Cap Rate、偿债覆盖率 DSCR、现金回报率到下行压力测试',
+      caption: '商业地产标准五步承销路径：NOI → Cap Rate → DSCR → Cash-on-Cash → 压力测试。',
+      refsHeading: '权威数据源与承销基准参考',
+      refs: [
+        {
+          label: '美联储 H.15 利率统计公报 (Federal Reserve H.15)',
+          href: 'https://www.federalreserve.gov/releases/h15/',
+        },
+        {
+          label: '美国国税局 IRS 1031 同类资产置换规则',
+          href: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips',
+        },
+        {
+          label: '房地美 Freddie Mac Optigo® 固定利率多户公寓贷款条款',
+          href: 'https://mf.freddiemac.com/docs/product/fixed_rate.pdf',
+        },
+      ],
+    },
+    es: {
+      alt: 'Diagrama del flujo de evaluación inmobiliaria comercial en cinco etapas: NOI, tasa de capitalización, cobertura DSCR, retorno sobre efectivo y pruebas de estrés',
+      caption: 'Secuencia de evaluación comercial en cinco pasos: NOI → Cap Rate → DSCR → Cash-on-Cash → Prueba de estrés.',
+      refsHeading: 'Fuentes primarias de referencia y estándares',
+      refs: [
+        {
+          label: 'Reserva Federal H.15 — Tasas de interés seleccionadas',
+          href: 'https://www.federalreserve.gov/releases/h15/',
+        },
+        {
+          label: 'IRS — Intercambios de bienes similares (IRC §1031)',
+          href: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips',
+        },
+        {
+          label: 'Freddie Mac Optigo® — Hoja de términos a tasa fija multifamiliar',
+          href: 'https://mf.freddiemac.com/docs/product/fixed_rate.pdf',
+        },
+      ],
+    },
+    pt: {
+      alt: 'Diagrama do fluxo de análise imobiliária comercial em cinco etapas: NOI, taxa de capitalização, cobertura DSCR, retorno sobre capital próprio e teste de estresse',
+      caption: 'Sequência de análise comercial em cinco passos: NOI → Cap Rate → DSCR → Cash-on-Cash → Teste de estresse.',
+      refsHeading: 'Fontes primárias de referência e padrões',
+      refs: [
+        {
+          label: 'Federal Reserve H.15 — Taxas de juros selecionadas',
+          href: 'https://www.federalreserve.gov/releases/h15/',
+        },
+        {
+          label: 'IRS — Permuta de bens semelhantes (IRC §1031)',
+          href: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips',
+        },
+        {
+          label: 'Freddie Mac Optigo® — Termos de financiamento multifamiliar de taxa fixa',
+          href: 'https://mf.freddiemac.com/docs/product/fixed_rate.pdf',
+        },
+      ],
+    },
+  } as const)[locale as 'en' | 'zh' | 'es' | 'pt'] || {
+    alt: 'Commercial real estate underwriting workflow diagram from NOI to Cap Rate, DSCR debt sizing, leveraged cash return, and downside stress testing',
+    caption: 'Five-stage commercial underwriting sequence: NOI → Cap Rate → DSCR → Cash-on-Cash → Stress Test.',
+    refsHeading: 'Primary Reference Sources & Underwriting Standards',
+    refs: [
+      {
+        label: 'Federal Reserve H.15 — Selected Interest Rates',
+        href: 'https://www.federalreserve.gov/releases/h15/',
+      },
+      {
+        label: 'IRS — Like-Kind Exchanges (IRC §1031)',
+        href: 'https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips',
+      },
+      {
+        label: 'Freddie Mac Optigo® — Fixed-Rate Multifamily Term Sheet',
+        href: 'https://mf.freddiemac.com/docs/product/fixed_rate.pdf',
+      },
+    ],
+  };
 
   const jsonLdData = getWebSiteJsonLd(
     content.nav.brandName,
@@ -227,6 +324,21 @@ export default async function HomePage({ params }: PageProps) {
           </p>
         </div>
 
+        <figure className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 sm:p-4">
+          <img
+            src="/images/cre-underwriting-workflow.svg"
+            alt={workflowVisual.alt}
+            width={960}
+            height={220}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto block rounded-xl"
+          />
+          <figcaption className="mt-2 text-center text-[11px] text-slate-500">
+            {workflowVisual.caption}
+          </figcaption>
+        </figure>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {home.underwritingHub.calculators.map((calc) => {
             const href = calc.key === 'deal-analyzer'
@@ -303,7 +415,7 @@ export default async function HomePage({ params }: PageProps) {
                 className="p-4 rounded-xl border border-slate-200/80 hover:border-emerald-500/50 hover:bg-slate-50 hover:shadow-xs transition-[border-color,background-color,box-shadow] duration-150 ease-out block group bg-white active-press"
               >
                 <span className="text-xs font-bold text-emerald-600 group-hover:underline">{guide.label}</span>
-                <h4 className="text-sm font-bold text-slate-900 mt-1 mb-1">{guide.title}</h4>
+                <h3 className="text-sm font-bold text-slate-900 mt-1 mb-1">{guide.title}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {guide.desc}
                 </p>
@@ -372,6 +484,26 @@ export default async function HomePage({ params }: PageProps) {
               </li>
             ))}
           </ul>
+          <div className="pt-3 border-t border-slate-200/70 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              {workflowVisual.refsHeading}
+            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+              {workflowVisual.refs.map((ref) => (
+                <li key={ref.href}>
+                  <a
+                    href={ref.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-emerald-700 hover:text-emerald-800 hover:underline"
+                  >
+                    <span>{ref.label}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-slate-100 text-xs">

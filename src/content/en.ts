@@ -66,7 +66,7 @@ export const enContent: LocaleContent = {
       {
         slug: 'dscr',
         title: 'DSCR (Debt Service Coverage Ratio) Calculator',
-        description: 'Free DSCR (Debt Service Coverage Ratio) calculator for commercial loans. See how many times your Net Operating Income (NOI) covers annual loan payments.',
+        description: 'Free DSCR (Debt Service Coverage Ratio) calculator for commercial loans. Measure how comfortably Net Operating Income (NOI) supports annual debt service.',
         badge: 'Underwriting',
       },
       {
@@ -104,7 +104,7 @@ export const enContent: LocaleContent = {
     whyUsItems: [
       {
         title: 'Instant & Client-Side',
-        desc: 'All calculations run in real time right in your browser. No registration or server delays.',
+        desc: 'All models compute instantly on your device with zero registration or server latency.',
       },
       {
         title: 'Transparent Formulas & Examples',
@@ -136,7 +136,7 @@ export const enContent: LocaleContent = {
         {
           key: 'dscr',
           title: 'DSCR (Debt Service Coverage Ratio) Calculator',
-          desc: 'Check how many times your NOI covers annual loan payments (NOI ÷ Annual Debt Service); many commercial lenders look for at least 1.20x–1.25x.',
+          desc: 'Verify whether property NOI exceeds yearly principal and interest obligations (NOI ÷ Annual Debt Service); most commercial lenders target 1.20x–1.25x.',
           cta: 'Calculate DSCR'
         },
         {

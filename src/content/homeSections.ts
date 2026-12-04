@@ -30,9 +30,9 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
     developer: {
       badge: 'Independent CRE Developer',
       title: 'Built by Peter · Independent Developer & Underwriting Tools',
-      subtitle: 'Free, professional commercial real estate calculation tools running 100% locally in your browser.',
+      subtitle: 'Free, institutional-grade commercial real estate underwriting tools built for 100% local client-side execution.',
       intro:
-        'I built crecalculators.com because checking a commercial real estate deal shouldn\'t require an unwieldy spreadsheet or a paid subscription service. Every calculator on this site runs entirely in your browser — zero sign-up, zero accounts, and zero financial data sent to remote servers.',
+        'I built crecalculators.com because checking a commercial real estate deal shouldn\'t require an unwieldy spreadsheet or a paid subscription service. Every tool on this site executes purely client-side on your machine — zero sign-up, zero accounts, and zero financial data sent to remote servers.',
       standardsTitle: 'Editorial & Mathematical Verification Standards',
       standardsPoints: [
         'Client-side computation: all formulas execute in real-time JavaScript without remote API latency or data tracking.',
@@ -63,7 +63,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       {
         question: 'What minimum DSCR do commercial mortgage lenders look for?',
         answer:
-          'Commercial banks and agency lenders (Fannie Mae, Freddie Mac) typically require a minimum Debt Service Coverage Ratio (DSCR) of 1.20x to 1.25x. This buffer ensures the property\'s Net Operating Income (NOI) covers annual loan payments with a 20% to 25% safety cushion to absorb tenant turnover or unexpected maintenance expenses.',
+          'Commercial banks and agency lenders (Fannie Mae, Freddie Mac) typically require a minimum Debt Service Coverage Ratio (DSCR) of 1.20x to 1.25x. This buffer ensures the property\'s Net Operating Income (NOI) satisfies yearly debt obligations with a 20% to 25% safety cushion to absorb tenant turnover or unexpected maintenance expenses.',
       },
       {
         question: 'How does the Break-Even Ratio (BER) differ from Break-Even Occupancy (BEO)?',
