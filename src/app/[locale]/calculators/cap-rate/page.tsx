@@ -572,12 +572,12 @@ export default async function CapRatePage({ params }: PageProps) {
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2">
             <h3 className="text-base font-bold text-slate-900">
               {isZh
-                ? '演算案例 2：单租户净租赁（NNN）工业物流仓库（$2,200,000）'
+                ? '演算案例 3：单租户净租赁（NNN）工业物流仓库（$2,200,000）'
                 : locale === 'es'
-                ? 'Caso Práctico 2: Bodega Industrial bajo Contrato Neto (NNN) ($2,200,000)'
+                ? 'Caso Práctico 3: Bodega Industrial bajo Contrato Neto (NNN) ($2,200,000)'
                 : locale === 'pt'
-                ? 'Exemplo Prático 2: Galpão Industrial em Contrato Net (NNN) ($2,200,000)'
-                : 'Worked Example 2: Single-Tenant Net Lease (NNN) Industrial Warehouse ($2,200,000)'}
+                ? 'Exemplo Prático 3: Galpão Industrial em Contrato Net (NNN) ($2,200,000)'
+                : 'Worked Example 3: Single-Tenant Net Lease (NNN) Industrial Warehouse ($2,200,000)'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {isZh

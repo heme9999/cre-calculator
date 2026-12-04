@@ -100,5 +100,32 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
       html.includes('>Commercial Real Estate Calculators &amp; Deal Analyzer</h1>'),
       '/en/ H1 must remain frozen'
     );
+    assert.ok(
+      html.includes('Essential Commercial Real Estate Calculators</h2>'),
+      '/en/ first H2 must spell out Essential Commercial Real Estate Calculators'
+    );
+    const consumedCount = (visibleText.match(/consumed by operating expenses/g) || []).length;
+    assert.ok(consumedCount <= 1, `Expected "consumed by operating expenses" <= 1 on /en/, found ${consumedCount}`);
+  });
+
+  await t.test('6. Core calculator pages target high-volume keywords and CTR hooks', () => {
+    const loanHtml = fs.readFileSync(path.join(outDir, 'en/calculators/loan-payment/index.html'), 'utf8');
+    assert.ok(loanHtml.includes('<title>Commercial Mortgage Calculator — Balloon &amp; Amortization</title>'), 'loan-payment Title targets commercial mortgage calculator');
+    assert.ok(loanHtml.includes('>Commercial Mortgage Calculator (Loan Payment &amp; Balloon)</h1>'), 'loan-payment H1 targets commercial mortgage calculator');
+    const loanText = extractVisibleText(loanHtml).toLowerCase();
+    assert.ok((loanText.match(/commercial mortgage calculator/g) || []).length >= 4, 'loan-payment body must naturally include commercial mortgage calculator >= 4 times');
+
+    const dscrHtml = fs.readFileSync(path.join(outDir, 'en/calculators/dscr/index.html'), 'utf8');
+    assert.ok(dscrHtml.includes('<title>Free DSCR Calculator — Coverage Ratio &amp; Max Loan Sizing</title>'), 'dscr Title includes Free + Max Loan Sizing CTR hook');
+    assert.ok(dscrHtml.includes('Free commercial DSCR calculator.'), 'dscr Description includes dscr calculator');
+
+    const capHtml = fs.readFileSync(path.join(outDir, 'en/calculators/cap-rate/index.html'), 'utf8');
+    assert.ok(capHtml.includes('<title>Cap Rate Calculator — Free CRE Yield &amp; Max Price Tool</title>'), 'cap-rate Title includes CTR hook');
+    assert.ok(capHtml.includes('Free commercial cap rate calculator.'), 'cap-rate Description includes cap rate calculator');
+    assert.ok(!capHtml.includes('Worked Example 2: Single-Tenant'), 'cap-rate must not repeat Worked Example 2');
+    assert.ok(capHtml.includes('Worked Example 3: Single-Tenant'), 'cap-rate NNN example must be Worked Example 3');
+
+    const cocHtml = fs.readFileSync(path.join(outDir, 'en/calculators/cash-on-cash/index.html'), 'utf8');
+    assert.ok(cocHtml.includes('How to Use This Cash on Cash Return Calculator</h2>'), 'cash-on-cash H2 includes Cash on Cash Return Calculator');
   });
 });

@@ -146,7 +146,7 @@ export default async function LoanPaymentPage({ params }: PageProps) {
                 </>
               ) : (
                 <>
-                  This $2,100,000 loan matches our ongoing 24-unit multifamily example ($2.8M purchase price, 25% down). Once you have your annual debt service, combine it with your property&apos;s NOI to{' '}
+                  This $2,100,000 loan matches our ongoing 24-unit multifamily example ($2.8M purchase price, 25% down). Once you get your annual debt service from this commercial mortgage calculator, combine it with your property&apos;s NOI to{' '}
                   <Link href={`/${locale}/calculators/dscr/`} className="text-emerald-600 hover:underline font-semibold">
                     calculate your DSCR
                   </Link>

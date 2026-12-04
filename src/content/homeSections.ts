@@ -30,7 +30,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
     developer: {
       badge: 'Independent CRE Developer',
       title: 'Built by Peter · Independent Developer & Underwriting Tools',
-      subtitle: 'Free, institutional-grade commercial real estate underwriting tools built for 100% local client-side execution.',
+      subtitle: 'Free, institutional-grade commercial real estate calculators built for 100% local client-side underwriting.',
       intro:
         'I built crecalculators.com because checking a commercial real estate deal shouldn\'t require an unwieldy spreadsheet or a paid subscription service. Every tool on this site executes purely client-side on your machine — zero sign-up, zero accounts, and zero financial data sent to remote servers.',
       standardsTitle: 'Editorial & Mathematical Verification Standards',
@@ -68,7 +68,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
       {
         question: 'How does the Break-Even Ratio (BER) differ from Break-Even Occupancy (BEO)?',
         answer:
-          'The Break-Even Ratio (BER) measures what percentage of Effective Gross Income (EGI) is consumed by operating expenses and debt service: BER = (OpEx + ADS) ÷ EGI. Break-Even Occupancy (BEO) calculates the physical occupancy percentage needed against Gross Potential Income (GPI) to generate enough revenue to pay all obligations: BEO = (OpEx + ADS) ÷ GPI.',
+          'The Break-Even Ratio (BER) shows what percentage of Effective Gross Income (EGI) is required to pay operating expenses and annual debt: BER = (OpEx + ADS) ÷ EGI. Break-Even Occupancy (BEO) calculates the physical occupancy percentage needed against Gross Potential Income (GPI) to generate enough revenue to pay all obligations: BEO = (OpEx + ADS) ÷ GPI.',
       },
       {
         question: 'Can I export my underwriting scenarios to share with lenders or partners?',

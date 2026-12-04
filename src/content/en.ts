@@ -36,8 +36,8 @@ export const enContent: LocaleContent = {
     metaDescription: 'Free commercial real estate calculators for cap rate, NOI, cash-on-cash return, loan payments, DSCR and complete deal underwriting.',
     heroH1: 'Commercial Real Estate Calculators & Deal Analyzer',
     heroSubtitle: 'Instant, precise financial calculators backed by clear formulas, illustrative examples, and industry benchmarks.',
-    featuredTitle: 'Essential CRE Calculators',
-    featuredDesc: 'Evaluate property yield, cash flow, and debt coverage with our instant client-side tools.',
+    featuredTitle: 'Essential Commercial Real Estate Calculators',
+    featuredDesc: 'Evaluate property yield, cash flow, and debt coverage using free commercial real estate calculators built for instant client-side analysis.',
     calculators: [
       {
         slug: 'cap-rate',
@@ -84,7 +84,7 @@ export const enContent: LocaleContent = {
       {
         slug: 'break-even-ratio',
         title: 'Break-Even Ratio (BER) Calculator',
-        description: 'Calculate your Break-Even Ratio (BER — the share of effective gross income consumed by operating expenses and debt service) and Break-Even Occupancy (BEO).',
+        description: 'Calculate your Break-Even Ratio (BER — total operating costs plus mortgage payments divided by EGI) and Break-Even Occupancy (BEO).',
         badge: 'Risk Analysis',
       },
       {
@@ -148,7 +148,7 @@ export const enContent: LocaleContent = {
         {
           key: 'break-even-ratio',
           title: 'Break-Even Ratio (BER) & Occupancy (BEO)',
-          desc: 'Measure the share of effective gross income consumed by operating expenses and debt service (BER), plus the occupancy rate on gross potential income needed to break even (BEO).',
+          desc: 'Measure how much Effective Gross Income goes toward property expenses and annual debt (BER), alongside the minimum physical occupancy needed to break even (BEO).',
           cta: 'Calculate Risk'
         }
       ],
@@ -226,8 +226,8 @@ export const enContent: LocaleContent = {
     ],
   },
   capRate: {
-    metaTitle: 'Commercial Real Estate Cap Rate Calculator',
-    metaDescription: 'Calculate commercial property cap rate from purchase price and NOI, or reverse-calculate the maximum price for a target cap rate.',
+    metaTitle: 'Cap Rate Calculator — Free CRE Yield & Max Price Tool',
+    metaDescription: 'Free commercial cap rate calculator. Compute capitalization rate from NOI and price, or reverse-calculate max offer price — instant, no signup.',
     h1: 'Cap Rate Calculator',
     subtitle: 'Find the capitalization rate for any commercial property — or work backward to find your maximum purchase price.',
     whatIsTitle: 'What Is Cap Rate and Why It Matters',
@@ -330,7 +330,7 @@ export const enContent: LocaleContent = {
     metaDescription: 'Free cash-on-cash return calculator for commercial real estate. Measure leveraged pre-tax yield on cash invested with instant results.',
     h1: 'Cash on Cash Return Calculator',
     subtitle: 'Evaluate your leveraged commercial property ROI on actual equity invested.',
-    whatIsTitle: 'What Is Cash-on-Cash Return?',
+    whatIsTitle: 'How to Use This Cash on Cash Return Calculator',
     whatIsContent: 'Cash-on-cash return measures your annual pre-tax cash flow relative to your actual total cash invested. Unlike Cap Rate, which looks at the property without debt, cash-on-cash return specifically accounts for your financing structure. Your "Total Cash Invested" should explicitly include your down payment, closing costs, loan fees, and any immediate capital renovations. Your "Annual Pre-Tax Cash Flow" is your NOI minus your annual debt service. Note that this metric evaluates year-one cash-in-pocket; it does not equal IRR and ignores future property appreciation or loan principal paydown.',
     formulaTitle: 'The Formula',
     formulaCode: 'Cash-on-Cash Return = Annual Pre-Tax Cash Flow / Total Cash Invested × 100%',
@@ -364,12 +364,12 @@ export const enContent: LocaleContent = {
     ],
   },
   loanPayment: {
-    metaTitle: 'Commercial Loan Payment Calculator — Balloon & Amortization',
-    metaDescription: 'Free commercial loan payment calculator: monthly payment, amortization schedule, balloon payoff and refinance comparison. No signup.',
-    h1: 'Commercial Real Estate Loan Payment Calculator',
-    subtitle: 'Switch between Equal Installment and Equal Principal repayment methods to calculate monthly debt service, interest costs, and balloon payoff amounts.',
-    whatIsTitle: 'Commercial Loan Repayment Methods & Balloon Payoffs',
-    whatIsContent: 'Commercial mortgages feature shorter loan maturity terms (such as 5, 7, or 10 years) paired with longer amortization periods (such as 25 or 30 years). At maturity, the remaining principal balance must be paid off or refinanced via a balloon payment.\n\nTwo primary repayment methods are available for commercial debt:\n1. Equal Installment (Fixed Payment): Monthly principal & interest payment remains constant throughout the term. Interest dominates early payments, so the remaining balloon balance at maturity is higher.\n2. Equal Principal (Declining Payment): A fixed portion of principal (P/n) is paid each month, while interest decreases as principal declines. Early payments are higher, but principal balance drops faster, resulting in a substantially lower balloon payment at loan maturity.',
+    metaTitle: 'Commercial Mortgage Calculator — Balloon & Amortization',
+    metaDescription: 'Free commercial mortgage calculator: model monthly payments, full amortization schedules, balloon payoffs, and refinance terms. No signup.',
+    h1: 'Commercial Mortgage Calculator (Loan Payment & Balloon)',
+    subtitle: 'Use this free commercial mortgage calculator to compare Equal Installment and Equal Principal payments, total interest costs, and balloon payoffs.',
+    whatIsTitle: 'Commercial Mortgage Repayment Methods & Balloon Payoffs',
+    whatIsContent: 'Using a commercial mortgage calculator helps investors model shorter loan maturity terms (such as 5, 7, or 10 years) paired with longer amortization periods (such as 25 or 30 years). At maturity, the remaining principal balance must be paid off or refinanced via a balloon payment.\n\nTwo primary repayment methods are available in our commercial mortgage calculator:\n1. Equal Installment (Fixed Payment): Monthly principal & interest payment remains constant throughout the term. Interest dominates early payments, so the remaining balloon balance at maturity is higher.\n2. Equal Principal (Declining Payment): A fixed portion of principal (P/n) is paid each month, while interest decreases as principal declines. Early payments are higher, but principal balance drops faster, resulting in a substantially lower balloon payment at loan maturity.',
     formulaTitle: 'The Formulas',
     formulaCode: '[Equal Installment (Fixed Monthly Payment)]\nM = P × [ r(1 + r)^n ] / [ (1 + r)^n − 1 ]\n\n[Equal Principal (Declining Monthly Payment)]\nPayment at Month m (M_m) = (P / n) + [ P − (m − 1) × (P / n) ] × r\nFixed Monthly Principal = P / n',
     formulaVariables: [
@@ -396,7 +396,7 @@ export const enContent: LocaleContent = {
       },
       {
         question: 'How should investors choose between the two repayment methods?',
-        answer: 'Choose Equal Installment if early cash flow is tight and you prefer predictable debt service. Choose Equal Principal if NOI is strong and you want to minimize interest expenses and reduce refinancing risk at loan maturity.',
+        answer: 'Run both options side by side in a commercial mortgage calculator: choose Equal Installment if early cash flow is tight and you prefer predictable debt service, or choose Equal Principal if NOI is strong and you want to minimize interest expenses and reduce refinancing risk at loan maturity.',
       },
     ],
     relatedTitle: 'Related Calculators',
@@ -496,12 +496,12 @@ export const enContent: LocaleContent = {
     ],
   },
   dscr: {
-    metaTitle: 'Commercial Real Estate DSCR Calculator',
-    metaDescription: 'Calculate commercial property DSCR from NOI and annual debt service, then compare the result with common lender coverage thresholds.',
+    metaTitle: 'Free DSCR Calculator — Coverage Ratio & Max Loan Sizing',
+    metaDescription: 'Free commercial DSCR calculator. Measure Debt Service Coverage Ratio from NOI and debt service, size max loan by LTV/DSCR, and export — no signup.',
     h1: 'DSCR (Debt Service Coverage Ratio) Calculator',
     subtitle: "Evaluate whether your property's net operating income (NOI) comfortably covers your annual mortgage debt service.",
     whatIsTitle: 'What Is DSCR and Why It Matters',
-    whatIsContent: 'The Debt Service Coverage Ratio (DSCR) is the single most important risk metric used by commercial real estate lenders to evaluate mortgage applications. It measures a property\'s annual Net Operating Income (NOI) against its annual debt service (total principal and interest payments), reflecting the safety margin between operational cash flow and mortgage obligations.\n\nCommercial banks and institutional lenders typically require a minimum DSCR of 1.20x to 1.25x. This buffer ensures that the property generates sufficient surplus cash flow to withstand unexpected vacancy spikes, rent concessions, or rising operating expenses without defaulting on loan payments.',
+    whatIsContent: 'The Debt Service Coverage Ratio (DSCR) is the single most important risk metric used by commercial real estate lenders to evaluate mortgage applications. A commercial DSCR calculator measures a property\'s annual Net Operating Income (NOI) against its annual debt service (total principal and interest payments), reflecting the safety margin between operational cash flow and mortgage obligations.\n\nCommercial banks and institutional lenders typically require a minimum DSCR of 1.20x to 1.25x. This buffer ensures that the property generates sufficient surplus cash flow to withstand unexpected vacancy spikes, rent concessions, or rising operating expenses without defaulting on loan payments.',
     formulaTitle: 'The Formula',
     formulaCode: 'DSCR = Annual NOI / Annual Debt Service',
     formulaVariables: [
@@ -526,7 +526,7 @@ export const enContent: LocaleContent = {
       },
       {
         question: 'How does DSCR differ from Cap Rate and Cash-on-Cash Return?',
-        answer: 'Cap Rate measures property return independent of debt; Cash-on-Cash Return measures leveraged equity return; DSCR measures debt coverage safety margin. Lenders rely on DSCR to dictate maximum loan sizing.',
+        answer: 'Cap Rate measures property return independent of debt; Cash-on-Cash Return measures leveraged equity return; DSCR measures debt coverage safety margin. Use this DSCR calculator alongside Cap Rate and Cash-on-Cash when sizing maximum loan proceeds.',
       },
     ],
     relatedTitle: 'Related Calculators',
