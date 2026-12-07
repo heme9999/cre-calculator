@@ -86,6 +86,57 @@ export default async function IrrPage({ params }: PageProps) {
           <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
             {content.whatIsContent}
           </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+            {isZh ? (
+              <>
+                想查看完整术语解释与 Core / Value-Add / Opportunistic 目标区间，可参阅{' '}
+                <Link href={`/${locale}/glossary/irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  IRR（内部收益率）术语词条
+                </Link>
+                ，或在{' '}
+                <Link href={`/${locale}/guides/cash-on-cash-vs-irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  Cash-on-Cash vs IRR 指南
+                </Link>
+                {' '}中对比单年与多年期回报。
+              </>
+            ) : isEs ? (
+              <>
+                Para consultar la definición completa y rangos objetivo por estrategia, visite el{' '}
+                <Link href={`/${locale}/glossary/irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  glosario de TIR (IRR)
+                </Link>
+                {' '}o compare los retornos de primer año frente a 5 años en nuestra{' '}
+                <Link href={`/${locale}/guides/cash-on-cash-vs-irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  guía de Cash-on-Cash vs IRR
+                </Link>
+                .
+              </>
+            ) : isPt ? (
+              <>
+                Para consultar a definição completa e faixas-alvo por estratégia, acesse o{' '}
+                <Link href={`/${locale}/glossary/irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  glossário de TIR (IRR)
+                </Link>
+                {' '}ou compare retornos do 1º ano versus 5 anos em nosso{' '}
+                <Link href={`/${locale}/guides/cash-on-cash-vs-irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  guia Cash-on-Cash vs IRR
+                </Link>
+                .
+              </>
+            ) : (
+              <>
+                For full underwriting definitions and target return benchmarks by asset strategy, read our{' '}
+                <Link href={`/${locale}/glossary/irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  IRR Glossary Guide
+                </Link>
+                {' '}or compare Year-1 yield against 5-year compounded returns in{' '}
+                <Link href={`/${locale}/guides/cash-on-cash-vs-irr/`} className="text-emerald-700 hover:underline font-semibold">
+                  Cash-on-Cash Return vs IRR
+                </Link>
+                .
+              </>
+            )}
+          </p>
         </section>
 
         {/* Formula */}
@@ -171,7 +222,7 @@ export default async function IrrPage({ params }: PageProps) {
         {/* Related Links */}
         <section className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-4">
           <h2 className="text-lg font-bold text-white">{content.relatedTitle}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {content.relatedCalculators.map((rel) => {
               const href = rel.slug.startsWith('../')
                 ? `/${locale}/${rel.slug.replace('../', '')}/`

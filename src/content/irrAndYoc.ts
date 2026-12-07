@@ -51,6 +51,7 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
     relatedTitle: 'Related Return Tools & Guides',
     relatedCalculators: [
       { title: 'Cash-on-Cash Return Calculator', slug: 'cash-on-cash' },
+      { title: 'IRR Glossary: Formula & Benchmarks', slug: '../glossary/irr' },
       { title: 'How to Underwrite a Multifamily Deal', slug: '../guides/how-to-underwrite-a-multifamily-deal' },
       { title: 'Cap Rate vs. Cash-on-Cash Guide', slug: '../guides/cap-rate-vs-cash-on-cash-return' },
     ],
@@ -105,6 +106,7 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
     relatedTitle: '相关回报测算工具与指南',
     relatedCalculators: [
       { title: 'Cash-on-Cash 现金回报率计算器', slug: 'cash-on-cash' },
+      { title: 'IRR 术语定义与行业基准', slug: '../glossary/irr' },
       { title: '多户住宅承销全流程指南', slug: '../guides/how-to-underwrite-a-multifamily-deal' },
       { title: 'Cap Rate 与 Cash-on-Cash 对比指南', slug: '../guides/cap-rate-vs-cash-on-cash-return' },
     ],
@@ -159,6 +161,7 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
     relatedTitle: 'Herramientas y Guías Relacionadas',
     relatedCalculators: [
       { title: 'Calculadora Cash-on-Cash', slug: 'cash-on-cash' },
+      { title: 'Glosario de TIR (IRR): Fórmula y Referencias', slug: '../glossary/irr' },
       { title: 'Cómo Evaluar un Multifamiliar', slug: '../guides/how-to-underwrite-a-multifamily-deal' },
       { title: 'Cap Rate vs. Cash-on-Cash', slug: '../guides/cap-rate-vs-cash-on-cash-return' },
     ],
@@ -213,6 +216,7 @@ export const irrByLocale: Record<'en' | 'zh' | 'es' | 'pt', CalculatorPageConten
     relatedTitle: 'Ferramentas e Guias Relacionados',
     relatedCalculators: [
       { title: 'Calculadora Cash-on-Cash', slug: 'cash-on-cash' },
+      { title: 'Glossário de TIR (IRR): Fórmula e Referências', slug: '../glossary/irr' },
       { title: 'Como Analisar um Multifamiliar', slug: '../guides/how-to-underwrite-a-multifamily-deal' },
       { title: 'Cap Rate vs. Cash-on-Cash', slug: '../guides/cap-rate-vs-cash-on-cash-return' },
     ],

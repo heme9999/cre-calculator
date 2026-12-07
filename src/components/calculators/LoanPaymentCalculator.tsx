@@ -194,7 +194,7 @@ export function LoanPaymentCalculator({ locale }: Props) {
             {isZh ? '商业贷款还款计算' : isEs ? 'Cálculo de Deuda Comercial' : isPt ? 'Cálculo de Financiamento Comercial' : 'Commercial Debt Calculation'}
           </div>
           <h2 className="text-xl md:text-2xl font-bold">
-            {isZh ? '商业地产贷款月供与气球尾款计算器' : isEs ? 'Calculadora de Cuota de Préstamo Comercial y Pago Balloon' : isPt ? 'Calculadora de Parcela de Financiamento e Saldo Residual Balloon' : 'Commercial Mortgage & Balloon Payoff Calculator'}
+            {isZh ? '商业地产贷款月供与气球尾款计算器' : isEs ? 'Calculadora de Cuota de Préstamo Comercial y Pago Balloon' : isPt ? 'Calculadora de Parcela de Financiamento e Saldo Residual Balloon' : 'Commercial Loan & Mortgage Balloon Calculator'}
           </h2>
           <p className="text-slate-400 text-sm mt-1">
             {isZh

@@ -99,7 +99,9 @@ export function Header({ locale }: HeaderProps) {
 
   // Determine target localized path for any locale
   function getLocalizedPath(targetLocale: string) {
-    if (!pathname) return `/${targetLocale}/`;
+    if (!pathname || pathname.includes('_not-found') || pathname === '/404' || pathname === '/404/') {
+      return `/${targetLocale}/`;
+    }
     let newPath = pathname.replace(/^\/(en|zh|es|pt)/, `/${targetLocale}`);
     // If not matching pattern, fallback
     if (!newPath.startsWith(`/${targetLocale}`)) {

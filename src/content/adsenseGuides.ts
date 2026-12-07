@@ -58,7 +58,7 @@ const EN_TEARDOWN_SECTIONS: ArticleGuideContent['sections'] = [
   {
     title: '5. 5-Year Hold, Exit Cap Expansion & IRR Sensitivity',
     content:
-      'Hold the Base Case for five years assuming modest **2.0% annual NOI growth** (Year 5 NOI ≈ **$245,930**; Year 6 forward NOI ≈ **$250,848**), 5-year cumulative operating cash flows averaging ~$66,200/yr, and an ending loan balance of **$1,861,600** after 60 payments:\n\n- **Base Exit (8.25% Exit Cap, +14 bps expansion):** Gross sale = $250,848 ÷ 0.0825 = $3,040,582; less 4% selling costs ($121,623) and $1,861,600 loan payoff = **$1,057,359 net sale proceeds** → **~13.8% 5-Year IRR**.\n- **Conservative Exit (8.75% Exit Cap, +64 bps expansion):** Gross sale = $2,866,834; net proceeds = **$890,561** → **~10.9% 5-Year IRR**.\n\nModel your own 5-year operating cash flows and exit proceeds directly in our [5-Year IRR Calculator](https://crecalculators.com/en/calculators/irr/), or evaluate a heavy renovation budget in our [Yield on Cost Calculator](https://crecalculators.com/en/calculators/yield-on-cost/).',
+      'Hold the Base Case for five years assuming modest **2.0% annual NOI growth** (Year 5 NOI ≈ **$245,930**; Year 6 forward NOI ≈ **$250,848**), 5-year cumulative operating cash flows averaging ~$66,200/yr, and an ending loan balance of **$1,861,600** after 60 payments:\n\n- **Base Exit (8.25% Exit Cap, +14 bps expansion):** Gross sale = $250,848 ÷ 0.0825 = $3,040,582; less 4% selling costs ($121,623) and $1,861,600 loan payoff = **$1,057,359 net sale proceeds** → **~13.8% 5-Year IRR**.\n- **Conservative Exit (8.75% Exit Cap, +64 bps expansion):** Gross sale = $2,866,834; net proceeds = **$890,561** → **~10.9% 5-Year IRR**.\n\nModel your own 5-year operating cash flows and exit proceeds directly in our [IRR Calculator](https://crecalculators.com/en/calculators/irr/), or evaluate a heavy renovation budget in our [Yield on Cost Calculator](https://crecalculators.com/en/calculators/yield-on-cost/).',
   },
 ];
 
@@ -173,7 +173,7 @@ export const adsenseGuidesByLocale: Record<'en' | 'zh' | 'es' | 'pt', AdsenseGui
       relatedTitle: 'Related Underwriting Calculators',
       relatedCalculators: [
         { title: 'Deal Analyzer', slug: 'deal-analyzer' },
-        { title: '5-Year IRR Calculator', slug: 'irr' },
+        { title: 'IRR Calculator', slug: 'irr' },
         { title: 'Yield on Cost Calculator', slug: 'yield-on-cost' },
         { title: 'Cash-on-Cash Calculator', slug: 'cash-on-cash' },
       ],

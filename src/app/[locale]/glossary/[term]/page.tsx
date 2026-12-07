@@ -320,7 +320,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 { href: `/${locale}/tools/deal-analyzer/`, label: { en: 'CRE Deal Analyzer', zh: '商业地产全流程交易分析器', es: 'Analizador de Operaciones CRE', pt: 'Analisador de Negócios CRE' } },
               ],
               irr: [
-                { href: `/${locale}/calculators/irr/`, label: { en: '5-Year IRR Calculator', zh: '5 年期 IRR 内部收益率计算器', es: 'Calculadora de TIR (IRR a 5 Años)', pt: 'Calculadora de TIR (IRR em 5 Anos)' } },
+                { href: `/${locale}/calculators/irr/`, label: { en: 'IRR Calculator', zh: 'IRR 内部收益率计算器', es: 'Calculadora de TIR (IRR)', pt: 'Calculadora de TIR (IRR)' } },
                 { href: `/${locale}/calculators/cash-on-cash/`, label: { en: 'Cash-on-Cash Return Calculator', zh: '现金回报率 (CoC) 计算器', es: 'Calculadora de Retorno sobre Efectivo', pt: 'Calculadora de Retorno sobre Caixa' } },
                 { href: `/${locale}/guides/cash-on-cash-vs-irr/`, label: { en: 'Cash-on-Cash vs. IRR Guide', zh: 'CoC 与 IRR 对比指南', es: 'Guía CoC vs. IRR', pt: 'Guia CoC vs. IRR' } },
                 { href: `/${locale}/calculators/lease-vs-buy/`, label: { en: 'Lease vs. Buy Calculator', zh: '租买对比计算器', es: 'Calculadora Comparativa de Arrendamiento vs. Compra', pt: 'Calculadora de Locação vs. Compra' } },
@@ -354,7 +354,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               'lease-vs-buy': [
                 { href: `/${locale}/calculators/lease-vs-buy/`, label: { en: 'Lease vs. Buy Calculator', zh: '租买对比计算器', es: 'Calculadora Arrendamiento vs. Compra', pt: 'Calculadora Locação vs. Compra' } },
                 { href: `/${locale}/guides/buy-vs-lease-decision-framework/`, label: { en: 'Buying vs. Leasing Guide', zh: '商业物业租买决策指南', es: 'Guía Comprar vs. Arrendar', pt: 'Guia Comprar vs. Locar' } },
-                { href: `/${locale}/calculators/loan-payment/`, label: { en: 'Commercial Loan Payment Calculator', zh: '商业贷款月供计算器', es: 'Calculadora de Préstamo Comercial', pt: 'Calculadora de Financiamento Comercial' } },
+                { href: `/${locale}/calculators/loan-payment/`, label: { en: 'Commercial Loan Calculator', zh: '商业贷款月供计算器', es: 'Calculadora de Préstamo Comercial', pt: 'Calculadora de Financiamento Comercial' } },
               ],
             } as Record<GlossarySlug, { href: string; label: Record<string, string> }[]>
           )[termSlug]?.map((link) => (

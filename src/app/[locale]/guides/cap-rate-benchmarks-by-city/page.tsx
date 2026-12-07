@@ -104,6 +104,45 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
         </p>
       </header>
 
+      {/* Above-the-Fold Cap Rate Calculator Hub CTA */}
+      <section className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="space-y-1 max-w-2xl">
+          <p className="text-sm sm:text-base font-bold text-emerald-950">
+            {isZh
+              ? '用真实物业数据对照上述城市 Cap Rate 基准'
+              : isEs
+              ? 'Compare su Propiedad con Estas Referencias de Cap Rate'
+              : isPt
+              ? 'Compare seu Imóvel com Estas Referências de Cap Rate'
+              : 'Test Your Property Against These Market Cap Rate Benchmarks'}
+          </p>
+          <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+            {isZh
+              ? '输入已核验的年 NOI 与挂牌价，即时测算精确资本化率、隐含物业估值及目标回报下的最高出价。'
+              : isEs
+              ? 'Ingrese su NOI verificado y el precio de compra para calcular el Cap Rate exacto, la valoración implícita y el precio máximo de oferta al instante.'
+              : isPt
+              ? 'Informe seu NOI verificado e o preço de compra para calcular o Cap Rate exato, a avaliação implícita e o preço máximo de oferta na hora.'
+              : 'Enter your verified NOI and purchase price to calculate exact capitalization rate, implied property value, and reverse max-offer price in seconds.'}
+          </p>
+        </div>
+        <Link
+          href={`/${locale}/calculators/cap-rate/`}
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shrink-0 transition-all shadow-xs"
+        >
+          <span>
+            {isZh
+              ? 'Cap Rate 资本化率计算器'
+              : isEs
+              ? 'Calculadora de Cap Rate'
+              : isPt
+              ? 'Calculadora de Cap Rate'
+              : 'Cap Rate Calculator'}
+          </span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </section>
+
       {/* Prominent Disclaimer Notice */}
       <section className="bg-amber-50/90 border-l-4 border-amber-500 p-5 rounded-r-2xl shadow-xs">
         <div className="flex items-start gap-3">

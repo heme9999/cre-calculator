@@ -248,7 +248,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
       h1: 'Internal Rate of Return (IRR): Definition, Underwriting & Formula',
       shortDefinition: 'Internal Rate of Return (IRR) is the annualized rate of return earned on each dollar invested in a commercial real estate property over an entire multi-year holding period, accounting for the time value of money.',
       fullDefinition: `Internal Rate of Return (IRR) is the gold-standard metric used by private equity syndicators, real estate funds, and institutional investors to evaluate investment performance across an entire holding cycle (typically 3 to 10 years).\n\nUnlike static single-year metrics like Cap Rate or Cash-on-Cash Return, IRR accounts for the timing and magnitude of all cash inflows and outflows—including initial acquisition equity, ongoing annual operating distributions, capital calls, and the final net profit from property refinancing or ultimate disposition.`,
-      whyItMatters: 'IRR incorporates the time value of money: a dollar returned in Year 1 contributes far more to IRR than a dollar returned in Year 7. Note: crecalculators.com specializes in rapid single-year acquisition screening (Cap Rate, CoC, DSCR, and BER) rather than multi-year discounted cash flow engines. To understand when to prioritize single-year cash yield versus multi-year internal rate of return, read our comprehensive Cash-on-Cash Return vs IRR guide.',
+      whyItMatters: 'IRR incorporates the time value of money: a dollar returned in Year 1 contributes far more to IRR than a dollar returned in Year 7. Use our interactive 5-year IRR Calculator alongside Year-1 screening tools (Cap Rate, Cash-on-Cash, DSCR, and Break-Even Ratio), or read our Cash-on-Cash Return vs IRR guide to see when each metric governs your investment decision.',
       formula: '0 = NPV = Σ [ CFt / (1 + IRR)^t ] (Discount rate where Net Present Value of all cash flows equals zero)',
       variables: [
         { name: 'CF0', desc: 'Initial equity investment outflow (negative value at Year 0).' },
@@ -267,10 +267,10 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         'Opportunistic & Ground-Up Development: 17.0% - 22.0%+ target IRR.',
       ],
       calculatorCta: {
-        title: 'Compare Cash-on-Cash Return vs IRR',
-        desc: 'Explore the trade-offs between static first-year cash yields and multi-year compounded holding returns in our in-depth analysis.',
-        url: 'guides/cash-on-cash-vs-irr',
-        anchorText: 'Read Cash-on-Cash vs IRR Guide',
+        title: 'Calculate 5-Year Commercial Real Estate IRR',
+        desc: 'Model initial equity, Year 1–5 operating cash flows, and exit sale proceeds to compute Internal Rate of Return, total cash returned, and profit.',
+        url: 'calculators/irr',
+        anchorText: 'IRR Calculator',
       },
       faqs: [
         { question: 'What is the main limitation of IRR in real estate?', answer: 'IRR mathematically assumes that interim cash flow distributions are immediately reinvested at the same high internal rate of return, which may be unrealistic in ordinary financial markets.' },
@@ -559,7 +559,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
       h1: 'Internal Rate of Return (IRR)：定义、计算原理与生命周期分析',
       shortDefinition: '内部收益率（IRR）衡量在商业地产多年度持有全周期内，每一块钱投资资本所产生的复合年化收益率，深度结合了资金的时间价值。',
       fullDefinition: `内部收益率（Internal Rate of Return，简称 IRR）是商业地产私募股权基金（PE）、机构资管与辛迪加合伙人评估全周期投资回报的黄金指标（通常针对 3 至 10 年的投资期）。\n\n与 Cap Rate 或 Cash-on-Cash 仅反映第一年单一年份的静态切片指标不同，IRR 统筹计算了整个投资持有期间所有的资金流入与流出——包括最初投入的首付资本、每年的营运分红、中间的装修改造追缴资本，以及在第 N 年物业加杠杆再融资或最终出售交割时的巨大资本利得。`,
-      whyItMatters: 'IRR 遵循“时间价值原理”：第 1 年拿到的分红在 IRR 权重中远高于第 7 年才收到的相同金额分红。说明：crecalculators.com 专注于买入前期的单年度快速筛选（Cap Rate、现金回报率、DSCR 与盈亏平衡率），暂不包含多年期折现现金流模型。关于单年现金收益率与多年期内部收益率的对比权衡，请参阅我们的《Cash-on-Cash vs IRR 深度指南》。',
+      whyItMatters: 'IRR 遵循“时间价值原理”：第 1 年拿到的分红在 IRR 权重中远高于第 7 年才收到的相同金额分红。您可以直接打开我们的 5 年期 IRR 内部收益率计算器，结合单年度筛选指标（Cap Rate、现金回报率、DSCR 与盈亏平衡率）协同评估，或参阅《Cash-on-Cash vs IRR 深度指南》了解二者权衡。',
       formula: '0 = 净现值 (NPV) = Σ [ 现金流 CFt / (1 + IRR)^t ] （使全周期净现金流折现后等于零的折现率）',
       variables: [
         { name: 'CF0', desc: '投资初期的实际股本本金净流出（负数值）。' },
@@ -578,10 +578,10 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         '机会型与新建开发项目 (Opportunistic / Ground-Up): 目标 IRR 通常在 17.0% 至 22.0%+。',
       ],
       calculatorCta: {
-        title: '深度对比 Cash-on-Cash 与 IRR',
-        desc: '在实操指南中全面解析单年度静态现金回报与多年期复合内部收益率的核心差异与应用场景。',
-        url: 'guides/cash-on-cash-vs-irr',
-        anchorText: '阅读 Cash-on-Cash vs IRR 指南',
+        title: '免费测算 5 年期商业地产 IRR 内部收益率',
+        desc: '输入初始自有资金、第 1–5 年年度经营现金流与第 5 年末卖出净所得，即时得出年化 IRR、回款总额与总利润。',
+        url: 'calculators/irr',
+        anchorText: 'IRR 内部收益率计算器',
       },
       faqs: [
         { question: 'IRR 在商业地产测算中有哪些局限性？', answer: 'IRR 在数学公式上假设中间各年份分得的现金流能立刻以同样高昂的 IRR 利率进行再投资，这在现实再投资市场中往往难以持续兑现。' },
@@ -870,7 +870,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
       h1: 'Tasa Interna de Retorno (IRR): Definición, Fórmula y Evaluación',
       shortDefinition: 'La Tasa Interna de Retorno (IRR) es la tasa de rentabilidad anualizada generada por cada dólar invertido en una propiedad comercial a lo largo de todo el periodo de tenencia, teniendo en cuenta el valor temporal del dinero.',
       fullDefinition: `La Tasa Interna de Retorno (IRR, o TIR en español) es el estándar de oro utilizado por fondos de inversión inmobiliaria, firmas de capital privado y sindicadores para evaluar la rentabilidad global de una inversión durante su ciclo completo de tenencia (típicamente de 3 a 10 años).\n\nA diferencia de métricas estáticas de un solo año como el Cap Rate o el Cash-on-Cash, el IRR tiene en cuenta el momento exacto y la cuantía de todas las entradas y salidas de efectivo: la aportación inicial de capital, los dividendos operativos anuales, las posibles aportaciones adicionales y la ganancia neta en la venta o refinanciación final del inmueble.`,
-      whyItMatters: 'El IRR incorpora el valor temporal del dinero: un dólar recibido en el año 1 tiene un impacto mucho mayor en el IRR que un dólar recibido en el año 7. Nota: crecalculators.com se especializa en la evaluación rápida del primer año de adquisición (Cap Rate, CoC, DSCR y BER) y no en modelos de flujos descontados multianuales. Para comparar la rentabilidad en efectivo del primer año con el rendimiento anualizado de largo plazo, consulte nuestra guía completa de Cash-on-Cash vs IRR.',
+      whyItMatters: 'El IRR incorpora el valor temporal del dinero: un dólar recibido en el año 1 tiene un impacto mucho mayor en el IRR que un dólar recibido en el año 7. Combine nuestra calculadora interactiva de TIR (IRR) a 5 años con las herramientas de primer año (Cap Rate, CoC, DSCR y BER), o consulte nuestra guía comparativa de Cash-on-Cash vs IRR.',
       formula: '0 = VPN = Σ [ CFt / (1 + IRR)^t ] (Tasa de descuento donde el Valor Presente Neto de todos los flujos es cero)',
       variables: [
         { name: 'CF0', desc: 'Desembolso inicial de capital propio aportado para la adquisición (valor negativo en el año 0).' },
@@ -889,10 +889,10 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         'Desarrollo de obra nueva y oportunista: TIR/IRR objetivo del 17.0% al 22.0%+.',
       ],
       calculatorCta: {
-        title: 'Comparar Cash-on-Cash vs IRR',
-        desc: 'Comprenda las ventajas y limitaciones entre el rendimiento en efectivo del primer año y el retorno compuesto multianual.',
-        url: 'guides/cash-on-cash-vs-irr',
-        anchorText: 'Leer Guía Cash-on-Cash vs IRR',
+        title: 'Calcular la TIR (IRR) Inmobiliaria a 5 Años',
+        desc: 'Modele el capital inicial, los flujos operativos de los años 1 a 5 y el ingreso neto por venta para calcular la TIR, el efectivo total y la ganancia.',
+        url: 'calculators/irr',
+        anchorText: 'Calculadora de TIR (IRR)',
       },
       faqs: [
         { question: '¿Cuál es la principal limitación del IRR en bienes raíces?', answer: 'El IRR asume matemáticamente que los flujos de caja provisionales se reinvierten inmediatamente a la misma tasa de retorno elevada, lo cual puede no reflejar la realidad del mercado.' },
@@ -1181,7 +1181,7 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
       h1: 'Taxa Interna de Retorno (IRR): Definição, Fórmula e Análise',
       shortDefinition: 'A Taxa Interna de Retorno (IRR) é a taxa de rentabilidade anualizada gerada sobre cada unidade monetária investida em um imóvel comercial ao longo de todo o período de posse, considerando o valor do dinheiro no tempo.',
       fullDefinition: `A Taxa Interna de Retorno (IRR, conhecida como TIR no Brasil) é a métrica padrão utilizada por gestores de fundos imobiliários, private equity e investidores institucionais para avaliar o desempenho financeiro de um projeto durante todo o seu ciclo de investimento (normalmente de 3 a 10 anos).\n\nDiferente de índices pontuais de um único ano como o Cap Rate ou o Retorno Cash-on-Cash, a TIR computa o momento exato e o volume de todas as entradas e saídas de caixa: o investimento inicial de entrada, os dividendos operacionais anuais, aportes adicionais de capital e o ganho líquido na venda ou refinanciamento final do patrimônio.`,
-      whyItMatters: 'A TIR pondera o valor do dinheiro no tempo: um real recebido no Ano 1 tem peso muito maior na TIR do que um real recebido no Ano 7. Nota: o crecalculators.com é focado na triagem expressa do primeiro ano de aquisição (Cap Rate, CoC, DSCR e BER) e não possui motor de fluxo de caixa descontado plurianual. Para comparar a rentabilidade anual em caixa versus a taxa interna plurianual, consulte nosso guia comparativo Cash-on-Cash vs IRR.',
+      whyItMatters: 'A TIR pondera o valor do dinheiro no tempo: um real recebido no Ano 1 tem peso muito maior na TIR do que um real recebido no Ano 7. Utilize nossa calculadora interativa de TIR (IRR) em 5 anos em conjunto com as ferramentas do primeiro ano (Cap Rate, CoC, DSCR e BER), ou consulte nosso guia comparativo Cash-on-Cash vs IRR.',
       formula: '0 = VPL = Σ [ CFt / (1 + IRR)^t ] (Taxa de desconto onde o Valor Presente Líquido de todos os fluxos é igual a zero)',
       variables: [
         { name: 'CF0', desc: 'Desembolso de capital próprio inicial aportado na compra (valor negativo no Ano 0).' },
@@ -1200,10 +1200,10 @@ export const glossaryContent: Record<string, Record<GlossarySlug, GlossaryTerm>>
         'Desenvolvimento Imobiliário do Zero (Opportunistic): TIR/IRR alvo de 17,0% a 22,0%+.',
       ],
       calculatorCta: {
-        title: 'Comparar Cash-on-Cash vs TIR (IRR)',
-        desc: 'Entenda os trade-offs entre o retorno em dinheiro do primeiro ano e o retorno composto de longo prazo em nosso guia completo.',
-        url: 'guides/cash-on-cash-vs-irr',
-        anchorText: 'Ler Guia Cash-on-Cash vs IRR',
+        title: 'Calcular a TIR (IRR) Imobiliária em 5 Anos',
+        desc: 'Modele o aporte inicial, os fluxos operacionais dos anos 1 a 5 e o valor líquido da venda para calcular a TIR, o caixa total e o lucro.',
+        url: 'calculators/irr',
+        anchorText: 'Calculadora de TIR (IRR)',
       },
       faqs: [
         { question: 'Qual a principal limitação da TIR/IRR no mercado imobiliário?', answer: 'A TIR assume matematicamente que todas as distribuições intermediárias de caixa são imediatamente reinvestidas à mesma taxa elevada de retorno, o que pode não condizer com as opções práticas de mercado.' },

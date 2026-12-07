@@ -110,10 +110,12 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
 
   await t.test('6. Core calculator pages target high-volume keywords and CTR hooks', () => {
     const loanHtml = fs.readFileSync(path.join(outDir, 'en/calculators/loan-payment/index.html'), 'utf8');
-    assert.ok(loanHtml.includes('<title>Commercial Mortgage Calculator — Balloon &amp; Amortization</title>'), 'loan-payment Title targets commercial mortgage calculator');
-    assert.ok(loanHtml.includes('>Commercial Mortgage Calculator (Loan Payment &amp; Balloon)</h1>'), 'loan-payment H1 targets commercial mortgage calculator');
+    assert.ok(loanHtml.includes('<title>Commercial Loan Calculator — Mortgage &amp; Balloon Payment</title>'), 'loan-payment Title targets commercial loan calculator');
+    assert.ok(loanHtml.includes('>Commercial Loan Calculator (Mortgage, Payment &amp; Balloon)</h1>'), 'loan-payment H1 targets commercial loan calculator');
+    assert.ok(loanHtml.includes('Free commercial loan calculator and commercial mortgage calculator:'), 'loan-payment Description targets both commercial loan calculator and commercial mortgage calculator');
     const loanText = extractVisibleText(loanHtml).toLowerCase();
-    assert.ok((loanText.match(/commercial mortgage calculator/g) || []).length >= 4, 'loan-payment body must naturally include commercial mortgage calculator >= 4 times');
+    assert.ok((loanText.match(/commercial loan calculator/g) || []).length >= 4, 'loan-payment body must naturally include commercial loan calculator >= 4 times');
+    assert.ok((loanText.match(/commercial mortgage calculator/g) || []).length >= 2, 'loan-payment body must naturally cover commercial mortgage calculator >= 2 times');
 
     const dscrHtml = fs.readFileSync(path.join(outDir, 'en/calculators/dscr/index.html'), 'utf8');
     assert.ok(dscrHtml.includes('<title>Free DSCR Calculator — Coverage Ratio &amp; Max Loan Sizing</title>'), 'dscr Title includes Free + Max Loan Sizing CTR hook');
@@ -173,5 +175,74 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
       }
       assert.ok(footerMatch[0].includes(`href="/${locale}/tools/deal-analyzer/"`), `/${locale}/ footer must link Deal Analyzer`);
     }
+  });
+
+  await t.test('8. IRR bidirectional internal-link loop, >= 6 EN guide anchors, city-guide Cap Rate CTA, and clean 404 header', () => {
+    // 8a. Glossary/irr <-> Calculators/irr bidirectional loop across all 4 locales
+    for (const locale of LOCALES) {
+      const glossaryIrrHtml = fs.readFileSync(path.join(outDir, locale, 'glossary/irr/index.html'), 'utf8');
+      assert.ok(
+        glossaryIrrHtml.includes(`href="/${locale}/calculators/irr/"`),
+        `/${locale}/glossary/irr/ must link to /${locale}/calculators/irr/`
+      );
+      assert.ok(
+        !glossaryIrrHtml.includes('rather than multi-year discounted cash flow engines') &&
+        !glossaryIrrHtml.includes('暂不包含多年期折现现金流模型') &&
+        !glossaryIrrHtml.includes('no en modelos de flujos descontados multianuales') &&
+        !glossaryIrrHtml.includes('não possui motor de fluxo de caixa descontado plurianual'),
+        `/${locale}/glossary/irr/ must not claim the site lacks multi-year IRR modeling`
+      );
+
+      const calcIrrHtml = fs.readFileSync(path.join(outDir, locale, 'calculators/irr/index.html'), 'utf8');
+      assert.ok(
+        calcIrrHtml.includes(`href="/${locale}/glossary/irr/"`),
+        `/${locale}/calculators/irr/ must link back to /${locale}/glossary/irr/`
+      );
+    }
+
+    const enGlossaryIrrHtml = fs.readFileSync(path.join(outDir, 'en/glossary/irr/index.html'), 'utf8');
+    assert.ok(
+      />IRR Calculator</.test(enGlossaryIrrHtml) || enGlossaryIrrHtml.includes('<span>IRR Calculator</span>'),
+      '/en/glossary/irr/ must use exact anchor "IRR Calculator"'
+    );
+
+    // 8b. At least 6 EN guides link to /en/calculators/irr/ with exact anchor "IRR Calculator"
+    const enGuidesDir = path.join(outDir, 'en/guides');
+    const enGuideSlugs = fs
+      .readdirSync(enGuidesDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+    const guidesLinkingIrr = [];
+    for (const slug of enGuideSlugs) {
+      const p = path.join(enGuidesDir, slug, 'index.html');
+      if (!fs.existsSync(p)) continue;
+      const html = fs.readFileSync(p, 'utf8');
+      const mainHtml = (html.match(/<main\b[\s\S]*?<\/main>/i) || [html])[0];
+      if (/<a[^>]+href="(?:https:\/\/crecalculators\.com)?\/en\/calculators\/irr\/"[^>]*>(?:<span[^>]*>)?IRR Calculator(?:<\/span>)?/i.test(mainHtml)) {
+        guidesLinkingIrr.push(slug);
+      }
+    }
+    assert.ok(
+      guidesLinkingIrr.length >= 6,
+      `Expected >= 6 EN guides linking to /en/calculators/irr/ with exact anchor "IRR Calculator", found ${guidesLinkingIrr.length}: ${guidesLinkingIrr.join(', ')}`
+    );
+
+    // 8c. City cap rate benchmarks guide has above-the-fold Cap Rate Calculator CTA and keeps TDH intact
+    const cityGuideHtml = fs.readFileSync(path.join(outDir, 'en/guides/cap-rate-benchmarks-by-city/index.html'), 'utf8');
+    const mainStart = cityGuideHtml.indexOf('<main');
+    const firstTableIdx = cityGuideHtml.indexOf('<table', mainStart);
+    const capRateCtaIdx = cityGuideHtml.indexOf('href="/en/calculators/cap-rate/"', mainStart);
+    assert.ok(
+      capRateCtaIdx > mainStart && capRateCtaIdx < firstTableIdx,
+      '/en/guides/cap-rate-benchmarks-by-city/ must link /en/calculators/cap-rate/ above the first table'
+    );
+    assert.ok(
+      cityGuideHtml.slice(mainStart, firstTableIdx).includes('Cap Rate Calculator'),
+      '/en/guides/cap-rate-benchmarks-by-city/ top CTA must use exact anchor "Cap Rate Calculator"'
+    );
+
+    // 8d. 404.html header language switcher must not emit broken /{locale}/_not-found/ links
+    const notFoundHtml = fs.readFileSync(path.join(outDir, '404.html'), 'utf8');
+    assert.ok(!notFoundHtml.includes('/_not-found/'), '404.html must not contain broken /_not-found/ links');
   });
 });

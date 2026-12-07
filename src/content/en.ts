@@ -364,12 +364,12 @@ export const enContent: LocaleContent = {
     ],
   },
   loanPayment: {
-    metaTitle: 'Commercial Mortgage Calculator — Balloon & Amortization',
-    metaDescription: 'Free commercial mortgage calculator: model monthly payments, full amortization schedules, balloon payoffs, and refinance terms. No signup.',
-    h1: 'Commercial Mortgage Calculator (Loan Payment & Balloon)',
-    subtitle: 'Use this free commercial mortgage calculator to compare Equal Installment and Equal Principal payments, total interest costs, and balloon payoffs.',
-    whatIsTitle: 'Commercial Mortgage Repayment Methods & Balloon Payoffs',
-    whatIsContent: 'Using a commercial mortgage calculator helps investors model shorter loan maturity terms (such as 5, 7, or 10 years) paired with longer amortization periods (such as 25 or 30 years). At maturity, the remaining principal balance must be paid off or refinanced via a balloon payment.\n\nTwo primary repayment methods are available in our commercial mortgage calculator:\n1. Equal Installment (Fixed Payment): Monthly principal & interest payment remains constant throughout the term. Interest dominates early payments, so the remaining balloon balance at maturity is higher.\n2. Equal Principal (Declining Payment): A fixed portion of principal (P/n) is paid each month, while interest decreases as principal declines. Early payments are higher, but principal balance drops faster, resulting in a substantially lower balloon payment at loan maturity.',
+    metaTitle: 'Commercial Loan Calculator — Mortgage & Balloon Payment',
+    metaDescription: 'Free commercial loan calculator and commercial mortgage calculator: model monthly payments, amortization schedules, and balloon payoffs — no signup.',
+    h1: 'Commercial Loan Calculator (Mortgage, Payment & Balloon)',
+    subtitle: 'Use this free commercial loan calculator (also built for commercial mortgage calculator and balloon loan payment analysis) to compare Equal Installment and Equal Principal schedules, total interest costs, and balloon payoffs.',
+    whatIsTitle: 'Commercial Loan Calculator: Repayment Methods & Balloon Payoffs',
+    whatIsContent: 'Using a commercial loan calculator helps real estate investors and business owners model shorter loan maturity terms (such as 5, 7, or 10 years) paired with longer amortization schedules (such as 25 or 30 years). Whether you are sizing a commercial mortgage or an owner-occupied facility note, the remaining principal balance at maturity must be paid off or refinanced via a balloon payment.\n\nTwo primary repayment methods are available side by side in our commercial loan calculator:\n1. Equal Installment (Fixed Payment): Monthly principal & interest payment remains constant throughout the term. Interest dominates early payments, so the remaining balloon balance at maturity is higher.\n2. Equal Principal (Declining Payment): A fixed portion of principal (P/n) is paid each month, while interest decreases as principal declines. Early payments are higher, but principal balance drops faster, resulting in a substantially lower balloon payment at loan maturity.',
     formulaTitle: 'The Formulas',
     formulaCode: '[Equal Installment (Fixed Monthly Payment)]\nM = P × [ r(1 + r)^n ] / [ (1 + r)^n − 1 ]\n\n[Equal Principal (Declining Monthly Payment)]\nPayment at Month m (M_m) = (P / n) + [ P − (m − 1) × (P / n) ] × r\nFixed Monthly Principal = P / n',
     formulaVariables: [
@@ -391,12 +391,12 @@ export const enContent: LocaleContent = {
         answer: 'A balloon payment is a lump-sum principal balance due at loan maturity (e.g., Year 10) when the loan term is shorter than the amortization schedule (e.g., 25 years). Investors typically refinance or sell before maturity.',
       },
       {
-        question: 'What are standard amortization and maturity terms for commercial mortgages?',
-        answer: 'Most commercial mortgages use a 25-year amortization schedule to set monthly payments, paired with a 5, 7, or 10-year loan maturity term. Prime institutional assets may qualify for 30-year amortization.',
+        question: 'What are standard amortization and maturity terms for commercial loans and mortgages?',
+        answer: 'Most commercial real estate loans and commercial mortgages use a 25-year amortization schedule to set monthly payments, paired with a 5, 7, or 10-year loan maturity term. Prime institutional assets may qualify for 30-year amortization.',
       },
       {
         question: 'How should investors choose between the two repayment methods?',
-        answer: 'Run both options side by side in a commercial mortgage calculator: choose Equal Installment if early cash flow is tight and you prefer predictable debt service, or choose Equal Principal if NOI is strong and you want to minimize interest expenses and reduce refinancing risk at loan maturity.',
+        answer: 'Run both options side by side in this commercial loan calculator: choose Equal Installment if early cash flow is tight and you prefer predictable debt service, or choose Equal Principal if NOI is strong and you want to minimize interest expenses and reduce refinancing risk at loan maturity.',
       },
     ],
     relatedTitle: 'Related Calculators',
@@ -907,7 +907,7 @@ export const enContent: LocaleContent = {
       },
       {
         title: "Step 3: Run the Core Underwriting Ratios",
-        content: "With a defensible NOI in hand, run the numbers that actually drive your decision:\n\n- Cap Rate: Does the going-in yield make sense for this asset class and market tier?\n- Cash-on-Cash Return: What's your actual return on the cash you're putting in, factoring in your realistic financing terms?\n- DSCR: Will a lender's minimum threshold (for example, 1.25x on [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) actually be met at your target loan amount — or does this deal only work with an unrealistically small loan?\n- Break-Even Ratio: How much cushion do you have before vacancy or rising expenses put you underwater?\n\nIf any of these come back thin, that's not automatically a dealbreaker — but it tells you exactly where your risk is concentrated and what needs to improve (price, financing terms, or operational upside) for the deal to work.",
+        content: "With a defensible NOI in hand, run the numbers that actually drive your decision:\n\n- Cap Rate: Does the going-in yield make sense for this asset class and market tier?\n- Cash-on-Cash Return: What's your actual return on the cash you're putting in, factoring in your realistic financing terms?\n- DSCR: Will a lender's minimum threshold (for example, 1.25x on [Freddie Mac Optigo® Fixed-Rate Loans](https://mf.freddiemac.com/docs/product/fixed_rate.pdf)) actually be met at your target loan amount — or does this deal only work with an unrealistically small loan?\n- Break-Even Ratio: How much cushion do you have before vacancy or rising expenses put you underwater?\n- 5-Year IRR: Once Year-1 cash flow and debt coverage clear your hurdles, test full holding-period returns including principal paydown and exit proceeds in our [IRR Calculator](https://crecalculators.com/en/calculators/irr/).\n\nIf any of these come back thin, that's not automatically a dealbreaker — but it tells you exactly where your risk is concentrated and what needs to improve (price, financing terms, or operational upside) for the deal to work.",
       },
       {
         title: "Step 4: Stress-Test the Numbers",
