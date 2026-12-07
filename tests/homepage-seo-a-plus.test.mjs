@@ -128,4 +128,50 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
     const cocHtml = fs.readFileSync(path.join(outDir, 'en/calculators/cash-on-cash/index.html'), 'utf8');
     assert.ok(cocHtml.includes('How to Use This Cash on Cash Return Calculator</h2>'), 'cash-on-cash H2 includes Cash on Cash Return Calculator');
   });
+
+  await t.test('7. Sitewide calculator inventory is unified at 17 calculators (13 core + 4 property-type) + Deal Analyzer (18 tools)', () => {
+    const ALL_17_CALCULATOR_SLUGS = [
+      'cap-rate',
+      'noi',
+      'cash-on-cash',
+      'loan-payment',
+      'apartment-building-mortgage',
+      'free-rental-property-calculator',
+      'dscr',
+      'debt-yield',
+      'irr',
+      'yield-on-cost',
+      '1031-exchange',
+      'lease-vs-buy',
+      'break-even-ratio',
+      'multifamily-cap-rate',
+      'industrial-cap-rate',
+      'self-storage-cap-rate',
+      'nnn-lease-cap-rate',
+    ];
+
+    for (const locale of LOCALES) {
+      const aboutHtml = fs.readFileSync(path.join(outDir, locale, 'about/index.html'), 'utf8');
+      assert.ok(!aboutHtml.includes('16 specialized') && !aboutHtml.includes('16 个专项') && !aboutHtml.includes('16 calculadoras'), `/${locale}/about/ must not contain outdated count 16`);
+      assert.ok(aboutHtml.includes('17') && aboutHtml.includes('18'), `/${locale}/about/ must state 17 calculators / 18 interactive tools`);
+
+      const calcHubHtml = fs.readFileSync(path.join(outDir, locale, 'calculators/index.html'), 'utf8');
+      for (const slug of ALL_17_CALCULATOR_SLUGS) {
+        assert.ok(calcHubHtml.includes(`href="/${locale}/calculators/${slug}/"`), `/${locale}/calculators/ must list /${locale}/calculators/${slug}/`);
+      }
+      assert.ok(calcHubHtml.includes(`href="/${locale}/tools/deal-analyzer/"`), `/${locale}/calculators/ must link Deal Analyzer`);
+      const ldMatch = calcHubHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+      assert.ok(ldMatch, `/${locale}/calculators/ must emit JSON-LD`);
+      const ld = JSON.parse(ldMatch[1]);
+      assert.strictEqual(ld?.mainEntity?.itemListElement?.length, 17, `/${locale}/calculators/ ItemList must contain 17 calculators`);
+
+      const homeHtml = fs.readFileSync(path.join(outDir, locale, 'index.html'), 'utf8');
+      const footerMatch = homeHtml.match(/<footer\b[\s\S]*?<\/footer>/i);
+      assert.ok(footerMatch, `/${locale}/ must render <footer>`);
+      for (const slug of ALL_17_CALCULATOR_SLUGS) {
+        assert.ok(footerMatch[0].includes(`href="/${locale}/calculators/${slug}/"`), `/${locale}/ footer must link /${locale}/calculators/${slug}/`);
+      }
+      assert.ok(footerMatch[0].includes(`href="/${locale}/tools/deal-analyzer/"`), `/${locale}/ footer must link Deal Analyzer`);
+    }
+  });
 });

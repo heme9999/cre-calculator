@@ -145,6 +145,40 @@ export function Footer({ locale }: FooterProps) {
                 </Link>
               </li>
             </ul>
+
+            <div className="pt-4 space-y-3">
+              <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                {isZh
+                  ? '业态 Cap Rate 计算器'
+                  : isEs
+                  ? 'Cap Rate por Activo'
+                  : isPt
+                  ? 'Cap Rate por Imóvel'
+                  : 'Property-Type Cap Rates'}
+              </p>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <Link href={`/${locale}/calculators/multifamily-cap-rate/`} className="hover:text-emerald-400 transition-colors">
+                    {isZh ? '多户住宅 Cap Rate' : isEs ? 'Cap Rate Multifamiliar' : isPt ? 'Cap Rate Multifamiliar' : 'Multifamily Cap Rate'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${locale}/calculators/industrial-cap-rate/`} className="hover:text-emerald-400 transition-colors">
+                    {isZh ? '工业仓储 Cap Rate' : isEs ? 'Cap Rate Industrial' : isPt ? 'Cap Rate Industrial' : 'Industrial Cap Rate'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${locale}/calculators/self-storage-cap-rate/`} className="hover:text-emerald-400 transition-colors">
+                    {isZh ? '自助仓储 Cap Rate' : isEs ? 'Cap Rate Self-Storage' : isPt ? 'Cap Rate Self-Storage' : 'Self-Storage Cap Rate'}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={`/${locale}/calculators/nnn-lease-cap-rate/`} className="hover:text-emerald-400 transition-colors">
+                    {isZh ? '单租户 NNN Cap Rate' : isEs ? 'Cap Rate Neto NNN' : isPt ? 'Cap Rate Líquido NNN' : 'NNN Lease Cap Rate'}
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Trust & Legal Nav */}

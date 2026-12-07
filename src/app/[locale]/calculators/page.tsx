@@ -142,6 +142,26 @@ export default async function CalculatorsHubPage({ params }: PageProps) {
       icon: ShieldCheck,
     },
     {
+      slug: 'debt-yield',
+      badge: isZh ? '信贷底线' : isEs ? 'Riesgo Crediticio' : isPt ? 'Risco de Crédito' : 'Lender Risk',
+      title: isZh ? 'Debt Yield（债务收益率）计算器' : isEs ? 'Calculadora de Debt Yield' : isPt ? 'Calculadora de Debt Yield' : 'Debt Yield Calculator',
+      formula: isZh
+        ? 'Debt Yield = 年 NOI ÷ 贷款金额'
+        : isEs
+        ? 'Debt Yield = NOI Anual ÷ Monto del Préstamo'
+        : isPt
+        ? 'Debt Yield = NOI Anual ÷ Valor do Empréstimo'
+        : 'Debt Yield = Annual NOI ÷ Loan Amount',
+      desc: isZh
+        ? '剥离利率与摊销年限干扰，衡量贷方无杠杆本金回收收益率，并按目标 Debt Yield 反推最高贷款额度。'
+        : isEs
+        ? 'Evalúe el rendimiento del NOI sobre el préstamo sin distorsión por tasa ni plazo y dimensione el crédito máximo.'
+        : isPt
+        ? 'Avalie o rendimento do NOI sobre o principal sem distorção de juros ou prazo e dimensione o empréstimo máximo.'
+        : 'Measure unlevered NOI return on loan basis independent of interest rate or amortization, and size max debt.',
+      icon: ShieldCheck,
+    },
+    {
       slug: 'cash-on-cash',
       badge: isZh ? '杠杆回报' : isEs ? 'Rendimiento de Capital' : isPt ? 'Retorno de Capital' : 'Equity Return',
       title: isZh ? 'Cash-on-Cash (现金回报率) 计算器' : isEs ? 'Calculadora de Retorno Cash-on-Cash' : isPt ? 'Calculadora de Retorno Cash-on-Cash' : 'Cash-on-Cash Return Calculator',
@@ -324,6 +344,11 @@ export default async function CalculatorsHubPage({ params }: PageProps) {
     { slug: 'nnn-lease-cap-rate', title: isZh ? '单租户 NNN 净租赁 Cap Rate 计算' : isEs ? 'Cap Rate Arrendamiento Neto NNN' : isPt ? 'Cap Rate Locação Líquida NNN' : 'NNN Lease Cap Rate Calculator' },
   ];
 
+  const allCalculatorSchemaItems = [
+    ...calculators.map((c) => ({ slug: c.slug, title: c.title })),
+    ...propertyTypes.map((pt) => ({ slug: pt.slug, title: pt.title })),
+  ];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -332,7 +357,7 @@ export default async function CalculatorsHubPage({ params }: PageProps) {
     url: `${SITE_URL}/${locale}/calculators/`,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: calculators.map((c, i) => ({
+      itemListElement: allCalculatorSchemaItems.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${SITE_URL}/${locale}/calculators/${c.slug}/`,
@@ -427,7 +452,7 @@ export default async function CalculatorsHubPage({ params }: PageProps) {
       {/* Specialized Property-Type Models Section */}
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
         <h3 className="text-base font-bold text-slate-900">
-          {isZh ? '细分物业类型资本化率模型' : isEs ? 'Modelos Especializados por Tipo de Propiedad' : isPt ? 'Modelos Especializados por Tipo de Imóvel' : 'Property-Specific Cap Rate Models'}
+          {isZh ? '4 个细分物业类型资本化率计算器' : isEs ? '4 Calculadoras de Cap Rate por Tipo de Propiedad' : isPt ? '4 Calculadoras de Cap Rate por Tipo de Imóvel' : '4 Property-Specific Cap Rate Calculators'}
         </h3>
         <p className="text-xs sm:text-sm text-slate-600">
           {isZh
