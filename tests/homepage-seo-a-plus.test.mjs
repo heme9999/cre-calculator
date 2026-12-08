@@ -408,4 +408,50 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
       'out/ads.txt must declare verified Google AdSense publisher entry'
     );
   });
+
+  await t.test('11. Four sector Cap Rate calculators render dedicated models and remove generic formula disclaimer', () => {
+    const sectorChecks = [
+      {
+        slug: 'multifamily-cap-rate',
+        requiredTokens: ['id="mf-units"', 'id="mf-rent"', 'id="mf-vacancy"', 'id="mf-opex-ratio"', 'data-testid="mf-egi"', 'data-testid="mf-price-per-unit"', '$109,375', 'data-testid="mf-grm"', '9.09x', '6.25%'],
+      },
+      {
+        slug: 'industrial-cap-rate',
+        requiredTokens: ['id="ind-sf"', 'id="ind-rent-sf"', 'id="ind-vacancy"', 'id="ind-reserve-sf"', 'data-testid="ind-noi"', 'data-testid="ind-price-per-sf"', '$133.33', 'data-testid="ind-reserve-bps"', '-15.0 bps', '5.90%'],
+      },
+      {
+        slug: 'nnn-lease-cap-rate',
+        requiredTokens: ['id="nnn-rent"', 'id="nnn-term"', 'id="nnn-escalation"', 'id="nnn-treasury"', 'data-testid="nnn-spread-bps"', '+225 bps', 'data-testid="nnn-yr5-cap"', '7.04%', 'data-testid="nnn-avg-cap"', '7.49%', '6.50%'],
+      },
+      {
+        slug: 'self-storage-cap-rate',
+        requiredTokens: ['id="ss-nrsf"', 'id="ss-occ"', 'id="ss-rate"', 'id="ss-ancillary"', 'id="ss-opex"', 'data-testid="ss-egr"', 'data-testid="ss-noi"', 'data-testid="ss-value-per-nrsf"', '$76.36', '6.50%'],
+      },
+    ];
+
+    const forbiddenOldNotice = [
+      'does not apply separate built-in asset expense models',
+      '不内置特定资产类别的自动费用扣除模型',
+      'no aplica deducciones automáticas de gastos por tipo de activo',
+      'não aplica deduções automáticas de despesas por classe de ativo',
+    ];
+
+    for (const loc of ['en', 'zh', 'es', 'pt']) {
+      for (const { slug, requiredTokens } of sectorChecks) {
+        const html = fs.readFileSync(path.join(outDir, loc, 'calculators', slug, 'index.html'), 'utf8');
+        for (const phrase of forbiddenOldNotice) {
+          assert.ok(
+            !html.includes(phrase),
+            `/${loc}/calculators/${slug}/ must not contain old generic disclaimer "${phrase}"`
+          );
+        }
+        for (const token of requiredTokens) {
+          assert.ok(
+            html.includes(token),
+            `/${loc}/calculators/${slug}/ must render sector-specific token "${token}"`
+          );
+        }
+      }
+    }
+  });
 });

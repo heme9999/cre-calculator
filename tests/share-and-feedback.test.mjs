@@ -41,10 +41,11 @@ test('ShareAndFeedbackBar & shareUrlRegistry integration checks', async (t) => {
     assert.ok(benchmarksSrc.includes('<ShareAndFeedbackBar locale={locale} />'));
   });
 
-  await t.test('All 14 calculator components + DealAnalyzerTool register live share URL builders', () => {
+  await t.test('All 15 calculator components + DealAnalyzerTool register live share URL builders', () => {
     const files = [
       'src/components/tools/DealAnalyzerTool.tsx',
       'src/components/calculators/CapRateCalculator.tsx',
+      'src/components/calculators/PropertyTypeCapRateCalculator.tsx',
       'src/components/calculators/NoiCalculator.tsx',
       'src/components/calculators/CashOnCashCalculator.tsx',
       'src/components/calculators/DscrCalculator.tsx',
@@ -65,7 +66,9 @@ test('ShareAndFeedbackBar & shareUrlRegistry integration checks', async (t) => {
 
     const irrSrc = fs.readFileSync(path.join(ROOT, 'src/components/calculators/IrrCalculator.tsx'), 'utf8');
     const yocSrc = fs.readFileSync(path.join(ROOT, 'src/components/calculators/YieldOnCostCalculator.tsx'), 'utf8');
+    const propSrc = fs.readFileSync(path.join(ROOT, 'src/components/calculators/PropertyTypeCapRateCalculator.tsx'), 'utf8');
     assert.ok(irrSrc.includes('window.location.hash'), 'IrrCalculator must restore inputs from #hash');
     assert.ok(yocSrc.includes('window.location.hash'), 'YieldOnCostCalculator must restore inputs from #hash');
+    assert.ok(propSrc.includes('window.location.hash'), 'PropertyTypeCapRateCalculator must restore inputs from #hash');
   });
 });

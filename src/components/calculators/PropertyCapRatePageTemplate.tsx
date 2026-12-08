@@ -1,11 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { SITE_URL } from '@/lib/constants';
-import { CapRateCalculator } from '@/components/calculators/CapRateCalculator';
+import { PropertyTypeCapRateCalculator } from '@/components/calculators/PropertyTypeCapRateCalculator';
 import { JsonLd, getCalculatorJsonLd, getBreadcrumbJsonLd, getFaqPageJsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle, BookOpen, AlertTriangle, Building, Layers, CheckCircle } from 'lucide-react';
 import { ComplianceDisclaimer } from '@/components/common/ComplianceDisclaimer';
-import { PropertyCapRateContent } from '@/content/propertyCapRates';
+import { PropertyCapRateContent, PropertyCapRateSlug } from '@/content/propertyCapRates';
 
 interface Props {
   content: PropertyCapRateContent;
@@ -88,10 +88,9 @@ export function PropertyCapRatePageTemplate({ content, locale }: Props) {
 
       {/* Interactive Calculator Tool */}
       <section id="tool">
-        <CapRateCalculator
+        <PropertyTypeCapRateCalculator
+          slug={content.slug as PropertyCapRateSlug}
           locale={locale}
-          defaultPrice={content.defaultPrice}
-          defaultNoi={content.defaultNoi}
         />
       </section>
 
