@@ -158,8 +158,19 @@ const MULTILINGUAL_CORE_PATHS = new Set([
   '/authors/',
 ]);
 
+// Read toggleable DISABLED_INDEX_LOCALES straight from src/lib/constants.ts
+const constantsSrc = fs.readFileSync(path.join(__dirname, '../src/lib/constants.ts'), 'utf8');
+const disabledLocalesMatch = constantsSrc.match(/DISABLED_INDEX_LOCALES[^=]*=\s*\[([^\]]*)\]/);
+const DISABLED_INDEX_LOCALES = disabledLocalesMatch
+  ? [...disabledLocalesMatch[1].matchAll(/['"]([a-z]{2})['"]/g)].map((m) => m[1])
+  : [];
+const ACTIVE_INDEX_LOCALES = ['en', 'zh', 'es', 'pt'].filter(
+  (loc) => !DISABLED_INDEX_LOCALES.includes(loc)
+);
+const LOCALE_TO_HREFLANG = { en: 'en-US', zh: 'zh-Hans', es: 'es', pt: 'pt' };
+
 const APPROVED_SITEMAP_URLS = new Set(
-  ['en', 'zh', 'es', 'pt'].flatMap((loc) =>
+  ACTIVE_INDEX_LOCALES.flatMap((loc) =>
     [...MULTILINGUAL_CORE_PATHS].map((subPath) => `https://crecalculators.com/${loc}${subPath}`)
   )
 );
@@ -474,9 +485,22 @@ async function runVerification() {
       const isMultilingualCore = MULTILINGUAL_CORE_PATHS.has(cleanSubPath);
 
       if (isMultilingualCore) {
-        if (!evaluated.hreflangs['en-US'] || !evaluated.hreflangs['zh-Hans'] || !evaluated.hreflangs['es'] || !evaluated.hreflangs['pt'] || !evaluated.hreflangs['x-default']) {
-          console.error(`❌ [${route}] Multilingual route missing expected hreflangs:`, evaluated.hreflangs);
-          routeErrors++;
+        const expectedHreflangs = [
+          ...ACTIVE_INDEX_LOCALES.map((loc) => LOCALE_TO_HREFLANG[loc]),
+          'x-default',
+        ];
+        const forbiddenHreflangs = DISABLED_INDEX_LOCALES.map((loc) => LOCALE_TO_HREFLANG[loc]);
+        for (const hl of expectedHreflangs) {
+          if (!evaluated.hreflangs[hl]) {
+            console.error(`❌ [${route}] Multilingual route missing expected hreflang "${hl}":`, evaluated.hreflangs);
+            routeErrors++;
+          }
+        }
+        for (const hl of forbiddenHreflangs) {
+          if (evaluated.hreflangs[hl]) {
+            console.error(`❌ [${route}] Multilingual route unexpectedly declared disabled-locale hreflang "${hl}":`, evaluated.hreflangs);
+            routeErrors++;
+          }
         }
       } else {
         // English-only indexable

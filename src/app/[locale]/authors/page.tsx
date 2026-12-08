@@ -88,7 +88,7 @@ const AUTHORS_COPY: Record<
     cardContactLabel: 'Editorial Contact',
     localizationTitle: 'Translation & Localization Process',
     localizationBody:
-      'English pages serve as the primary hand-written reference. Chinese (zh), Spanish (es), and Portuguese (pt) editions are human-reviewed against commercial real estate terminology glossaries and include regional footnotes clarifying U.S. banking and USD conventions versus local tax and inflation-indexing practices—not unreviewed raw machine translation.',
+      'English (en) and Simplified Chinese (zh) are our currently indexed, fully human-reviewed editions: English pages serve as the primary hand-written reference, and Simplified Chinese pages are reviewed against commercial real estate terminology glossaries with cross-border footnotes clarifying U.S. banking and USD conventions. Spanish (es) and Portuguese (pt) editions remain accessible for browsing while full-guide editorial localization review is underway and are temporarily excluded from search indexing (noindex).',
     lastUpdated: 'Last updated: December 2026.',
   },
   zh: {
@@ -130,7 +130,7 @@ const AUTHORS_COPY: Record<
     cardContactLabel: '勘误联系',
     localizationTitle: '多语言翻译与本地化审校流程',
     localizationBody:
-      '全站以英文版作为一手原创基准稿；中文（zh）、西班牙语（es）与葡萄牙语（pt）版本均结合商业地产专业术语表进行人工校对，并在方法论与实操指南中补充区域注释，明确区分美国银行美元承销惯例与本地税务/通胀指数差异，而非未经审校的直接机翻。',
+      '目前全站正式开放搜索引擎索引并完成完整人工本地化审校的语种为英文（en）与简体中文（zh）：英文版作为一手原创基准稿，简体中文版结合商业地产专业术语表完成全文校对，并在方法论与实操指南中补充跨境注释，明确区分美国银行美元承销惯例与本地实务差异。西班牙语（es）与葡萄牙语（pt）版本目前处于持续全文人工审校阶段，暂设 noindex（不参与搜索引擎索引）但保留页面可正常访问。',
     lastUpdated: '最后更新：2026 年 12 月。',
   },
   es: {
@@ -172,7 +172,7 @@ const AUTHORS_COPY: Record<
     cardContactLabel: 'Contacto Editorial',
     localizationTitle: 'Proceso de Traducción y Localización',
     localizationBody:
-      'Las páginas en inglés constituyen la referencia principal redactada manualmente. Las ediciones en chino (zh), español (es) y portugués (pt) se revisan con glosarios técnicos de bienes raíces comerciales e incluyen notas regionales que distinguen las convenciones bancarias de EE. UU. en USD frente a las prácticas fiscales e indexaciones locales, evitando traducciones automáticas sin revisión.',
+      'El inglés (en) y el chino simplificado (zh) son actualmente nuestras ediciones indexadas y revisadas integralmente por un editor humano: el inglés sirve como referencia original y el chino simplificado pasa por revisión técnica con glosarios inmobiliarios. Las ediciones en español (es) y portugués (pt) siguen disponibles para consulta mientras continúa la revisión editorial completa de todas las guías, por lo que permanecen temporalmente excluidas de la indexación (noindex).',
     lastUpdated: 'Última actualización: diciembre de 2026.',
   },
   pt: {
@@ -214,7 +214,7 @@ const AUTHORS_COPY: Record<
     cardContactLabel: 'Contato Editorial',
     localizationTitle: 'Processo de Tradução e Localização',
     localizationBody:
-      'As páginas em inglês servem como referência principal redigida manualmente. As edições em chinês (zh), espanhol (es) e português (pt) passam por revisão humana com glossários técnicos de imóveis comerciais e trazem notas regionais diferenciando convenções bancárias dos EUA em USD das práticas tributárias e de indexação locais, em vez de tradução automática sem revisão.',
+      'O inglês (en) e o chinês simplificado (zh) são atualmente nossas edições indexadas e revisadas integralmente por um editor humano: o inglês serve como referência original e o chinês simplificado passa por revisão técnica com glossários imobiliários. As edições em espanhol (es) e português (pt) permanecem acessíveis para consulta enquanto a revisão editorial completa de todos os guias está em andamento, ficando temporariamente excluídas da indexação (noindex).',
     lastUpdated: 'Última atualização: dezembro de 2026.',
   },
 };

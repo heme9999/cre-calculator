@@ -104,7 +104,7 @@ export const ptContent: LocaleContent = {
     whyUsItems: [
       {
         title: '100% Gratuito e Sem Cadastro',
-        desc: 'Acesso imediato sem formulários, sem assinaturas e sem coleta invasiva de dados pessoais.',
+        desc: 'Acesso imediato sem formulários, sem assinaturas e com cálculos financeiros 100% locais no seu navegador.',
       },
       {
         title: 'Fórmulas Matemáticas Transparentes',

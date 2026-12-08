@@ -211,32 +211,38 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               <tr>
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Single-Tenant Net Lease (STNL) — Overall / Retail / Industrial / Office</td>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">
+                  {isZh ? '单租户净租赁（STNL / NNN）— 综合 / 零售 / 工业 / 办公' : 'Single-Tenant Net Lease (STNL) — Overall / Retail / Industrial / Office'}
+                </td>
                 <td className="py-2.5 px-4 font-mono">6.92% / 6.69% / 7.28% / 8.00%</td>
-                <td className="py-2.5 px-4">Q3 2026 (Oct 7, 2026)</td>
+                <td className="py-2.5 px-4">{isZh ? '2026 年 Q3（2026-10-07）' : 'Q3 2026 (Oct 7, 2026)'}</td>
                 <td className="py-2.5 px-4">
                   <a href="https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
-                    The Boulder Group Q3 2026 Report
+                    {isZh ? 'The Boulder Group 2026 Q3 研报' : 'The Boulder Group Q3 2026 Report'}
                   </a>
                 </td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-semibold text-slate-900">10-Year U.S. Treasury Constant Maturity (Spread Anchor)</td>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">
+                  {isZh ? '10 年期美国国债固定期限收益率（利差基准）' : '10-Year U.S. Treasury Constant Maturity (Spread Anchor)'}
+                </td>
                 <td className="py-2.5 px-4 font-mono">{isZh ? '官方每日公布' : isEs ? 'Publicación diaria oficial' : isPt ? 'Publicação diária oficial' : 'Daily official release'}</td>
-                <td className="py-2.5 px-4">H.15 Selected Interest Rates</td>
+                <td className="py-2.5 px-4">{isZh ? '美联储 H.15 精选利率统计' : 'H.15 Selected Interest Rates'}</td>
                 <td className="py-2.5 px-4">
                   <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
-                    Federal Reserve Board H.15
+                    {isZh ? '美联储官网 H.15 公报' : 'Federal Reserve Board H.15'}
                   </a>
                 </td>
               </tr>
               <tr>
-                <td className="py-2.5 px-4 font-semibold text-slate-900">Conventional Multifamily Senior Debt Floor</td>
-                <td className="py-2.5 px-4 font-mono">1.25x min DCR · 75%–80% LTV</td>
-                <td className="py-2.5 px-4">Apr 2026 Term Sheet</td>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">
+                  {isZh ? '常规多户公寓优先级贷款门槛' : 'Conventional Multifamily Senior Debt Floor'}
+                </td>
+                <td className="py-2.5 px-4 font-mono">{isZh ? '最低 1.25x DCR · 75%–80% LTV' : '1.25x min DCR · 75%–80% LTV'}</td>
+                <td className="py-2.5 px-4">{isZh ? '2026 年 4 月条款表' : 'Apr 2026 Term Sheet'}</td>
                 <td className="py-2.5 px-4">
                   <a href="https://mf.freddiemac.com/docs/product/fixed_rate.pdf" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline font-medium">
-                    Freddie Mac Optigo® Fixed-Rate
+                    {isZh ? 'Freddie Mac Optigo® 固定利率条款' : 'Freddie Mac Optigo® Fixed-Rate'}
                   </a>
                 </td>
               </tr>
@@ -308,48 +314,72 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
                   {isZh ? 'Multifamily (多户住宅公寓)' : isEs ? 'Multifamiliar (Apartamentos)' : isPt ? 'Multifamiliar (Apartamentos)' : 'Multifamily (Apartments)'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">4.50% – 7.00%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative span from prime Class A (4.50%–5.25%) to secondary/tertiary Class B/C (5.50%–7.00%). Verify against local closed comps.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学示意区间：核心区甲级公寓（Class A）通常按 4.50%–5.25% 建模，二三线或乙丙级公寓（Class B/C）按 5.50%–7.00% 建模，实际需对照本地已成交可比案例核验。'
+                    : 'Illustrative span from prime Class A (4.50%–5.25%) to secondary/tertiary Class B/C (5.50%–7.00%). Verify against local closed comps.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
                   {isZh ? 'Industrial & Logistics (工业与物流仓储)' : isEs ? 'Industrial y Logística' : isPt ? 'Industrial e Logística' : 'Industrial & Logistics'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">5.00% – 7.50%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative spread: modern bulk distribution modeled at 5.00%–6.25%; shallow-bay flex industrial modeled wider at 6.50%–7.50%.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学示意利差：现代化大型物流分拨仓通常按 5.00%–6.25% 建模；浅进深灵活工业厂房（Flex Industrial）通常按 6.50%–7.50% 建模。'
+                    : 'Illustrative spread: modern bulk distribution modeled at 5.00%–6.25%; shallow-bay flex industrial modeled wider at 6.50%–7.50%.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
                   {isZh ? 'Retail (商业零售中心)' : isEs ? 'Comercial / Retail' : isPt ? 'Varejo / Comercial' : 'Retail (Shopping Centers & Malls)'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">5.50% – 9.25%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative range: grocery-anchored neighborhood retail modeled tighter (5.50%–6.50%); unanchored strip centers modeled wider up to 9.25%.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学示意区间：大型生鲜超市主力店社区商业按 5.50%–6.50% 较紧区间建模；无主力店街铺商业（Unanchored Strip）风险溢价更高，常扩至 9.25%。'
+                    : 'Illustrative range: grocery-anchored neighborhood retail modeled tighter (5.50%–6.50%); unanchored strip centers modeled wider up to 9.25%.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
                   {isZh ? 'Office (办公楼宇)' : isEs ? 'Oficinas' : isPt ? 'Escritórios' : 'Office Buildings'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">5.75% – 11.25%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative bifurcated spread: trophy CBD assets modeled around 5.75%–7.50%; older suburban Class B/C modeled with higher TI/vacancy risk up to 11.25%.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学分化区间：核心 CBD 地标甲级写字楼常按 5.75%–7.50% 建模；郊区老旧乙丙级办公楼因装修补贴（TI）与高空置风险，常扩至 11.25%。'
+                    : 'Illustrative bifurcated spread: trophy CBD assets modeled around 5.75%–7.50%; older suburban Class B/C modeled with higher TI/vacancy risk up to 11.25%.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
                   {isZh ? 'Self-Storage (自存仓)' : isEs ? 'Autoalmacenamiento (Self-Storage)' : isPt ? 'Autoarmazenamento (Self-Storage)' : 'Self-Storage Facilities'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">5.00% – 9.00%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative spread: climate-controlled multi-story modeled at 5.00%–6.00%; tertiary drive-up facilities modeled at 7.00%–9.00%.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学示意利差：多层恒温自存仓通常按 5.00%–6.00% 建模；三线市场平层驶入式自存仓（Drive-Up）常按 7.00%–9.00% 建模。'
+                    : 'Illustrative spread: climate-controlled multi-story modeled at 5.00%–6.00%; tertiary drive-up facilities modeled at 7.00%–9.00%.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
                   {isZh ? 'Hotel & Hospitality (酒店)' : isEs ? 'Hotelería y Hospitalidad' : isPt ? 'Hotelaria e Hospitalidade' : 'Hotel & Hospitality'}
                 </td>
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">6.50% – 11.50%</td>
-                <td className="py-3 px-4 text-xs text-slate-600">Hypothetical Modeling Example</td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Illustrative spread: full-service luxury modeled at 6.50%–7.50%; economy limited-service modeled up to 11.50% reflecting higher operating volatility.</td>
+                <td className="py-3 px-4 text-xs text-slate-600">{isZh ? '教学假设示例' : 'Hypothetical Modeling Example'}</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '教学示意利差：全服务豪华酒店常按 6.50%–7.50% 建模；经济型有限服务酒店因经营波动性更高，常扩至 11.50%。'
+                    : 'Illustrative spread: full-service luxury modeled at 6.50%–7.50%; economy limited-service modeled up to 11.50% reflecting higher operating volatility.'}
+                </td>
               </tr>
               <tr className="hover:bg-slate-50/80 transition-colors">
                 <td className="py-3 px-4 font-bold text-slate-900">
@@ -358,10 +388,14 @@ export default async function CapRateBenchmarksGuidePage({ params }: PageProps) 
                 <td className="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap bg-emerald-50/40">6.69% – 8.00%</td>
                 <td className="py-3 px-4 text-xs text-slate-600">
                   <a href="https://www.bouldergroup.com/blog/single-tenant-net-lease-cap-rates-rise-in-q3-2026/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-semibold">
-                    The Boulder Group Q3 2026 Report (Oct 7, 2026)
+                    {isZh ? 'The Boulder Group 2026 Q3 研报（2026-10-07）' : 'The Boulder Group Q3 2026 Report (Oct 7, 2026)'}
                   </a>
                 </td>
-                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">Published Q3 2026 single-tenant net lease composite average is 6.92% (Retail 6.69%, Industrial 7.28%, Office 8.00%).</td>
+                <td className="py-3 px-4 text-slate-600 leading-relaxed text-xs">
+                  {isZh
+                    ? '公开统计：2026 年三季度全美单租户净租赁综合均值为 6.92%（零售 6.69%、工业 7.28%、办公 8.00%）。'
+                    : 'Published Q3 2026 single-tenant net lease composite average is 6.92% (Retail 6.69%, Industrial 7.28%, Office 8.00%).'}
+                </td>
               </tr>
             </tbody>
           </table>

@@ -644,7 +644,7 @@ export function FreeRentalPropertyCalculator({ locale }: Props) {
                 ? 'Sin registro obligatorio, sin tarjeta de crédito y sin muros de pago. Todos los cálculos se ejecutan localmente en su navegador para garantizar privacidad instantánea.'
                 : isPt
                 ? 'Sem necessidade de cadastro, sem cartão de crédito e sem bloqueios pagos. Todos os cálculos são executados localmente no seu navegador para total privacidade.'
-                : 'Zero sign-up required, zero credit card prompts, and zero artificial paywalls. All calculations execute locally inside your browser for instant privacy and zero data leakage.'}
+                : 'Zero sign-up required, zero credit card prompts, and zero artificial paywalls. All financial calculations execute locally inside your browser — your property inputs stay on your device and are never uploaded to our servers.'}
             </p>
           </div>
         </div>

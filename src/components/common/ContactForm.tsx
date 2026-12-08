@@ -34,6 +34,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'A confirmation has been prepared. If you prefer to send additional attachments or files, feel free to email directly at ',
     sendAnother: 'Send Another Message',
     errorRequired: 'Please complete all required fields.',
+    openMailApp: 'Open in Mail App',
+    mailGreeting: 'Hello Peter,',
   },
   zh: {
     title: '直接向开发者留言',
@@ -41,7 +43,7 @@ const FORM_STRINGS = {
     nameLabel: '您的姓名',
     namePlaceholder: '例如：张先生 / 李女士',
     emailLabel: '电子邮箱',
-    emailPlaceholder: 'you@domain.com',
+    emailPlaceholder: '例如：name@example.com',
     topicLabel: '咨询类别',
     topics: [
       '计算公式与数学逻辑疑问',
@@ -59,6 +61,8 @@ const FORM_STRINGS = {
     mailtoNotice: '如需补充测算表格附件或详细截图，也可直接发信至 ',
     sendAnother: '发送另一条留言',
     errorRequired: '请完整填写所有必填项。',
+    openMailApp: '在邮件客户端打开',
+    mailGreeting: 'Peter 您好，',
   },
   es: {
     title: 'Enviar Mensaje Directo a Peter',
@@ -84,6 +88,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'Si necesita adjuntar archivos o capturas, también puede escribir directamente a ',
     sendAnother: 'Enviar Otro Mensaje',
     errorRequired: 'Por favor complete todos los campos obligatorios.',
+    openMailApp: 'Abrir en App de Correo',
+    mailGreeting: 'Hola Peter,',
   },
   pt: {
     title: 'Enviar Mensagem Direta a Peter',
@@ -109,6 +115,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'Caso precise anexar planilhas ou imagens, você também pode enviar diretamente para ',
     sendAnother: 'Enviar Outra Mensagem',
     errorRequired: 'Por favor, preencha todos os campos obrigatórios.',
+    openMailApp: 'Abrir no App de E-mail',
+    mailGreeting: 'Olá Peter,',
   },
 };
 
@@ -281,12 +289,12 @@ export function ContactForm({ locale }: ContactFormProps) {
           type="button"
           onClick={() => {
             const addr = ['hello', 'crecalculators.com'].join('@');
-            window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || 'Hello Peter,')}`;
+            window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || t.mailGreeting)}`;
           }}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
         >
           <Mail className="w-3.5 h-3.5 text-slate-500" />
-          <span>Open in Mail App</span>
+          <span>{t.openMailApp}</span>
         </button>
       </div>
     </form>

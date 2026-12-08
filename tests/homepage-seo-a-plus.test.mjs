@@ -245,4 +245,167 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
     const notFoundHtml = fs.readFileSync(path.join(outDir, '404.html'), 'utf8');
     assert.ok(!notFoundHtml.includes('/_not-found/'), '404.html must not contain broken /_not-found/ links');
   });
+
+  await t.test('9. Multi-locale AdSense readiness: zero EN body fallback or /en/ links on /zh/, and DISABLED_INDEX_LOCALES isolates /es/ and /pt/', () => {
+    // 9a. Sitemap must exclude disabled locales (es, pt) and retain en + zh (122 URLs)
+    const sitemapXml = fs.readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8');
+    const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert.strictEqual(sitemapLocs.length, 122, `Expected 122 sitemap URLs (en + zh), got ${sitemapLocs.length}`);
+    assert.ok(!sitemapLocs.some((u) => u.includes('/es/') || u.includes('/pt/')), 'sitemap.xml must exclude /es/ and /pt/ while DISABLED_INDEX_LOCALES includes them');
+
+    // 9b. Every /es/ and /pt/ page must emit noindex, follow and zero hreflang alternates
+    function walkHtml(dir) {
+      const files = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) files.push(...walkHtml(full));
+        else if (entry.name.endsWith('.html')) files.push(full);
+      }
+      return files;
+    }
+
+    for (const disabledLoc of ['es', 'pt']) {
+      const htmlFiles = walkHtml(path.join(outDir, disabledLoc));
+      assert.ok(htmlFiles.length >= 60, `Expected >= 60 built /${disabledLoc}/ pages`);
+      for (const file of htmlFiles) {
+        const html = fs.readFileSync(file, 'utf8');
+        assert.match(
+          html,
+          /<meta\s+name="robots"\s+content="noindex,\s*follow"\s*\/?>/i,
+          `${path.relative(outDir, file)} must emit noindex, follow`
+        );
+        assert.ok(
+          !/rel="alternate"\s+hreflang="/i.test(html),
+          `${path.relative(outDir, file)} (noindex) must not emit hreflang alternates`
+        );
+      }
+    }
+
+    // 9c. Active /en/ and /zh/ core pages must omit es/pt hreflang and keep en-US + zh-Hans + x-default
+    for (const samplePath of ['en/index.html', 'zh/index.html', 'en/calculators/dscr/index.html', 'zh/calculators/dscr/index.html']) {
+      const html = fs.readFileSync(path.join(outDir, samplePath), 'utf8');
+      assert.ok(html.includes('hrefLang="en-US"') || html.includes('hreflang="en-US"'), `${samplePath} must include en-US hreflang`);
+      assert.ok(html.includes('hrefLang="zh-Hans"') || html.includes('hreflang="zh-Hans"'), `${samplePath} must include zh-Hans hreflang`);
+      assert.ok(html.includes('hrefLang="x-default"') || html.includes('hreflang="x-default"'), `${samplePath} must include x-default hreflang`);
+      assert.ok(!/hreflang="es"/i.test(html) && !/hreflang="pt"/i.test(html), `${samplePath} must not emit disabled es/pt hreflang`);
+    }
+
+    // 9d. Every /zh/ page must have ZERO /en/ links inside <main> and zero untranslated English paragraphs
+    const zhFiles = walkHtml(path.join(outDir, 'zh'));
+    const enStopwords = new Set([
+      'the', 'and', 'for', 'with', 'that', 'this', 'from', 'your', 'you', 'are', 'is',
+      'to', 'of', 'in', 'on', 'or', 'not', 'can', 'will', 'how', 'what', 'when', 'if',
+      'does', 'have', 'should', 'would', 'could', 'their', 'they', 'which', 'where',
+    ]);
+    for (const file of zhFiles) {
+      const rel = path.relative(outDir, file);
+      const html = fs.readFileSync(file, 'utf8');
+      const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+      const mainHtml = mainMatch ? mainMatch[1] : html;
+      const enLinks = mainHtml.match(/href="(?:https:\/\/crecalculators\.com)?\/en\/[^"]+"/g) || [];
+      assert.strictEqual(
+        enLinks.length,
+        0,
+        `${rel} contains /en/ internal link(s) inside <main>: ${enLinks.join(', ')}`
+      );
+
+      // Check for untranslated English sentences (>= 8 words, mostly English with >= 3 English stopwords)
+      const cleaned = mainHtml
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+      const chunks = cleaned.split(/<[^>]+>/).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      for (const chunk of chunks) {
+        const cjkCount = (chunk.match(/[\u4e00-\u9fff]/g) || []).length;
+        const words = chunk.match(/[A-Za-z][A-Za-z'-]*/g) || [];
+        if (words.length >= 8 && cjkCount < words.length) {
+          const stopHits = words.filter((w) => enStopwords.has(w.toLowerCase())).length;
+          // Exclude official English citation titles (e.g., America Mortgages guide title on noindex legacy page)
+          if (stopHits >= 3 && !chunk.includes('America Mortgages') && !chunk.includes('Freddie Mac') && !chunk.includes('The Boulder Group')) {
+            assert.fail(`${rel} contains untranslated English sentence: "${chunk.slice(0, 120)}"`);
+          }
+        }
+      }
+    }
+
+    // 9e. Specific regression check on previously mixed /zh/ pages & UI remnants
+    const zhDscrStress = fs.readFileSync(path.join(outDir, 'zh/guides/dscr-calculator-excel-template-and-lender-stress-test/index.html'), 'utf8');
+    assert.ok(!zhDscrStress.includes('To see how quickly a conforming deal'), 'zh DSCR stress guide must be fully translated');
+    assert.ok(!zhDscrStress.includes('Three T-12 Haircuts'), 'zh DSCR stress guide section 3 must be translated');
+
+    const zhContact = fs.readFileSync(path.join(outDir, 'zh/contact/index.html'), 'utf8');
+    assert.ok(!zhContact.includes('>Open in Mail App<'), 'zh ContactForm must localize Open in Mail App');
+    assert.ok(!zhContact.includes('>Verified<'), 'zh Contact page must localize Verified badge');
+
+    const zhAuthors = fs.readFileSync(path.join(outDir, 'zh/authors/index.html'), 'utf8');
+    assert.ok(zhAuthors.includes('noindex'), 'zh/authors/ must accurately disclose temporary noindex status of es/pt');
+    const enEditorial = fs.readFileSync(path.join(outDir, 'en/editorial/index.html'), 'utf8');
+    assert.ok(enEditorial.includes('English (en) and Simplified Chinese (zh) are our currently indexed'), 'en/editorial/ must align indexed-locale disclosure');
+  });
+
+  await t.test('10. AdSense Privacy Policy, GDPR/CCPA disclosures, consistent client-side microcopy, robots.txt & ads.txt', () => {
+    const sitemapXml = fs.readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8');
+
+    // 10a. /en/privacy/ and /zh/privacy/ are indexable, in sitemap, linked in footer, with clickable opt-out URLs
+    for (const loc of ['en', 'zh']) {
+      assert.ok(sitemapXml.includes(`<loc>https://crecalculators.com/${loc}/privacy/</loc>`), `sitemap.xml must include /${loc}/privacy/`);
+
+      const privHtml = fs.readFileSync(path.join(outDir, loc, 'privacy/index.html'), 'utf8');
+      assert.ok(!/name="robots"[^>]*noindex/i.test(privHtml), `/${loc}/privacy/ must NOT be noindex`);
+      assert.ok(privHtml.includes('Google AdSense'), `/${loc}/privacy/ must disclose Google AdSense`);
+      assert.ok(privHtml.includes('href="https://adssettings.google.com"'), `/${loc}/privacy/ must have clickable Google Ads Settings opt-out link`);
+      assert.ok(privHtml.includes('href="https://www.aboutads.info/choices/"'), `/${loc}/privacy/ must have clickable aboutads.info/choices/ opt-out link`);
+      assert.ok(privHtml.includes('GDPR') && privHtml.includes('CCPA'), `/${loc}/privacy/ must disclose GDPR and CCPA rights`);
+      assert.ok(privHtml.includes('googlefc.showRevocationMessage'), `/${loc}/privacy/ footer must expose Cookie Settings revocation trigger`);
+
+      // Footer entry check from homepage
+      const homeHtml = fs.readFileSync(path.join(outDir, loc, 'index.html'), 'utf8');
+      const footer = (homeHtml.match(/<footer\b[\s\S]*?<\/footer>/i) || [''])[0];
+      assert.ok(footer.includes(`href="/${loc}/privacy/"`), `/${loc}/ footer must link to /${loc}/privacy/`);
+    }
+
+    // 10b. Zero contradictory "No Data Collected" / "zero data tracking" microcopy across all built EN/ZH HTML
+    const forbiddenMicrocopy = [
+      'No Data Collected or Transmitted',
+      'No Data Collected',
+      'zero data tracking',
+      '不收集或传输任何数据',
+      '不收集任何数据',
+      '无网络数据跟踪',
+    ];
+    function walkHtml(dir) {
+      const files = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) files.push(...walkHtml(full));
+        else if (entry.name.endsWith('.html')) files.push(full);
+      }
+      return files;
+    }
+    for (const loc of ['en', 'zh']) {
+      for (const file of walkHtml(path.join(outDir, loc))) {
+        const html = fs.readFileSync(file, 'utf8');
+        for (const phrase of forbiddenMicrocopy) {
+          assert.ok(
+            !html.includes(phrase),
+            `${path.relative(outDir, file)} must not contain contradictory microcopy "${phrase}"`
+          );
+        }
+      }
+    }
+
+    // 10c. robots.txt allows Googlebot / Mediapartners-Google / Google-Display-Ads-Bot and declares sitemap
+    const robotsTxt = fs.readFileSync(path.join(outDir, 'robots.txt'), 'utf8');
+    assert.match(robotsTxt, /User-Agent:\s*\*/i, 'robots.txt must target *');
+    assert.match(robotsTxt, /Allow:\s*\//i, 'robots.txt must allow /');
+    assert.ok(!/Disallow:\s*\//i.test(robotsTxt), 'robots.txt must not disallow / or Google ads bots');
+    assert.ok(robotsTxt.includes('Sitemap: https://crecalculators.com/sitemap.xml'), 'robots.txt must declare sitemap URL');
+
+    // 10d. ads.txt exists in out/ with real Publisher ID matching meta google-adsense-account
+    const adsTxt = fs.readFileSync(path.join(outDir, 'ads.txt'), 'utf8').trim();
+    assert.strictEqual(
+      adsTxt,
+      'google.com, pub-5365178989588106, DIRECT, f08c47fec0942fa0',
+      'out/ads.txt must declare verified Google AdSense publisher entry'
+    );
+  });
 });

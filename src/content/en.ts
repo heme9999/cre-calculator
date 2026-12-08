@@ -472,7 +472,7 @@ export const enContent: LocaleContent = {
     faqs: [
       {
         question: 'Why is this rental property calculator completely free with no registration?',
-        answer: 'Most real estate software requires an email address or puts multi-family underwriting behind a subscription paywall. We believe basic financial literacy and accurate commercial underwriting math should be openly accessible to every investor, broker, and underwriter. All calculations execute locally inside your browser with zero data tracking.',
+        answer: 'Most real estate software requires an email address or puts multi-family underwriting behind a subscription paywall. We believe basic financial literacy and accurate commercial underwriting math should be openly accessible to every investor, broker, and underwriter. All financial calculations execute 100% locally inside your browser so your underwriting inputs stay on your device and are never uploaded to our servers.',
       },
       {
         question: 'What is the difference between Cap Rate and Cash-on-Cash Return?',

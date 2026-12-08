@@ -67,7 +67,7 @@ export function CalculatorActionBar({
   return (
     <div
       role="toolbar"
-      aria-label="Calculator actions"
+      aria-label={isZh ? '计算器操作栏' : isEs ? 'Acciones de la calculadora' : isPt ? 'Ações da calculadora' : 'Calculator actions'}
       data-testid="calculator-action-bar"
       className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs"
     >

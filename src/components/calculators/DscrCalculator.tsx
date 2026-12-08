@@ -320,10 +320,10 @@ export function DscrCalculator({ locale }: Props) {
   }
 
   const serviceUnavailableNote = {
-    en: 'crecalculators.com operates strictly as an independent analysis toolkit. All DSCR sizing and debt calculations run 100% locally in your browser. We never broker mortgages or share borrower data.',
-    zh: 'crecalculators.com 恪守独立第三方工具原则。所有 DSCR 试算与借贷能力测算均 100% 在您的本地浏览器运行，不从事贷款中介业务，亦不收集或向外分享您的交易参数。',
-    es: 'crecalculators.com opera estrictamente como una herramienta analítica independiente. Todos los cálculos se ejecutan 100% en su navegador. No intermediamos préstamos ni compartimos datos con terceros.',
-    pt: 'O crecalculators.com opera exclusivamente como um conjunto de ferramentas analíticas independentes. Todos os cálculos rodam 100% no seu navegador. Não intermediamos empréstimos nem compartilhamos dados.',
+    en: 'crecalculators.com operates strictly as an independent analysis toolkit. All DSCR sizing and debt calculations run 100% locally in your browser — your financial inputs stay on your device and are never uploaded to our servers or shared with lenders.',
+    zh: 'crecalculators.com 恪守独立第三方工具原则。所有 DSCR 试算与借贷能力测算均 100% 在您的浏览器本地运行，不从事贷款中介业务，您的财务测算参数绝不上传至服务器或分享给放贷机构。',
+    es: 'crecalculators.com opera estrictamente como una herramienta analítica independiente. Todos los cálculos financieros se ejecutan 100% en su navegador y sus cifras nunca se suben a nuestros servidores ni se comparten con prestamistas.',
+    pt: 'O crecalculators.com opera exclusivamente como um conjunto de ferramentas analíticas independentes. Todos os cálculos financeiros rodam 100% no seu navegador e seus números nunca são enviados aos nossos servidores nem compartilhados com credores.',
   }[locale as 'en' | 'zh' | 'es' | 'pt'] || 'crecalculators.com operates strictly as an independent analysis toolkit. All DSCR sizing and debt calculations run 100% locally in your browser.';
 
   const dealAnalyzerCtaLabel = {

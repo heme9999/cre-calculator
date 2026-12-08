@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/constants';
+import { SITE_URL, isIndexDisabledLocale, Locale } from '@/lib/constants';
 
 export const dynamic = 'force-static';
 
@@ -365,7 +365,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${SITE_URL}/pt/authors/`,
   ];
 
-  return approvedUrls.map((url) => ({
+  // Filter out locales currently listed in DISABLED_INDEX_LOCALES so noindex pages never appear in sitemap.xml
+  const indexableUrls = approvedUrls.filter((url) => {
+    const match = url.match(/^https?:\/\/[^/]+\/(en|zh|es|pt)\//);
+    if (!match) return true;
+    return !isIndexDisabledLocale(match[1] as Locale);
+  });
+
+  return indexableUrls.map((url) => ({
     url,
     lastModified: getLastModified(url),
   }));

@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { SITE_URL } from '@/lib/constants';
+import { SITE_URL, isIndexDisabledLocale } from '@/lib/constants';
 
 interface SeoMetadataOptions {
   path: string; // e.g. "calculators/cap-rate" or "" for home
@@ -147,16 +147,17 @@ export function buildSeoMetadata({
   else if (locale === 'pt') currentUrl = ptUrl;
 
   const ogImage = getOgImageInfo(cleanPath, locale, title);
+  const effectiveNoindex = noindex || isIndexDisabledLocale(locale);
 
-  // Build hreflang alternates
+  // Build hreflang alternates (only for indexable locales; omitted on noindex pages)
   const languages: Record<string, string> = {};
 
-  if (!noindex) {
+  if (!effectiveNoindex) {
     if (MULTILINGUAL_CORE_ROUTES.has(cleanPath)) {
-      languages['en-US'] = enUrl;
-      languages['zh-Hans'] = zhUrl;
-      languages['es'] = esUrl;
-      languages['pt'] = ptUrl;
+      if (!isIndexDisabledLocale('en')) languages['en-US'] = enUrl;
+      if (!isIndexDisabledLocale('zh')) languages['zh-Hans'] = zhUrl;
+      if (!isIndexDisabledLocale('es')) languages['es'] = esUrl;
+      if (!isIndexDisabledLocale('pt')) languages['pt'] = ptUrl;
       languages['x-default'] = enUrl;
     } else {
       // English-only indexable page
@@ -208,7 +209,7 @@ export function buildSeoMetadata({
     },
   };
 
-  if (noindex) {
+  if (effectiveNoindex) {
     metadata.robots = {
       index: false,
       follow: true,

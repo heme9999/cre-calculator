@@ -35,7 +35,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
         'I built crecalculators.com because checking a commercial real estate deal shouldn\'t require an unwieldy spreadsheet or a paid subscription service. Every tool on this site executes purely client-side on your machine — zero sign-up, zero accounts, and zero financial data sent to remote servers.',
       standardsTitle: 'Editorial & Mathematical Verification Standards',
       standardsPoints: [
-        'Client-side computation: all formulas execute in real-time JavaScript without remote API latency or data tracking.',
+        'Client-side computation: all formulas execute in real-time JavaScript on your device so your financial inputs are never uploaded to our servers.',
         'Documented formulas: every metric shows its exact mathematical formula, definitions, and worked examples.',
         'Market benchmarks: typical underwriting thresholds (such as 1.25x DSCR or 85% BER) are clearly labeled as standard guidelines, not guaranteed lender commitments.',
       ],
@@ -86,7 +86,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
         '创办 crecalculators.com 的初衷，是让商业地产投资分析不再依赖复杂的 Excel 模板或昂贵的收费软件。全站所有计算器均在您的浏览器本地实时运行——无需注册、无需登录，绝不将您的交易数据上传至任何服务器。公式全程公开透明，所有算例均经过严格数学验算，阈值范围与美国商业银行主流承销惯例保持一致。',
       standardsTitle: '编辑标准与数学验算流程',
       standardsPoints: [
-        '浏览器端本地计算：所有模型均通过前端 JavaScript 执行，无延迟，无网络数据跟踪。',
+        '浏览器端本地计算：所有公式均在浏览器前端实时执行，您的财务测算输入仅在本地运行，绝不上传至服务器。',
         '公式与定义公开：所有指标均展示计算公式、变量定义与完整步骤推导。',
         '客观市场阈值：标示常见贷方指标区间（如 1.25x DSCR 或 85% BER 阈值），注明仅作行业惯例参考，非放贷承诺。',
       ],
@@ -137,7 +137,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
         'Construí crecalculators.com porque evaluar una inversión inmobiliaria comercial no debería requerir complejas hojas de cálculo ni suscripciones de pago. Cada calculadora se ejecuta íntegramente en su navegador: sin registros, sin cuentas de usuario y sin enviar datos financieros a servidores externos.',
       standardsTitle: 'Normas Editoriales y Proceso de Verificación Matemática',
       standardsPoints: [
-        'Cálculo en el cliente: las fórmulas se procesan instantáneamente en JavaScript local, sin latencia ni seguimiento.',
+        'Cálculo en el cliente: todas las fórmulas se ejecutan localmente en su navegador para que sus cifras financieras nunca se suban a nuestros servidores.',
         'Transparencia matemática: cada métrica documenta su fórmula analítica, variables y ejemplos prácticos.',
         'Parámetros del mercado: los rangos típicos de entidades financieras (como 1.25x DSCR) se identifican como normas habituales, no garantías.',
       ],
@@ -188,7 +188,7 @@ export const HOME_SECTIONS: Record<string, HomeSectionsData> = {
         'Desenvolvi o crecalculators.com porque a avaliação de um imóvel comercial não deveria exigir planilhas complicadas ou assinaturas mensais caras. Cada calculadora executa inteiramente no seu navegador — sem cadastro, sem contas e sem envio de dados a servidores remotos.',
       standardsTitle: 'Padrões Editoriais e Verificação Numérica',
       standardsPoints: [
-        'Execução local: todo o processamento financeiro roda diretamente no navegador via JavaScript sem latência ou rastreamento.',
+        'Execução local: todas as fórmulas rodam localmente no navegador para que seus dados financeiros nunca sejam enviados aos nossos servidores.',
         'Metodologia aberta: fórmulas matemáticas, definições de variáveis e cálculos práticos documentados passo a passo.',
         'Parâmetros de mercado: índices de referência bancários (como 1,25x DSCR ou 85% BER) são apresentados como parâmetros indicativos.',
       ],

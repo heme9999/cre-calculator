@@ -5,6 +5,22 @@ export const GA_MEASUREMENT_ID =
 export const LOCALES = ['en', 'zh', 'es', 'pt'] as const;
 export type Locale = (typeof LOCALES)[number];
 
+/**
+ * Toggleable list of locales temporarily excluded from search indexing.
+ * Locales listed here emit `<meta name="robots" content="noindex, follow">`
+ * and are omitted from `sitemap.xml` and `hreflang` alternates while
+ * full-text editorial localization review is in progress.
+ */
+export const DISABLED_INDEX_LOCALES: readonly Locale[] = ['es', 'pt'];
+
+export function isIndexDisabledLocale(locale: Locale): boolean {
+  return DISABLED_INDEX_LOCALES.includes(locale);
+}
+
+export const INDEXABLE_LOCALES: readonly Locale[] = LOCALES.filter(
+  (locale) => !isIndexDisabledLocale(locale)
+);
+
 export const DEFAULT_LOCALE: Locale = 'en';
 
 export function resolveLocale(raw: string | undefined): Locale {
