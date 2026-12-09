@@ -337,9 +337,24 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
     assert.ok(!zhContact.includes('>Verified<'), 'zh Contact page must localize Verified badge');
 
     const zhAuthors = fs.readFileSync(path.join(outDir, 'zh/authors/index.html'), 'utf8');
-    assert.ok(zhAuthors.includes('noindex'), 'zh/authors/ must accurately disclose temporary noindex status of es/pt');
+    const enAuthors = fs.readFileSync(path.join(outDir, 'en/authors/index.html'), 'utf8');
     const enEditorial = fs.readFileSync(path.join(outDir, 'en/editorial/index.html'), 'utf8');
-    assert.ok(enEditorial.includes('English (en) and Simplified Chinese (zh) are our currently indexed'), 'en/editorial/ must align indexed-locale disclosure');
+    const zhEditorial = fs.readFileSync(path.join(outDir, 'zh/editorial/index.html'), 'utf8');
+    for (const [label, html] of [
+      ['en/authors', enAuthors],
+      ['zh/authors', zhAuthors],
+      ['en/editorial', enEditorial],
+      ['zh/editorial', zhEditorial],
+    ]) {
+      assert.ok(
+        !/Spanish|Portuguese|西班牙语|葡萄牙语/i.test(html),
+        `${label} must converge to bilingual EN/ZH and not claim Spanish/Portuguese support`
+      );
+    }
+    assert.ok(enAuthors.includes('English (en) and Simplified Chinese (zh)'), 'en/authors/ must state bilingual EN & ZH review');
+    assert.ok(zhAuthors.includes('英文（en）与简体中文（zh）'), 'zh/authors/ must state bilingual EN & ZH review');
+    assert.ok(enEditorial.includes('English (en) and Simplified Chinese (zh)'), 'en/editorial/ must state bilingual EN & ZH review');
+    assert.ok(zhEditorial.includes('英文（en）与简体中文（zh）'), 'zh/editorial/ must state bilingual EN & ZH review');
   });
 
   await t.test('10. AdSense Privacy Policy, GDPR/CCPA disclosures, consistent client-side microcopy, robots.txt & ads.txt', () => {
@@ -355,7 +370,8 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
       assert.ok(privHtml.includes('href="https://adssettings.google.com"'), `/${loc}/privacy/ must have clickable Google Ads Settings opt-out link`);
       assert.ok(privHtml.includes('href="https://www.aboutads.info/choices/"'), `/${loc}/privacy/ must have clickable aboutads.info/choices/ opt-out link`);
       assert.ok(privHtml.includes('GDPR') && privHtml.includes('CCPA'), `/${loc}/privacy/ must disclose GDPR and CCPA rights`);
-      assert.ok(privHtml.includes('googlefc.showRevocationMessage'), `/${loc}/privacy/ footer must expose Cookie Settings revocation trigger`);
+      assert.ok(privHtml.includes('data-cookie-settings-trigger="true"'), `/${loc}/privacy/ footer must render interactive Cookie Settings trigger button`);
+      assert.ok(!privHtml.includes('javascript:googlefc'), `/${loc}/privacy/ footer must not use dead javascript:googlefc pseudo-link`);
 
       // Footer entry check from homepage
       const homeHtml = fs.readFileSync(path.join(outDir, loc, 'index.html'), 'utf8');
@@ -453,5 +469,47 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
         }
       }
     }
+  });
+
+  await t.test('12. Pre-AdSense P0/P1 polish: 1031 ZH options, ZH sector pages, Cookie modal, Contact honesty & Deal Analyzer grammar', () => {
+    // 12a. /zh/calculators/1031-exchange/ must localize all <option> labels & effective tax rate line
+    const zh1031 = fs.readFileSync(path.join(outDir, 'zh/calculators/1031-exchange/index.html'), 'utf8');
+    for (const forbidden of [
+      'Single ($200k NIIT)',
+      'Married Filing Jointly ($250k NIIT)',
+      'Married Filing Separately ($125k NIIT)',
+      'Head of Household ($200k NIIT)',
+      'High Income Bracket',
+      'Low Income Exemption',
+      '% of realized gain',
+    ]) {
+      assert.ok(!zh1031.includes(forbidden), `/zh/calculators/1031-exchange/ must not contain English remnant "${forbidden}"`);
+    }
+    assert.ok(zh1031.includes('单身（$200k NIIT 起征点）'), '1031 ZH must localize Single option');
+    assert.ok(zh1031.includes('夫妻联合申报（$250k NIIT 起征点）'), '1031 ZH must localize Married Filing Jointly option');
+    assert.ok(zh1031.includes('占已变现利得的'), '1031 ZH must localize effective tax rate caption');
+
+    // 12b. 4 ZH sector Cap Rate pages must not contain "通用公式"
+    for (const slug of ['multifamily-cap-rate', 'industrial-cap-rate', 'nnn-lease-cap-rate', 'self-storage-cap-rate']) {
+      const zhHtml = fs.readFileSync(path.join(outDir, 'zh/calculators', slug, 'index.html'), 'utf8');
+      assert.ok(!zhHtml.includes('通用公式'), `/zh/calculators/${slug}/ must not mention 通用公式`);
+    }
+
+    // 12c. Deal Analyzer EN grammar fix
+    const enDealAnalyzer = fs.readFileSync(path.join(outDir, 'en/tools/deal-analyzer/index.html'), 'utf8');
+    assert.ok(
+      !enDealAnalyzer.includes('>underwrite a commercial real estate deal<'),
+      '/en/tools/deal-analyzer/ must fix "comprehensive underwrite a commercial real estate deal" grammar'
+    );
+    assert.ok(
+      enDealAnalyzer.includes('commercial real estate deal underwriting'),
+      '/en/tools/deal-analyzer/ must render grammatical anchor text'
+    );
+
+    // 12d. PrivacyConsentButton supports both interactive modal and Google CMP hook
+    const consentSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/common/PrivacyConsentButton.tsx'), 'utf8');
+    assert.ok(consentSrc.includes('role="dialog"'), 'PrivacyConsentButton must provide interactive cookie preferences modal');
+    assert.ok(consentSrc.includes('showRevocationMessage'), 'PrivacyConsentButton must still support Google CMP revocation when available');
+    assert.ok(consentSrc.includes("window.gtag('consent', 'update'"), 'PrivacyConsentButton must update gtag consent state');
   });
 });

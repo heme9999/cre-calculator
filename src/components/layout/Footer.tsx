@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getContent } from '@/content';
 import { Building2, ShieldAlert } from 'lucide-react';
 import { getUiTranslations } from '@/lib/translations';
+import { Locale } from '@/lib/constants';
+import { PrivacyConsentButton } from '@/components/common/PrivacyConsentButton';
 
 interface FooterProps {
   locale: string;
@@ -232,11 +234,9 @@ export function Footer({ locale }: FooterProps) {
                   {t.footer.sitemapLink}
                 </a>
               </li>
-              <li
-                dangerouslySetInnerHTML={{
-                  __html: `<a href="javascript:googlefc.callbackQueue.push(googlefc.showRevocationMessage)" class="hover:text-emerald-400 transition-colors cursor-pointer">${t.footer.cookieSettings}</a>`,
-                }}
-              />
+              <li>
+                <PrivacyConsentButton locale={locale as Locale} label={t.footer.cookieSettings} />
+              </li>
             </ul>
           </div>
         </div>

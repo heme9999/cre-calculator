@@ -78,7 +78,7 @@ export default async function DealAnalyzerPage({ params }: PageProps) {
       step3Title: 'Step 3: Stress Testing',
       step3Desc1: 'The base case appears healthy, but what happens if vacancy rises to 10% and interest rates climb to 7.5%?',
       step3Desc2: 'Annual debt service climbs to $186,226, while NOI drops to $210,400. In this scenario, the DSCR plummets to 1.13x (which, depending on the specific loan agreement covenants, may trigger lender watchlists, cash sweeps, or technical default discussions), and the Cash-on-Cash Return shrinks to 3.20%. The Break-Even Ratio rises to 92.01% (with Break-Even Occupancy reaching 82.81%), pushing into the high-risk zone. This demonstrates why comprehensive ',
-      step3LinkUnderwrite: 'underwrite a commercial real estate deal',
+      step3LinkUnderwrite: 'commercial real estate deal underwriting',
       step3Desc3: ' must evaluate downside resilience across multiple scenarios.',
     },
     zh: {

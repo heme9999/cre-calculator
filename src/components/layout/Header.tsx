@@ -4,18 +4,25 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getContent } from '@/content';
+import { INDEXABLE_LOCALES } from '@/lib/constants';
 import { Building2, Globe, ChevronDown, Menu, X, Check, ArrowRight } from 'lucide-react';
 
 interface HeaderProps {
   locale: string;
 }
 
-const LANGUAGES = [
+const ALL_LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN' },
   { code: 'zh', label: '中文', short: '中' },
   { code: 'es', label: 'Español', short: 'ES' },
   { code: 'pt', label: 'Português', short: 'PT' },
 ] as const;
+
+// Only expose active indexed locales in the public language switcher UI.
+// Disabled locales (es/pt) remain reachable at HTTP 200 with noindex, follow for Googlebot de-indexing.
+const VISIBLE_LANGUAGES = ALL_LANGUAGES.filter((lang) =>
+  (INDEXABLE_LOCALES as readonly string[]).includes(lang.code)
+);
 
 export function Header({ locale }: HeaderProps) {
   const pathname = usePathname();
@@ -174,7 +181,7 @@ export function Header({ locale }: HeaderProps) {
     return newPath;
   }
 
-  const currentLang = LANGUAGES.find((l) => l.code === locale) || LANGUAGES[0];
+  const currentLang = ALL_LANGUAGES.find((l) => l.code === locale) || VISIBLE_LANGUAGES[0];
 
   const glossaryLabel = isZh ? '词汇表' : isEs ? 'Glosario' : isPt ? 'Glossário' : 'Glossary';
   const guidesLabel = isZh ? '指南' : isEs ? 'Guías' : isPt ? 'Guias' : 'Guides';
@@ -255,43 +262,43 @@ export function Header({ locale }: HeaderProps) {
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${calcMenuOpen ? 'rotate-180 text-emerald-400' : 'text-slate-400'}`} />
             </button>
 
-            <div
-              id="calculators-navigation"
-              className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[620px] max-w-[92vw] bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_16px_48px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/70 p-4 grid grid-cols-3 gap-4 origin-top transition-[opacity,transform] duration-180 ease-out ${calcMenuOpen ? 'opacity-100 scale-100 visible pointer-events-auto' : 'opacity-0 scale-95 invisible pointer-events-none'}`}
-            >
-              {calculatorGroups.map((group) => (
-                <section key={group.title} className="space-y-1.5">
-                  <p className="px-2.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400/90">
-                    {group.title}
-                  </p>
-                  <ul className="space-y-0.5">
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          tabIndex={calcMenuOpen ? undefined : -1}
-                          onClick={() => setCalcMenuOpen(false)}
-                          className="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-emerald-300 hover:bg-slate-800/80 active:scale-[0.98] transition-[background-color,color,transform] duration-120 ease-out outline-none"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+            {calcMenuOpen && (
+              <div
+                id="calculators-navigation"
+                className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[620px] max-w-[92vw] bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_16px_48px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/70 p-4 grid grid-cols-3 gap-4 origin-top"
+              >
+                {calculatorGroups.map((group) => (
+                  <section key={group.title} className="space-y-1.5">
+                    <p className="px-2.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400/90">
+                      {group.title}
+                    </p>
+                    <ul className="space-y-0.5">
+                      {group.items.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setCalcMenuOpen(false)}
+                            className="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-emerald-300 hover:bg-slate-800/80 active:scale-[0.98] transition-[background-color,color,transform] duration-120 ease-out outline-none"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+                <section className="col-span-3 pt-2.5 mt-1 border-t border-slate-800 flex items-center justify-end">
+                  <Link
+                    href={`/${locale}/calculators/`}
+                    onClick={() => setCalcMenuOpen(false)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors outline-none"
+                  >
+                    <span>{allCalculatorsLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </section>
-              ))}
-              <section className="col-span-3 pt-2.5 mt-1 border-t border-slate-800 flex items-center justify-end">
-                <Link
-                  href={`/${locale}/calculators/`}
-                  tabIndex={calcMenuOpen ? undefined : -1}
-                  onClick={() => setCalcMenuOpen(false)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors outline-none"
-                >
-                  <span>{allCalculatorsLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </section>
-            </div>
+              </div>
+            )}
           </div>
 
           {/* 2. Deal Analyzer */}
@@ -339,22 +346,23 @@ export function Header({ locale }: HeaderProps) {
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${aboutMenuOpen ? 'rotate-180 text-emerald-400' : 'text-slate-400'}`} />
             </button>
 
-            <div
-              id="about-navigation"
-              className={`absolute top-full right-0 mt-1 w-48 bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/70 p-1.5 flex flex-col origin-top-right transition-[opacity,transform] duration-150 ease-out ${aboutMenuOpen ? 'opacity-100 scale-100 visible pointer-events-auto' : 'opacity-0 scale-95 invisible pointer-events-none'}`}
-            >
-              {aboutItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  tabIndex={aboutMenuOpen ? undefined : -1}
-                  onClick={() => setAboutMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-emerald-300 hover:bg-slate-800/80 active:scale-[0.98] transition-[background-color,color,transform] duration-120 ease-out outline-none"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+            {aboutMenuOpen && (
+              <div
+                id="about-navigation"
+                className="absolute top-full right-0 mt-1 w-48 bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/70 p-1.5 flex flex-col origin-top-right"
+              >
+                {aboutItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setAboutMenuOpen(false)}
+                    className="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-emerald-300 hover:bg-slate-800/80 active:scale-[0.98] transition-[background-color,color,transform] duration-120 ease-out outline-none"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </nav>
 
@@ -381,32 +389,31 @@ export function Header({ locale }: HeaderProps) {
               <ChevronDown className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${langMenuOpen ? 'rotate-180 text-emerald-400' : ''}`} />
             </button>
 
-            <div
-              id="languages-navigation"
-              className={`absolute top-full right-0 mt-2 w-40 bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/80 p-1.5 flex flex-col origin-top-right transition-[opacity,transform] duration-150 ease-out z-50 ${
-                langMenuOpen ? 'opacity-100 scale-100 visible pointer-events-auto' : 'opacity-0 scale-95 invisible pointer-events-none'
-              }`}
-            >
-              {LANGUAGES.map((lang) => {
-                const isSelected = lang.code === locale;
-                return (
-                  <Link
-                    key={lang.code}
-                    href={getLocalizedPath(lang.code)}
-                    tabIndex={langMenuOpen ? undefined : -1}
-                    onClick={() => setLangMenuOpen(false)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors outline-none ${
-                      isSelected
-                        ? 'bg-emerald-500/20 text-emerald-300 font-bold'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                    }`}
-                  >
-                    <span>{lang.label}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400" />}
-                  </Link>
-                );
-              })}
-            </div>
+            {langMenuOpen && (
+              <div
+                id="languages-navigation"
+                className="absolute top-full right-0 mt-2 w-40 bg-slate-900/98 backdrop-blur-xl rounded-2xl shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)] border border-slate-700/80 p-1.5 flex flex-col origin-top-right z-50"
+              >
+                {VISIBLE_LANGUAGES.map((lang) => {
+                  const isSelected = lang.code === locale;
+                  return (
+                    <Link
+                      key={lang.code}
+                      href={getLocalizedPath(lang.code)}
+                      onClick={() => setLangMenuOpen(false)}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors outline-none ${
+                        isSelected
+                          ? 'bg-emerald-500/20 text-emerald-300 font-bold'
+                          : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                      }`}
+                    >
+                      <span>{lang.label}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400" />}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -431,7 +438,7 @@ export function Header({ locale }: HeaderProps) {
         >
           {/* Mobile Language Switcher Row */}
           <div className="flex items-center gap-1.5 p-1 bg-slate-800/80 rounded-xl border border-slate-700/80">
-            {LANGUAGES.map((lang) => {
+            {VISIBLE_LANGUAGES.map((lang) => {
               const isSelected = lang.code === locale;
               return (
                 <Link
@@ -442,7 +449,7 @@ export function Header({ locale }: HeaderProps) {
                     isSelected ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {lang.short}
+                  {lang.label}
                 </Link>
               );
             })}

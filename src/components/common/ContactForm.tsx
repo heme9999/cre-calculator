@@ -34,6 +34,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'A confirmation has been prepared. If you prefer to send additional attachments or files, feel free to email directly at ',
     sendAnother: 'Send Another Message',
     errorRequired: 'Please complete all required fields.',
+    errorNetwork: 'Online submission could not reach the mail relay right now. Please click "Open in Mail App" or email hello@crecalculators.com directly.',
+    deliveryNote: 'Online form submits directly via HTTPS (no local mail client required). You can also open your default mail app or email hello@crecalculators.com directly.',
     openMailApp: 'Open in Mail App',
     mailGreeting: 'Hello Peter,',
   },
@@ -61,6 +63,8 @@ const FORM_STRINGS = {
     mailtoNotice: '如需补充测算表格附件或详细截图，也可直接发信至 ',
     sendAnother: '发送另一条留言',
     errorRequired: '请完整填写所有必填项。',
+    errorNetwork: '当前网络环境下在线表单暂未连通，请点击“在邮件客户端打开”或直接发邮件至 hello@crecalculators.com。',
+    deliveryNote: '点击“直接提交留言”将通过 HTTPS 在线投递（无需本地邮件客户端）；若需附带文件，也可点击右侧唤起默认邮件客户端或直接致信 hello@crecalculators.com。',
     openMailApp: '在邮件客户端打开',
     mailGreeting: 'Peter 您好，',
   },
@@ -88,6 +92,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'Si necesita adjuntar archivos o capturas, también puede escribir directamente a ',
     sendAnother: 'Enviar Otro Mensaje',
     errorRequired: 'Por favor complete todos los campos obligatorios.',
+    errorNetwork: 'No se pudo completar el envío en línea en este momento. Use "Abrir en App de Correo" o escriba directamente a hello@crecalculators.com.',
+    deliveryNote: 'El formulario envía su mensaje directamente en línea (no requiere app de correo local), o puede escribir directamente a hello@crecalculators.com.',
     openMailApp: 'Abrir en App de Correo',
     mailGreeting: 'Hola Peter,',
   },
@@ -115,6 +121,8 @@ const FORM_STRINGS = {
     mailtoNotice: 'Caso precise anexar planilhas ou imagens, você também pode enviar diretamente para ',
     sendAnother: 'Enviar Outra Mensagem',
     errorRequired: 'Por favor, preencha todos os campos obrigatórios.',
+    errorNetwork: 'Não foi possível concluir o envio online no momento. Clique em "Abrir no App de E-mail" ou envie diretamente para hello@crecalculators.com.',
+    deliveryNote: 'O formulário envia sua mensagem online via HTTPS (sem precisar de app de e-mail local), ou você pode enviar diretamente para hello@crecalculators.com.',
     openMailApp: 'Abrir no App de E-mail',
     mailGreeting: 'Olá Peter,',
   },
@@ -140,7 +148,7 @@ export function ContactForm({ locale }: ContactFormProps) {
     setIsSubmitting(true);
 
     try {
-      await fetch('https://formsubmit.co/ajax/mayday0064@gmail.com', {
+      const res = await fetch('https://formsubmit.co/ajax/mayday0064@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -154,10 +162,12 @@ export function ContactForm({ locale }: ContactFormProps) {
           _subject: `[CRE Calculators] ${topic} - ${name.trim()}`,
         }),
       });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       setSubmitted(true);
     } catch {
-      // Fallback in case of network restriction
-      setSubmitted(true);
+      setError(t.errorNetwork);
     } finally {
       setIsSubmitting(false);
     }
@@ -210,7 +220,7 @@ export function ContactForm({ locale }: ContactFormProps) {
       {error && (
         <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
-          <span>{error}</span>
+          <span><EmailOffText text={error} /></span>
         </div>
       )}
 
@@ -297,6 +307,9 @@ export function ContactForm({ locale }: ContactFormProps) {
           <span>{t.openMailApp}</span>
         </button>
       </div>
+      <p className="text-[11px] text-slate-500 leading-relaxed">
+        <EmailOffText text={t.deliveryNote} />
+      </p>
     </form>
   );
 }

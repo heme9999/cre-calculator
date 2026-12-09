@@ -377,10 +377,18 @@ export function Exchange1031Calculator({ locale }: Props) {
                   onChange={(e) => setFilingStatus(e.target.value as FilingStatus)}
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-slate-900 font-semibold text-xs sm:text-sm bg-white focus:outline-none focus:border-emerald-500"
                 >
-                  <option value="single">Single ($200k NIIT)</option>
-                  <option value="married_jointly">Married Filing Jointly ($250k NIIT)</option>
-                  <option value="married_separately">Married Filing Separately ($125k NIIT)</option>
-                  <option value="head_of_household">Head of Household ($200k NIIT)</option>
+                  <option value="single">
+                    {isZh ? '单身（$200k NIIT 起征点）' : isEs ? 'Soltero ($200k umbral NIIT)' : isPt ? 'Solteiro ($200k limite NIIT)' : 'Single ($200k NIIT)'}
+                  </option>
+                  <option value="married_jointly">
+                    {isZh ? '夫妻联合申报（$250k NIIT 起征点）' : isEs ? 'Casado Declaración Conjunta ($250k NIIT)' : isPt ? 'Casado Declaração Conjunta ($250k NIIT)' : 'Married Filing Jointly ($250k NIIT)'}
+                  </option>
+                  <option value="married_separately">
+                    {isZh ? '夫妻分别申报（$125k NIIT 起征点）' : isEs ? 'Casado Declaración Separada ($125k NIIT)' : isPt ? 'Casado Declaração Separada ($125k NIIT)' : 'Married Filing Separately ($125k NIIT)'}
+                  </option>
+                  <option value="head_of_household">
+                    {isZh ? '户主申报（$200k NIIT 起征点）' : isEs ? 'Cabeza de Familia ($200k NIIT)' : isPt ? 'Chefe de Família ($200k NIIT)' : 'Head of Household ($200k NIIT)'}
+                  </option>
                 </select>
               </div>
 
@@ -422,9 +430,15 @@ export function Exchange1031Calculator({ locale }: Props) {
                   onChange={(e) => setCapitalGainsRate(Number(e.target.value))}
                   className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-slate-900 font-semibold text-xs sm:text-sm bg-white focus:outline-none focus:border-emerald-500"
                 >
-                  <option value={15}>15% (Standard · Rev. Proc. 2025-32)</option>
-                  <option value={20}>20% (High Income Bracket)</option>
-                  <option value={0}>0% (Low Income Exemption)</option>
+                  <option value={15}>
+                    {isZh ? '15%（标准税档 · Rev. Proc. 2025-32）' : isEs ? '15% (Estándar · Rev. Proc. 2025-32)' : isPt ? '15% (Padrão · Rev. Proc. 2025-32)' : '15% (Standard · Rev. Proc. 2025-32)'}
+                  </option>
+                  <option value={20}>
+                    {isZh ? '20%（高收入税档）' : isEs ? '20% (Tramo de Altos Ingresos)' : isPt ? '20% (Faixa de Alta Renda)' : '20% (High Income Bracket)'}
+                  </option>
+                  <option value={0}>
+                    {isZh ? '0%（低收入免税档）' : isEs ? '0% (Exención de Bajos Ingresos)' : isPt ? '0% (Isenção de Baixa Renda)' : '0% (Low Income Exemption)'}
+                  </option>
                 </select>
               </div>
 
@@ -473,18 +487,18 @@ export function Exchange1031Calculator({ locale }: Props) {
                   <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">
                     {isZh ? '45 天物业识别截止日' : isEs ? 'Plazo de Identificación (45 Días)' : isPt ? 'Prazo de Identificação (45 Dias)' : '45-Day Identification Deadline'}
                   </span>
-                  <span className="text-sm font-black text-amber-950 block mt-0.5">{idDeadlineDate || 'Day 45 Midnight'}</span>
+                  <span className="text-sm font-black text-amber-950 block mt-0.5">{idDeadlineDate || (isZh ? '第 45 天午夜' : isEs ? 'Día 45 Medianoche' : isPt ? 'Dia 45 Meia-noite' : 'Day 45 Midnight')}</span>
                   <span className="text-[10px] text-amber-700 block mt-0.5">
-                    {isZh ? '严格日历日（含周末与节假日，午夜截止）' : 'Strict calendar days by midnight (no extensions)'}
+                    {isZh ? '严格日历日（含周末与节假日，午夜截止）' : isEs ? 'Días calendario estrictos a medianoche (sin prórroga)' : isPt ? 'Dias corridos estritos à meia-noite (sem prorrogação)' : 'Strict calendar days by midnight (no extensions)'}
                   </span>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
                   <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
                     {isZh ? '180 天交割完成截止日' : isEs ? 'Plazo de Cierre Final (180 Días)' : isPt ? 'Prazo de Fechamento Final (180 Dias)' : '180-Day Exchange Completion Deadline'}
                   </span>
-                  <span className="text-sm font-black text-emerald-950 block mt-0.5">{exchangeDeadlineDate || 'Day 180 Midnight'}</span>
+                  <span className="text-sm font-black text-emerald-950 block mt-0.5">{exchangeDeadlineDate || (isZh ? '第 180 天午夜' : isEs ? 'Día 180 Medianoche' : isPt ? 'Dia 180 Meia-noite' : 'Day 180 Midnight')}</span>
                   <span className="text-[10px] text-emerald-700 block mt-0.5">
-                    {isZh ? '完成全部目标物业交割过户' : 'Must close & title replacement asset'}
+                    {isZh ? '完成全部目标物业交割过户' : isEs ? 'Debe cerrar y escriturar el activo de reemplazo' : isPt ? 'Deve concluir e escriturar o imóvel substituto' : 'Must close & title replacement asset'}
                   </span>
                 </div>
               </div>
@@ -515,8 +529,16 @@ export function Exchange1031Calculator({ locale }: Props) {
                   {formatCurrency(Math.round(deferredTax))}
                 </div>
                 <div className="flex items-center justify-between text-xs text-slate-500 mt-1.5 pt-1.5 border-t border-slate-100">
-                  <span>{isZh ? '总收益实际综合税负:' : 'Effective Tax Rate:'}</span>
-                  <span className="font-bold text-slate-800">{effectiveTaxRate.toFixed(1)}% of realized gain</span>
+                  <span>{isZh ? '总收益实际综合税负:' : isEs ? 'Tasa Impositiva Efectiva:' : isPt ? 'Alíquota Efetiva Combinada:' : 'Effective Tax Rate:'}</span>
+                  <span className="font-bold text-slate-800">
+                    {isZh
+                      ? `占已变现利得的 ${effectiveTaxRate.toFixed(1)}%`
+                      : isEs
+                      ? `${effectiveTaxRate.toFixed(1)}% de la ganancia realizada`
+                      : isPt
+                      ? `${effectiveTaxRate.toFixed(1)}% do ganho realizado`
+                      : `${effectiveTaxRate.toFixed(1)}% of realized gain`}
+                  </span>
                 </div>
               </div>
 

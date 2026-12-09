@@ -86,9 +86,9 @@ const AUTHORS_COPY: Record<
     cardVerificationLabel: 'Verification Workflow',
     cardVerificationValue: 'Hand-checked amortization, NPV, and DSCR worked examples; automated unit + SEO regression suite; public references (Federal Reserve H.15, Freddie Mac Optigo, OCC Handbook, IRS §1031).',
     cardContactLabel: 'Editorial Contact',
-    localizationTitle: 'Translation & Localization Process',
+    localizationTitle: 'Bilingual Localization & Editorial Review',
     localizationBody:
-      'English (en) and Simplified Chinese (zh) are our currently indexed, fully human-reviewed editions: English pages serve as the primary hand-written reference, and Simplified Chinese pages are reviewed against commercial real estate terminology glossaries with cross-border footnotes clarifying U.S. banking and USD conventions. Spanish (es) and Portuguese (pt) editions remain accessible for browsing while full-guide editorial localization review is underway and are temporarily excluded from search indexing (noindex).',
+      'CRE Calculators is published and human-reviewed in two languages: English (en) and Simplified Chinese (zh). English pages serve as the primary hand-written reference, and Simplified Chinese pages are reviewed against commercial real estate terminology glossaries with cross-border footnotes clarifying U.S. banking and USD conventions.',
     lastUpdated: 'Last updated: December 2026.',
   },
   zh: {
@@ -128,9 +128,9 @@ const AUTHORS_COPY: Record<
     cardVerificationLabel: '核验流程',
     cardVerificationValue: '手算摊销/NPV/DSCR 演算核对、自动化单元测试与 SEO 回归校验，并引用美联储 H.15、Freddie Mac Optigo、OCC 手册与 IRS 第 1031 条公开文献。',
     cardContactLabel: '勘误联系',
-    localizationTitle: '多语言翻译与本地化审校流程',
+    localizationTitle: '中英双语本地化与人工审校流程',
     localizationBody:
-      '目前全站正式开放搜索引擎索引并完成完整人工本地化审校的语种为英文（en）与简体中文（zh）：英文版作为一手原创基准稿，简体中文版结合商业地产专业术语表完成全文校对，并在方法论与实操指南中补充跨境注释，明确区分美国银行美元承销惯例与本地实务差异。西班牙语（es）与葡萄牙语（pt）版本目前处于持续全文人工审校阶段，暂设 noindex（不参与搜索引擎索引）但保留页面可正常访问。',
+      'CRE Calculators 当前正式维护并完成人工审校的两个语种为英文（en）与简体中文（zh）：英文版作为一手原创基准稿，简体中文版结合商业地产专业术语表完成全文校对，并在方法论与实操指南中补充跨境注释，明确区分美国银行美元承销惯例与本地实务差异。',
     lastUpdated: '最后更新：2026 年 12 月。',
   },
   es: {

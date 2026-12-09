@@ -233,22 +233,22 @@ export function PropertyCapRatePageTemplate({ content, locale }: Props) {
 
             <div className="pt-2 border-t border-slate-200/80 text-xs text-slate-500">
               <span className="font-semibold text-slate-700">
-                {isZh ? '通用资本化率基础理论：' : isEs ? 'Fundamento Teórico Universal: ' : isPt ? 'Fundamento Teórico Universal: ' : 'Universal Mathematical Foundations: '}
+                {isZh ? '资本化率基础理论与跨业态对比：' : isEs ? 'Fundamento Teórico y Comparativa Sectorial: ' : isPt ? 'Fundamento Teórico e Comparação Setorial: ' : 'Core Mathematical Foundations: '}
               </span>
               <span>
                 {isZh
-                  ? '如需查阅资本化率的无杠杆贴现率数学推导、通用公式定义及跨业态横向对比，请参阅我们的'
+                  ? '如需查阅资本化率的无杠杆贴现率数学推导及跨业态横向对比，请参阅我们的'
                   : isEs
-                  ? 'Para consultar la deducción matemática no apalancada, la definición universal y la comparación entre sectores, visite nuestra '
+                  ? 'Para consultar la deducción matemática no apalancada y la comparación entre sectores, visite nuestra '
                   : isPt
-                  ? 'Para consultar a dedução matemática desalavancada, a definição universal e a comparação entre setores, veja nossa '
-                  : 'To review the foundational unleveraged capitalization rate proof, generic formula definitions, and cross-sector valuation theory, visit our '}
+                  ? 'Para consultar a dedução matemática desalavancada e a comparação entre setores, veja nossa '
+                  : 'To review the foundational unleveraged capitalization rate proof and cross-sector valuation comparison, visit our '}
               </span>
               <Link
                 href={`/${locale}/calculators/cap-rate/`}
                 className="font-bold text-emerald-600 hover:text-emerald-700 underline ml-1"
               >
-                {isZh ? '通用 Cap Rate 计算器与综合指南' : isEs ? 'Calculadora Universal de Cap Rate' : isPt ? 'Calculadora Universal de Cap Rate' : 'Universal Cap Rate Calculator & Guide'}
+                {isZh ? '标准 Cap Rate 计算器与综合指南' : isEs ? 'Calculadora Base de Cap Rate' : isPt ? 'Calculadora Base de Cap Rate' : 'Main Cap Rate Calculator & Guide'}
               </Link>
               .
             </div>
