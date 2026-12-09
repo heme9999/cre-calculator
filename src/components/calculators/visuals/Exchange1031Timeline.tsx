@@ -86,7 +86,7 @@ export function Exchange1031Timeline({ locale }: Props) {
                   {isZh ? '第 45 天：识别期截止' : isEs ? 'Día 45: Identificación' : isPt ? 'Dia 45: Identificação' : 'Day 45: Identification'}
                 </span>
                 <span className="text-[10px] text-amber-800 font-bold">
-                  {isZh ? '45-Day Identification Window' : isEs ? 'Ventana Estricta de 45 Días' : isPt ? 'Janela Estrita de 45 Dias' : 'Strict 45-Day Window'}
+                  {isZh ? '45 天严格识别窗口' : isEs ? 'Ventana Estricta de 45 Días' : isPt ? 'Janela Estrita de 45 Dias' : 'Strict 45-Day Window'}
                 </span>
               </div>
             </div>
@@ -112,7 +112,7 @@ export function Exchange1031Timeline({ locale }: Props) {
                   {isZh ? '第 180 天：置换期截止' : isEs ? 'Día 180: Cierre de la Compra' : isPt ? 'Dia 180: Conclusão da Compra' : 'Day 180: Purchase Closes'}
                 </span>
                 <span className="text-[10px] text-emerald-800 font-bold">
-                  {isZh ? '180-Day Exchange Deadline' : isEs ? 'Fecha Límite Final de Cierre' : isPt ? 'Prazo Final para Fechamento' : 'Final Closing Deadline'}
+                  {isZh ? '180 天最终交割截止日' : isEs ? 'Fecha Límite Final de Cierre' : isPt ? 'Prazo Final para Fechamento' : 'Final Closing Deadline'}
                 </span>
               </div>
             </div>

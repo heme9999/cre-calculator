@@ -476,12 +476,13 @@ test('Homepage A+ On-Page SEO & Interactive Preview Regression Tests', async (t)
     const zh1031 = fs.readFileSync(path.join(outDir, 'zh/calculators/1031-exchange/index.html'), 'utf8');
     for (const forbidden of [
       'Single ($200k NIIT)',
-      'Married Filing Jointly ($250k NIIT)',
-      'Married Filing Separately ($125k NIIT)',
+      'Married Filing',
       'Head of Household ($200k NIIT)',
       'High Income Bracket',
       'Low Income Exemption',
       '% of realized gain',
+      '45-Day Identification Window',
+      '180-Day Exchange Deadline',
     ]) {
       assert.ok(!zh1031.includes(forbidden), `/zh/calculators/1031-exchange/ must not contain English remnant "${forbidden}"`);
     }

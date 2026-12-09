@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle2, MessageSquare, AlertCircle, Mail } from 'lucide-react';
+import { Send, CheckCircle2, MessageSquare, AlertCircle, Mail, Copy, Check } from 'lucide-react';
 import { Locale } from '@/lib/constants';
 import { SafeEmailLink, EmailOffText } from '@/components/common/SafeEmail';
 
@@ -37,6 +37,8 @@ const FORM_STRINGS = {
     errorNetwork: 'Online submission could not reach the mail relay right now. Please click "Open in Mail App" or email hello@crecalculators.com directly.',
     deliveryNote: 'Online form submits directly via HTTPS (no local mail client required). You can also open your default mail app or email hello@crecalculators.com directly.',
     openMailApp: 'Open in Mail App',
+    copyEmail: 'Copy Email',
+    emailCopied: 'Email Copied',
     mailGreeting: 'Hello Peter,',
   },
   zh: {
@@ -66,6 +68,8 @@ const FORM_STRINGS = {
     errorNetwork: '当前网络环境下在线表单暂未连通，请点击“在邮件客户端打开”或直接发邮件至 hello@crecalculators.com。',
     deliveryNote: '点击“直接提交留言”将通过 HTTPS 在线投递（无需本地邮件客户端）；若需附带文件，也可点击右侧唤起默认邮件客户端或直接致信 hello@crecalculators.com。',
     openMailApp: '在邮件客户端打开',
+    copyEmail: '复制邮箱地址',
+    emailCopied: '已复制邮箱',
     mailGreeting: 'Peter 您好，',
   },
   es: {
@@ -95,6 +99,8 @@ const FORM_STRINGS = {
     errorNetwork: 'No se pudo completar el envío en línea en este momento. Use "Abrir en App de Correo" o escriba directamente a hello@crecalculators.com.',
     deliveryNote: 'El formulario envía su mensaje directamente en línea (no requiere app de correo local), o puede escribir directamente a hello@crecalculators.com.',
     openMailApp: 'Abrir en App de Correo',
+    copyEmail: 'Copiar Correo',
+    emailCopied: 'Correo Copiado',
     mailGreeting: 'Hola Peter,',
   },
   pt: {
@@ -124,6 +130,8 @@ const FORM_STRINGS = {
     errorNetwork: 'Não foi possível concluir o envio online no momento. Clique em "Abrir no App de E-mail" ou envie diretamente para hello@crecalculators.com.',
     deliveryNote: 'O formulário envia sua mensagem online via HTTPS (sem precisar de app de e-mail local), ou você pode enviar diretamente para hello@crecalculators.com.',
     openMailApp: 'Abrir no App de E-mail',
+    copyEmail: 'Copiar E-mail',
+    emailCopied: 'E-mail Copiado',
     mailGreeting: 'Olá Peter,',
   },
 };
@@ -137,6 +145,18 @@ export function ContactForm({ locale }: ContactFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const addr = ['hello', 'crecalculators.com'].join('@');
+    try {
+      await navigator.clipboard.writeText(addr);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -295,17 +315,32 @@ export function ContactForm({ locale }: ContactFormProps) {
           <span>{isSubmitting ? t.submittingBtn : t.submitBtn}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            const addr = ['hello', 'crecalculators.com'].join('@');
-            window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || t.mailGreeting)}`;
-          }}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
-        >
-          <Mail className="w-3.5 h-3.5 text-slate-500" />
-          <span>{t.openMailApp}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            {copiedEmail ? (
+              <Check className="w-3.5 h-3.5 text-emerald-600" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 text-slate-500" />
+            )}
+            <span>{copiedEmail ? t.emailCopied : t.copyEmail}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const addr = ['hello', 'crecalculators.com'].join('@');
+              window.location.href = `mailto:${addr}?subject=${encodeURIComponent(`[CRE Calculators] ${topic}`)}&body=${encodeURIComponent(message || t.mailGreeting)}`;
+            }}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <Mail className="w-3.5 h-3.5 text-slate-500" />
+            <span>{t.openMailApp}</span>
+          </button>
+        </div>
       </div>
       <p className="text-[11px] text-slate-500 leading-relaxed">
         <EmailOffText text={t.deliveryNote} />
